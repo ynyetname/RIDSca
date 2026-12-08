@@ -3,7 +3,7 @@
 import hashlib
 import re
 import unicodedata
-from .schema import Finding
+from ridsca.core.schema import Finding
 
 CATALOG = {
     "credentials": (

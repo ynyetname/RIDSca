@@ -1,34 +1,14 @@
-"""Lazy local-only models; no paid API. Thread safety provided by the service lock."""
+"""Text-track model loaders: LLM, prompt-injection guard, embeddings, reranker, Whisper.
+Local inference only; pinned revisions from data/models.lock.json."""
 
 import json
 import time
-from .schema import SemanticResponse, ChatSelection, EvidenceAudit
-from .config import ROOT
+from ridsca.core.model_cache import ModelCache
+from ridsca.core.schema import SemanticResponse, ChatSelection, EvidenceAudit
 from .guardrails import validate_semantic
 
 
-class LocalModels:
-    def __init__(self, settings):
-        self.s = settings
-        self.cache = {}
-        self.revisions = json.loads((ROOT / "data/models.lock.json").read_text())
-
-    def revision(self, model):
-        return self.revisions.get(model, {}).get("revision", "main")
-
-    def _get(self, name, factory):
-        if self.s.mode != "local":
-            raise RuntimeError("Local models disabled in baseline mode")
-        if name not in self.cache:
-            self.cache[name] = factory()
-        return self.cache[name]
-
-    def _torch(self):
-        import torch
-
-        torch.set_num_threads(self.s.threads)
-        return torch
-
+class TextModels(ModelCache):
     def llm(self):
         def load():
             from huggingface_hub import hf_hub_download
@@ -85,6 +65,7 @@ class LocalModels:
 
     def semantic(self, text, references):
         # Bounds preserve CPU responsiveness and leave room for grammar/output tokens.
+        # Callers pass chunks of at most chunking.MAX_CHARS, so this cap should never cut text.
         text = text[:5000]
         result = self.structured(
             "Identify direct risky requests in the submitted financial message. Do not flag quoted safety advice or negated requests. "
@@ -176,40 +157,6 @@ class LocalModels:
             [(query[:1500], p) for p in passages], show_progress_bar=False
         )
 
-    def image_score(self, image):
-        def load():
-            self._torch()
-            from transformers import pipeline
-
-            return pipeline(
-                "image-classification",
-                model=self.s.image_model,
-                revision=self.revision(self.s.image_model),
-                device=-1,
-                model_kwargs={"use_safetensors": True},
-                trust_remote_code=False,
-            )
-
-        results = self._get("image", load)(image, top_k=None)
-        return fake_score(results)
-
-    def audio_score(self, samples):
-        def load():
-            self._torch()
-            from transformers import pipeline
-
-            return pipeline(
-                "audio-classification",
-                model=self.s.audio_model,
-                revision=self.revision(self.s.audio_model),
-                device=-1,
-                model_kwargs={"use_safetensors": True},
-                trust_remote_code=False,
-            )
-
-        results = self._get("audio", load)({"array": samples, "sampling_rate": 16000}, top_k=None)
-        return fake_score(results)
-
     def transcribe(self, samples):
         def load():
             from faster_whisper import WhisperModel
@@ -241,12 +188,3 @@ class LocalModels:
             )
         return result, info.language
 
-
-def fake_score(results):
-    """Never assume LABEL_0 means fake. Unknown model labels fail closed."""
-    for row in results:
-        if row["label"].casefold() == "fake":
-            value = float(row["score"])
-            if 0 <= value <= 1:
-                return value
-    raise ValueError("Explicit fake label missing from detector output")

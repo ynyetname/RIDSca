@@ -1,0 +1,8 @@
+# Ayyan maintains main and reviews every pull request.
+# Ayyan commits directly to main (repository admin, in the ruleset bypass list).
+# Priyanshu works on media/... and shared/... branches and merges through
+# pull requests; the main ruleset requires Code Owner review, which is Ayyan.
+#
+# Track ownership (who builds what) is in docs/ROADMAP.md, not here.
+
+*    @ynyetname

@@ -1,7 +1,12 @@
+"""APK checks: hashing, static manifest inspection and local reputation lookup.
+Uploaded APKs are never installed or executed."""
+
 import hashlib
 from pathlib import Path
+import re
 import sqlite3
-from .schema import Check, Finding
+import subprocess
+from ridsca.core.schema import Check, Finding
 
 DANGEROUS = {
     "android.permission.READ_SMS",
@@ -11,6 +16,28 @@ DANGEROUS = {
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.BIND_ACCESSIBILITY_SERVICE",
 }
+
+
+def inspect_package(path, parsed):
+    """Parser-worker step: hash the APK and read its manifest with aapt. No code is executed."""
+    parsed.kind = "apk"
+    parsed.metadata["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    try:
+        proc = subprocess.run(["aapt", "dump", "badging", str(path)], capture_output=True, timeout=15, check=True)
+        output = proc.stdout.decode("utf-8", errors="replace")[:100000]
+        package = re.search(r"package: name='([^']+)'", output)
+        version = re.search(r"versionName='([^']+)'", output)
+        permissions = re.findall(r"uses-permission(?:-sdk-\d+)?: name='([^']+)'", output)
+        parsed.metadata.update(
+            package=package.group(1) if package else "unknown",
+            version=version.group(1) if version else "unknown",
+            permissions=permissions[:200],
+        )
+        parsed.add_check("APK metadata", "complete", "Manifest inspected with aapt; no APK code executed.")
+    except Exception:
+        parsed.add_check(
+            "APK metadata", "unavailable", "aapt missing or unable to decode manifest; SHA-256 is still available."
+        )
 
 
 def analyze_apk(parsed, index_path):

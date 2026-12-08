@@ -2,7 +2,7 @@ from dataclasses import dataclass
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_TOTAL_BYTES = 40 * 1024 * 1024
 MAX_FILES = 5
@@ -24,6 +24,7 @@ class Settings:
     image_model: str = "dima806/ai_vs_real_image_detection"
     audio_model: str = "mo-thecreator/Deepfake-audio-detection"
     whisper_model: str = "small"
+    llm_chunks: int = 3  # ~5,000-character chunks the LLM reads per input (up to ~90 s each on CPU)
     url_index: str = "local_data/url_reputation.csv"
     apk_index: str = "local_data/apk_metadata.sqlite"
     session_ttl: int = 1800
@@ -33,9 +34,10 @@ class Settings:
         values = {}
         for name, field in cls.__dataclass_fields__.items():
             raw = os.getenv("RIDSCA_" + name.upper(), field.default)
-            values[name] = int(raw) if name in {"threads", "session_ttl"} else raw
+            values[name] = int(raw) if name in {"threads", "session_ttl", "llm_chunks"} else raw
         if values["mode"] not in {"baseline", "local"}:
             raise ValueError("RIDSCA_MODE must be baseline or local")
         values["threads"] = max(1, min(values["threads"], 8))
         values["session_ttl"] = max(60, min(values["session_ttl"], 3600))
+        values["llm_chunks"] = max(1, min(values["llm_chunks"], 10))
         return cls(**values)

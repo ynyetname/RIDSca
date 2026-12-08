@@ -1,3 +1,14 @@
+---
+title: RIDSca
+emoji: 🛡️
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+license: mit
+short_description: Evidence-first scam triage with local open models
+---
+
 # RIDSca(Risk Intelligence & Detection for Scams)
 
 RIDSca helps people review suspicious financial communications before making a payment, sharing credentials, or installing an application. It brings messages, documents, links, QR codes, media, and APK metadata into a single case, then presents the warning signs, supporting evidence, and practical next steps.
@@ -126,6 +137,14 @@ python -m streamlit run app.py
 
 The example environment sets `RIDSCA_MODE=local`. Native Windows installation of `llama-cpp-python` requires a compatible C++ toolchain; the Bash commands above are intended for Linux/WSL2.
 
+To install only one track's models while developing, use the package extras (install PyTorch first, as above):
+
+```bash
+python -m pip install -e ".[text]"    # LLM, guard, embeddings, reranker, Whisper
+python -m pip install -e ".[media]"   # audio / video / image detectors
+python -m pip install -e ".[all]"     # both; same as requirements-models.txt
+```
+
 To download the pinned default model weights before launching:
 
 ```bash
@@ -149,7 +168,7 @@ Use `--text-only` to omit the image, audio, and transcription models. Weights ar
 | :--- | :--- |
 | Typed message | 16,000 characters |
 | Attachments | Up to 5 files; 20 MiB per file; 40 MiB combined |
-| PDF extraction | First 20 pages; scanned-page OCR is not implemented |
+| PDF extraction | First 20 pages; up to 5 scanned pages OCR'd (English/Hindi, 60 s budget); password-locked PDFs reported, not read |
 | PPTX extraction | Text boxes from the first 30 slides |
 | Images | Up to 16 megapixels |
 | Audio/video analysis | First 120 seconds |
@@ -219,6 +238,7 @@ Copy `.env.example` to `.env` and adjust the variables for your environment.
 | :--- | :--- |
 | `RIDSCA_MODE` | Select `baseline` or `local` |
 | `RIDSCA_THREADS` | CPU thread budget for model execution |
+| `RIDSCA_LLM_CHUNKS` | ~5,000-character chunks of each long input the LLM reads (default 3, max 10; up to ~90 s each on CPU) |
 | `RIDSCA_LLM_REPO` / `RIDSCA_LLM_FILE` | Select a compatible Qwen GGUF checkpoint |
 | `RIDSCA_URL_INDEX` | Path to an optional local URL reputation CSV |
 | `RIDSCA_APK_INDEX` | Path to an optional APK metadata SQLite database |
@@ -314,16 +334,19 @@ These results describe the recorded build, not a live CI status. Synthetic fixtu
 
 ## Repository guide
 
-| Location | Responsibility |
-| :--- | :--- |
-| `app.py` | Streamlit interface, session state, reports, and chat |
-| `ridsca/service.py` | Case orchestration and model access coordination |
-| `ridsca/schema.py` / `config.py` | Typed contracts and application settings |
-| `ridsca/parsing.py` / `parser_worker.py` | Validation and bounded extraction |
-| `ridsca/models.py` / `retrieval.py` | Model inference, retrieval, and reranking |
-| `ridsca/rules.py` / `guardrails.py` / `fusion.py` | Indicators, safeguards, and risk aggregation |
-| `ridsca/urls.py` / `apk.py` / `media.py` | Input-specific analysis |
-| `scripts/` | Diagnostics, CLI analysis, downloads, evaluation, and deployment |
+The code is split into two tracks that meet only through the contracts in `ridsca/core/schema.py`. See the [team roadmap](docs/ROADMAP.md) for ownership and workflow.
+
+| Location | Track | Responsibility |
+| :--- | :--- | :--- |
+| `app.py` | Shared | Streamlit shell and session state |
+| `ridsca/service.py` | Shared | Case orchestration across both tracks |
+| `ridsca/fusion.py` | Shared | Risk aggregation |
+| `ridsca/parsing.py` / `parser_worker.py` | Shared | Upload validation and bounded extraction subprocess |
+| `ridsca/core/` | Shared | Contracts (`schema.py`), settings, pinned model loading |
+| `ridsca/text/` | Text | Documents, OCR/QR, speech-to-text, rules, retrieval, LLM, guardrails, chat, URL and APK checks |
+| `ridsca/media/` | Media | Audio/video decoding, quality, windowing, audio/video/image detectors |
+| `ridsca/ui/` | Both | `evidence.py` (text) and `media_panel.py` (media) Streamlit panels |
+| `scripts/` | Shared | Diagnostics, CLI analysis, downloads, evaluation, and deployment |
 | `data/` | Curated references, model revisions, and synthetic fixtures |
 | `tests/` | Offline and opt-in model test suites |
 | `docs/` | Architecture, deployment, scope, and validation references |
@@ -347,12 +370,13 @@ Resource limits, guardrails, and subprocesses provide defense in depth, not a co
 - [Deployment and troubleshooting](docs/DEPLOYMENT.md)
 - [Evaluation methodology](docs/VALIDATION.md)
 - [Recorded build verification](docs/BUILD_REPORT.md)
+- [Team roadmap and contribution workflow](docs/ROADMAP.md)
 
 ## Contributing
 
 Contributions that improve extraction quality, multilingual coverage, test cases, documentation, or evaluation are welcome. For substantial changes, open an issue describing the problem and proposed approach before submitting a pull request.
 
-Include relevant tests with behavioral changes, run the offline suite, and document model or configuration changes. Use synthetic or appropriately consented examples; keep credentials and personal financial information out of issues and commits. Report security concerns privately when a repository security channel is available.
+The maintainer commits directly to `main`. Everyone else works on a branch (`media/…` or `shared/…`) and opens a pull request, which the maintainer reviews; `main` is protected for everyone except the repository admin. Changes to `ridsca/core/schema.py` start as an issue labelled `contract`. Include relevant tests with behavioral changes, run the offline suite, and document model or configuration changes. Use synthetic or appropriately consented examples; keep credentials and personal financial information out of issues and commits. Report security concerns privately when a repository security channel is available.
 
 ## License and acknowledgments
 

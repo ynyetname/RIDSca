@@ -3,17 +3,17 @@ import json
 import sqlite3
 import zipfile
 import pytest
-from ridsca.apk import analyze_apk
-from ridsca.config import Settings, MAX_TEXT
+from ridsca.text.apk import analyze_apk
+from ridsca.core.config import Settings, MAX_TEXT
 from ridsca.fusion import fuse
-from ridsca.guardrails import has_injection, redact, validate_semantic
-from ridsca.models import fake_score
+from ridsca.text.guardrails import has_injection, redact, validate_semantic
+from ridsca.media.models import fake_score
 from ridsca.parsing import parse_upload, validate_upload
-from ridsca.retrieval import bm25
-from ridsca.rules import scan
-from ridsca.schema import ParsedInput, SemanticResponse, ChatSelection
+from ridsca.text.retrieval import bm25
+from ridsca.text.rules import scan
+from ridsca.core.schema import ParsedInput, SemanticResponse, ChatSelection
 from ridsca.service import Analyzer, BusyError
-from ridsca.urls import canonical_url, analyze_url
+from ridsca.text.urls import canonical_url, analyze_url
 
 
 @pytest.fixture
@@ -283,6 +283,6 @@ def test_no_cross_session_case_storage(engine):
     ],
 )
 def test_explicit_chat_intents(question, expected):
-    from ridsca.guardrails import explicit_chat_topic
+    from ridsca.text.guardrails import explicit_chat_topic
 
     assert explicit_chat_topic(question) == expected

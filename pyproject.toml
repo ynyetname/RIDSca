@@ -8,9 +8,19 @@ version = "0.1.0"
 description = "Local-first scam evidence triage with Streamlit and open models"
 requires-python = ">=3.11,<3.13"
 license = "MIT"
+dynamic = ["dependencies", "optional-dependencies"]
 
 [tool.setuptools.packages.find]
 include = ["ridsca*"]
+
+# Pins live in the requirements files so pip -r and pip install -e ".[extra]" agree.
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.dynamic.optional-dependencies]
+text = { file = ["requirements-text.txt"] }
+media = { file = ["requirements-media.txt"] }
+all = { file = ["requirements-text.txt", "requirements-media.txt"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

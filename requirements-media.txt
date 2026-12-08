@@ -1,0 +1,4 @@
+# Media track models (owner: Priyanshu): audio / video / image detectors.
+# Install PyTorch separately (see README). Keep shared pins (transformers) identical
+# to requirements-text.txt. No "-r" lines: pyproject.toml reads this file for [media].
+transformers==4.57.1

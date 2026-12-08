@@ -1,9 +1,9 @@
 import json
 import math
 import re
-from .config import ROOT
+from ridsca.core.config import ROOT
 from .guardrails import has_injection
-from .schema import Reference, Check
+from ridsca.core.schema import Reference, Check
 
 
 def tokens(text):

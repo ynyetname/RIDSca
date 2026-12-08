@@ -13,6 +13,8 @@ ROOT_FILES = {
     "pyproject.toml",
     "requirements.txt",
     "requirements-models.txt",
+    "requirements-text.txt",
+    "requirements-media.txt",
     "requirements-dev.txt",
     "LICENSE",
     "NOTICE.md",
@@ -58,7 +60,7 @@ def main():
         parser.error("Use owner/space-name")
     files = deployment_files()
     if args.dry_run:
-        print("\n".join(str(p.relative_to(ROOT)) for p in files))
+        print("\n".join(p.relative_to(ROOT).as_posix() for p in files))
         return
     token = os.environ.get("HF_TOKEN")
     if not token:
@@ -72,7 +74,7 @@ def main():
         repo_type="space",
         commit_message="Deploy RIDSca application",
         operations=[
-            CommitOperationAdd(path_in_repo=str(p.relative_to(ROOT)), path_or_fileobj=str(p)) for p in files
+            CommitOperationAdd(path_in_repo=p.relative_to(ROOT).as_posix(), path_or_fileobj=str(p)) for p in files
         ],
     )
     print(f"Source uploaded: https://huggingface.co/spaces/{args.repo_id}")

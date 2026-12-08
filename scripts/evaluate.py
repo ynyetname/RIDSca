@@ -8,7 +8,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dotenv import load_dotenv
-from ridsca.config import Settings
+from ridsca.core.config import Settings
 from ridsca.service import Analyzer
 
 

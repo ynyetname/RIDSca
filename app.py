@@ -4,9 +4,11 @@ import json
 import time
 import streamlit as st
 from dotenv import load_dotenv
-from ridsca.config import Settings, ROOT
+from ridsca.core.config import Settings, ROOT
 from ridsca.parsing import EXTENSIONS
 from ridsca.service import Analyzer, BusyError
+from ridsca.ui.evidence import render_chat, render_coverage, render_findings, render_references
+from ridsca.ui.media_panel import render_media
 
 load_dotenv()
 st.set_page_config(page_title="RIDSca | Check before you trust", page_icon="🛡️", layout="wide")
@@ -145,42 +147,13 @@ if "report" in state:
     st.caption("The score is not a probability of fraud. AI/media scores are separate and uncalibrated.")
     tabs = st.tabs(["Warning signs", "Media evidence", "Check coverage", "References & next steps"])
     with tabs[0]:
-        if not report.findings:
-            st.info(
-                "No supported warning signs were detected. Incomplete checks and new scam patterns can still hide risk."
-            )
-        for f in report.findings:
-            with st.expander(f"{f.title} · {f.source}", expanded=True):
-                st.write(f.detail)
-                if f.excerpt:
-                    st.code(f.excerpt, language=None)
-                st.caption(f"{f.id} · {f.method} · preliminary weight {f.weight}")
+        render_findings(report)
     with tabs[1]:
-        if report.media:
-            st.dataframe([m.model_dump() for m in report.media], use_container_width=True, hide_index=True)
-        else:
-            st.info(
-                "No media classifier scores are available for this case. This does not establish authenticity."
-            )
-        st.caption(
-            "Scores are model outputs, not percentages of AI use. Video rows describe individual sampled frames, not a temporal or lip-sync detector."
-        )
+        render_media(report)
     with tabs[2]:
-        st.dataframe([ch.model_dump() for ch in report.checks], use_container_width=True, hide_index=True)
-        with st.expander("Input metadata"):
-            st.json(report.inputs)
+        render_coverage(report)
     with tabs[3]:
-        for step in report.actions:
-            st.write("• " + step)
-        st.divider()
-        for ref in report.references:
-            st.write(f"**{ref.title}**")
-            st.write(ref.text)
-            st.caption(f"{ref.id} · reviewed {ref.reviewed_on}")
-            if ref.id != "RIDSCA-LIMITS":
-                st.link_button("Read source", ref.url)
-        for limit in report.limitations:
-            st.caption(limit)
+        render_references(report)
     st.download_button(
         "Download case report (JSON)",
         report.model_dump_json(indent=2),
@@ -188,17 +161,4 @@ if "report" in state:
         mime="application/json",
     )
     st.caption("Reports contain best-effort redacted excerpts and metadata. Review before sharing.")
-    st.subheader("3 · Ask about this case")
-    for role, content in state.messages:
-        with st.chat_message(role):
-            st.text(content)
-    question = st.chat_input("Why was this flagged? What should I do next?", max_chars=1000)
-    if question:
-        with st.chat_message("user"):
-            st.text(question)
-        with st.chat_message("assistant"):
-            with st.spinner("Checking the question…"):
-                reply = engine.chat(question, report)
-            st.text(reply)
-        state.messages.extend([("user", question), ("assistant", reply)])
-        state.messages = state.messages[-20:]
+    render_chat(state, engine, report)

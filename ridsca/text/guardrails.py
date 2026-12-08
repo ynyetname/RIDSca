@@ -29,7 +29,7 @@ def safe_question(question):
 
 def validate_semantic(response, text):
     """Exact evidence support is necessary, but not sufficient: an independent audit follows."""
-    from .schema import SemanticResponse
+    from ridsca.core.schema import SemanticResponse
 
     result = SemanticResponse.model_validate(response)
     for item in result.findings:

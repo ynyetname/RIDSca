@@ -6,7 +6,7 @@ import ipaddress
 from pathlib import Path
 import re
 from urllib.parse import urlsplit, urlunsplit
-from .schema import Check, Finding
+from ridsca.core.schema import Check, Finding
 
 
 def extract_urls(text):

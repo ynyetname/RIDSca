@@ -1,4 +1,4 @@
-from .schema import Finding
+from ridsca.core.schema import Finding
 
 ACTIONS = [
     "Pause any requested payment, credential sharing, or app installation until independently verified.",
@@ -8,7 +8,7 @@ ACTIONS = [
 ]
 
 
-def fuse(findings: list[Finding], has_text=False):
+def fuse(findings: list[Finding]):
     # Identical/correlated categories count once even across OCR/transcript/message.
     by_category = {}
     for f in findings:

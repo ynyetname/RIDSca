@@ -4,7 +4,7 @@ import wave
 import zipfile
 import pytest
 from ridsca.parsing import parse_upload
-from ridsca.config import Settings
+from ridsca.core.config import Settings
 from ridsca.service import Analyzer
 
 

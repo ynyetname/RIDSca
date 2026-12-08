@@ -7,8 +7,8 @@ import subprocess
 import sys
 import tempfile
 import zipfile
-from .config import MAX_FILE_BYTES, MAX_TEXT, ROOT
-from .schema import ParsedInput
+from ridsca.core.config import MAX_FILE_BYTES, MAX_TEXT, ROOT
+from ridsca.core.schema import ParsedInput
 
 EXTENSIONS = {
     ".txt",
@@ -39,6 +39,10 @@ EXTENSIONS = {
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 AUDIO = {".wav", ".mp3", ".ogg", ".opus", ".amr", ".aac", ".m4a"}
 VIDEO = {".mp4", ".mov", ".avi", ".webm"}
+# Wall-clock limit for the parser subprocess. PDFs get more because scanned pages are OCR'd
+# (text.pdf.OCR_SECONDS of OCR, plus rendering and text extraction).
+PARSE_SECONDS = {".pdf": 110}
+DEFAULT_PARSE_SECONDS = 50
 
 
 def inspect_zip(data):
@@ -102,7 +106,7 @@ def parse_upload(name, data, source):
             [sys.executable, "-m", "ridsca.parser_worker", str(path), source],
             cwd=ROOT,
             capture_output=True,
-            timeout=50,
+            timeout=PARSE_SECONDS.get(ext, DEFAULT_PARSE_SECONDS),
             check=False,
         )
         if result.returncode or len(result.stdout) > 250_000:

@@ -8,7 +8,7 @@ into the Git repository.
 |---|---|---|
 | Mobile-first assistant | Responsive Streamlit app | No native Android/iOS shell, text-selection hook or OS share extension |
 | Related evidence / Add context | Multiple attachments and message in one case; edit and reanalyze | No persistent collaborative cases |
-| PDF / DOCX / PPTX / HTML / JSON / TXT | Bounded parsing with coverage notes | Legacy PPT rejected; scanned-PDF OCR and embedded media not read |
+| PDF / DOCX / PPTX / HTML / JSON / TXT | Bounded parsing with coverage notes | Legacy PPT rejected; scanned-PDF OCR limited to 5 pages; embedded DOCX/PPTX media not read |
 | Image OCR / QR | Tesseract English+Hindi; OpenCV QR; payload routed to content and URL analysis | OCR/QR errors possible; UPI payload is text, not a payment authorization or reputation check |
 | Voice/video transcription | Local Whisper, timestamps, up to 120 seconds | No diarization; unsupported/quiet media remains unknown |
 | Content screening | Transparent rules plus structured Qwen classifications and evidence audit | Not a trained/calibrated financial-scam classifier |

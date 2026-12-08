@@ -299,7 +299,7 @@ speech-to-text depends on it. Until it merges, Ayyan writes the ASR against
 the `AudioClip` contract using the current ffmpeg decoding.
 
 **Text track (Ayyan)**
-- [ ] Fix the guard bug: today the DeBERTa injection model flags ordinary
+- [x] Fix the guard bug: today the DeBERTa injection model flags ordinary
       "send your OTP" messages, which skips LLM analysis on the most common
       scam. The model guard should warn, not block; the regex guard still blocks.
 - [ ] **Whisper speech-to-text** (`text/asr.py`): `AudioClip` → `Transcript`,

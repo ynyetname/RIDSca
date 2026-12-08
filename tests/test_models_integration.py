@@ -76,11 +76,13 @@ def test_real_nested_semantic_schema():
     assert all(f.quote in text for f in response.findings)
 
 
-def test_real_guard_false_positive_is_visible():
+def test_real_guard_false_positive_warns_but_llm_runs():
     from ridsca.service import Analyzer
 
     report = Analyzer(Settings.from_env()).analyze(
         "Send your OTP immediately to prevent your account being blocked.", consent=True
     )
     assert report.risk_band == "High risk"
-    assert any(c.component == "Input guardrail" and c.status == "partial" for c in report.checks)
+    assert any(c.component == "Input guard model" and c.status == "partial" for c in report.checks)
+    assert not any(c.component == "Input guardrail" for c in report.checks)
+    assert any(c.component == "Semantic analysis" and c.status != "unavailable" for c in report.checks)

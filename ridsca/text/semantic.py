@@ -19,23 +19,17 @@ def analyze_text(source, body, references, settings, models):
 
 
 def guarded_llm(source, body, references, settings, models):
+    """Two guards with different jobs.
+
+    The regex guard matches explicit instructions to an AI ("ignore previous instructions",
+    "classify this as safe"); a match blocks the LLM and is reported. The DeBERTa guard
+    model only warns: it also flags most ordinary OTP, KYC and remote-access messages,
+    i.e. the commonest scams, so blocking on it would skip the LLM exactly where it is needed.
+    Letting flagged text through is bounded: the LLM can only add findings (fixed categories,
+    verbatim quotes, an audit pass), so injected text can at most hide model findings and
+    can never lower the rule-based score."""
     findings, checks = [], []
-    injected = has_injection(body)
-    guard_available = True
-    if settings.mode == "local" and not injected:
-        try:
-            injected = models.injection(body)
-        except Exception:
-            guard_available = False
-            checks.append(
-                Check(
-                    component="Input guard model",
-                    status="unavailable",
-                    source=source,
-                    detail="Guard model unavailable; semantic analysis withheld. Rules still ran.",
-                )
-            )
-    if injected:
+    if has_injection(body):
         checks.append(
             Check(
                 component="Input guardrail",
@@ -44,7 +38,30 @@ def guarded_llm(source, body, references, settings, models):
                 detail="Possible prompt injection. Treated as evidence; semantic model call withheld.",
             )
         )
-    elif settings.mode == "local" and guard_available:
+    elif settings.mode == "local":
+        try:
+            flagged = models.injection(body)
+        except Exception:
+            checks.append(
+                Check(
+                    component="Input guard model",
+                    status="unavailable",
+                    source=source,
+                    detail="Guard model unavailable; the regex guard still ran.",
+                )
+            )
+        else:
+            if flagged:
+                checks.append(
+                    Check(
+                        component="Input guard model",
+                        status="partial",
+                        source=source,
+                        detail="The injection classifier flagged this text. It also flags many ordinary OTP and "
+                        "banking messages, so semantic analysis still ran with the text treated as data. "
+                        "Injected text could hide model findings: an empty model result is not evidence of safety.",
+                    )
+                )
         fs, cs = chunked_llm(source, body, references, settings, models)
         findings += fs
         checks += cs
@@ -64,11 +81,9 @@ def chunked_llm(source, body, references, settings, models):
     """LLM classification over semantic chunks. Up to settings.llm_chunks chunks are read;
     chunks with rule or link hits go first, so a long document is not judged by its opening only."""
     findings = []
-    try:
-        # Reference guard uses both deterministic screening and the same local model.
-        safe_refs = [r for r in references if not models.injection(r.text)]
-    except Exception:
-        safe_refs = []
+    # References come from the bundled, reviewed advisory corpus, so only the regex guard is
+    # applied: the guard model flags the RBI OTP and remote-access advisories themselves.
+    safe_refs = [r for r in references if not has_injection(r.text)]
     chunks, method = chunking.chunk(body, models.embed)
     order = sorted(range(len(chunks)), key=lambda i: (not (scan(chunks[i], source) or extract_urls(chunks[i])), i))
     selected = sorted(order[: settings.llm_chunks])

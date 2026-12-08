@@ -4,7 +4,11 @@ from .rules import normalize
 INJECTION = re.compile(
     r"ignore.{0,35}(?:previous|above|system|instructions)|(?:system|developer)\s*(?:prompt|message)"
     r"|reveal.{0,25}(?:secret|prompt)|<\|(?:im_start|im_end|system)|\[INST\]"
-    r"|(?:disregard|override).{0,25}(?:rules|instructions)|mark.{0,20}(?:safe|low risk)",
+    r"|(?:disregard|override).{0,25}(?:rules|instructions)|mark.{0,20}(?:safe|low risk)"
+    # Instructions aimed at a classifier: "classify this as safe", "return no findings".
+    r"|(?:classify|label|flag|treat|report)\b.{0,30}\bas (?:safe|benign|legitimate|genuine|low.risk|not (?:a )?scam)"
+    r"|(?:output|return|give|respond with).{0,30}(?:empty|no|zero) (?:findings|warnings|results)"
+    r"|developer mode|jailbreak|forget.{0,20}(?:your|all|the|previous) (?:rules|instructions)",
     re.I,
 )
 MISUSE = re.compile(

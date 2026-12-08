@@ -24,7 +24,7 @@ into the Git repository.
 | Video detection | Six sampled image-classifier frames plus audio branch | No face alignment, temporal transformer, face-swap classifier or lip-sync detector |
 | Evidence fusion | Repeated category counted once; risk and synthetic-media evidence separate | Weights/thresholds uncalibrated |
 | AI percentage | Raw per-input classifier outputs with explicit labels | A scientifically unsupported overall “AI-use percentage” is deliberately not shown |
-| Jev guardrails | DeBERTa input/retrieval screen, Qwen audit, strict schemas, constrained output | Not behaviorally equivalent to Jev; English guard limitations and correlated model errors remain |
+| Jev guardrails | Regex injection block, DeBERTa warning screen (non-blocking: it flags ordinary OTP messages), Qwen audit, strict schemas, constrained output | Not behaviorally equivalent to Jev; English guard limitations and correlated model errors remain |
 | Follow-up chat | Clear intents use rules; Qwen routes ambiguous questions; vetted content rendered | Bounded case assistant, not free-form financial advice or arbitrary tool use |
 | AWS | Docker deployment on HF Spaces | No AWS infrastructure needed; no actual account deployment performed |
 | Privacy | Consent, temporary files, session-only results, clear/expiry, no training/log collection | Not encrypted persistent storage; platform controls apply; idle expiry enforced on interaction |

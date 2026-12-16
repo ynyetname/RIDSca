@@ -20,7 +20,7 @@ from ridsca.text.guardrails import redact
 from ridsca.text.models import TextModels
 from ridsca.text.pdf import analyze_pdf
 from ridsca.text.retrieval import Retriever
-from ridsca.text.semantic import analyze_text
+from ridsca.text.semantic import analyze_text, has_hits
 from .fusion import ACTIONS, fuse
 from .parsing import parse_upload
 
@@ -119,8 +119,11 @@ class Analyzer:
         checks.extend(budget_checks)
         refs, retrieval_checks = self.retriever.search("\n".join(b for _, b in texts)[:4000])
         checks.extend(retrieval_checks)
+        # A file-level finding, or a rule or link hit in any text of the case, disables the
+        # fast-scan early exit for every text, so attachment order does not matter.
+        flagged = bool(findings) or any(has_hits(source, body) for source, body in texts)
         for source, body in texts:
-            fs, cs = analyze_text(source, body, refs, self.settings, self.text_models)
+            fs, cs = analyze_text(source, body, refs, self.settings, self.text_models, case_flagged=flagged)
             findings.extend(fs)
             checks.extend(cs)
         # Keep evidence from separate inputs, collapse repeated exact findings.

@@ -1,11 +1,22 @@
-"""Text-track model loaders: LLM, prompt-injection guard, embeddings, reranker, Whisper.
+"""Text-track model loaders: LLM, prompt-injection guard, fast scan, embeddings, reranker, Whisper.
 Local inference only; pinned revisions from data/models.lock.json."""
 
 import json
+import math
 import time
+from pathlib import Path
+from ridsca.core.config import ROOT
 from ridsca.core.model_cache import ModelCache
 from ridsca.core.schema import SemanticResponse, ChatSelection, EvidenceAudit
 from .guardrails import validate_semantic
+
+
+def sigmoid(z):
+    """Logistic function without overflow for large |z|."""
+    if z >= 0:
+        return 1 / (1 + math.exp(-z))
+    e = math.exp(z)
+    return e / (1 + e)
 
 
 class TextModels(ModelCache):
@@ -122,6 +133,41 @@ class TextModels(ModelCache):
             if label == "INJECTION" and output["score"] >= 0.8:
                 return True
         return False
+
+    def fast_scan(self, text):
+        """Returns (probability the short message is risky, exit threshold).
+
+        A logistic-regression head made by scripts/train_fast_scan.py on public SMS data
+        (risky = spam or smishing), applied to the same pinned multilingual-e5-small vectors
+        used for retrieval, so no extra model is loaded. The head is plain JSON (no pickle)
+        and is refused unless it was trained on the embedding model and revision in use."""
+
+        def load():
+            import numpy as np
+
+            path = Path(self.s.fast_scan_head)
+            head = json.loads((path if path.is_absolute() else ROOT / path).read_text(encoding="utf-8"))
+            if (head.get("embed_model"), head.get("embed_revision")) != (
+                self.s.embed_model,
+                self.revision(self.s.embed_model),
+            ):
+                raise ValueError("Fast-scan head was trained on a different embedding model or revision")
+            # The head's output is P(risky); check the label by name, never assume it.
+            if head.get("positive_label") != "risky" or head.get("prefix") != "query: ":
+                raise ValueError("Unexpected fast-scan head label or input prefix")
+            weights = np.asarray(head["weights"], dtype=np.float64)
+            bias, threshold = float(head["bias"]), float(head["threshold"])
+            if weights.ndim != 1 or not np.isfinite(weights).all() or not math.isfinite(bias):
+                raise ValueError("Invalid fast-scan head weights")
+            if not 0 < threshold < 1:
+                raise ValueError("Fast-scan threshold out of range")
+            return weights, bias, threshold
+
+        weights, bias, threshold = self._get("fast_scan", load)
+        vector = self.embed([text], query=True)[0]
+        if vector.shape != weights.shape:
+            raise ValueError("Embedding size does not match the fast-scan head")
+        return sigmoid(float(vector @ weights) + bias), threshold
 
     def embed(self, texts, query=False):
         def load():

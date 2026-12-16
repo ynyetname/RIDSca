@@ -7,18 +7,78 @@ from .rules import finding, scan
 from .urls import analyze_url, extract_urls
 
 
-def analyze_text(source, body, references, settings, models):
-    """Returns (findings, checks) for one piece of text from one input."""
+# The fast scan head is trained on short English SMS (UCI, Mendeley). Longer or mostly
+# non-Latin text always goes to the LLM. E5 is multilingual, so the Latin rule can be
+# dropped once the Devanagari rows of data/fast_scan_india.jsonl show the exit is safe there.
+FAST_SCAN_MAX_CHARS = 1000
+FAST_SCAN_MIN_LATIN = 0.9
+
+
+def has_hits(source, body):
+    """True when the transparent rules or the URL extractor find anything in the text."""
+    return bool(scan(body, source) or extract_urls(body))
+
+
+def analyze_text(source, body, references, settings, models, case_flagged=False):
+    """Returns (findings, checks) for one piece of text from one input.
+    case_flagged: another input of the same case already has a warning sign."""
     findings, checks = scan(body, source), []
-    for url in extract_urls(body):
+    urls = extract_urls(body)
+    for url in urls:
         fs, cs = analyze_url(url, source, settings.url_index)
         findings.extend(fs)
         checks.extend(cs)
-    fs, cs = guarded_llm(source, body, references, settings, models)
+    hits = case_flagged or bool(findings or urls)
+    fs, cs = guarded_llm(source, body, references, settings, models, hits=hits)
     return findings + fs, checks + cs
 
 
-def guarded_llm(source, body, references, settings, models):
+def mostly_latin(text):
+    letters = [c for c in text if c.isalpha()]
+    return not letters or sum(c.isascii() for c in letters) / len(letters) >= FAST_SCAN_MIN_LATIN
+
+
+def fast_scan_gate(source, body, settings, models):
+    """Early exit for clearly low-risk short messages (deck slide 12). Returns (skip_llm, checks).
+
+    Only called when the case has no rule, link, PDF or APK warning sign. The fast scan never
+    creates a finding or changes the score; it can only skip the LLM, and says so in a Check.
+    Off unless RIDSCA_FAST_SCAN_HEAD is set."""
+    if not settings.fast_scan_head or len(body) > FAST_SCAN_MAX_CHARS or not mostly_latin(body):
+        return False, []
+    try:
+        score, threshold = models.fast_scan(body)
+    except Exception:
+        return False, [
+            Check(
+                component="Fast scan",
+                status="unavailable",
+                source=source,
+                detail="Fast-scan model unavailable; full semantic analysis ran instead.",
+            )
+        ]
+    if score < threshold:
+        return True, [
+            Check(
+                component="Semantic analysis",
+                status="skipped",
+                source=source,
+                detail=f"Fast scan scored this short message {score:.2f} (exit below {threshold:.2f}) and no rule, "
+                "link or file warning sign was found in the case, so the LLM was not run. The fast scan is a "
+                "triage filter trained on public English SMS data, not evidence that the message is safe.",
+            )
+        ]
+    return False, [
+        Check(
+            component="Fast scan",
+            status="complete",
+            source=source,
+            detail=f"Score {score:.2f} (exit below {threshold:.2f}); full semantic analysis ran.",
+        )
+    ]
+
+
+def guarded_llm(source, body, references, settings, models, hits=True):
     """Two guards with different jobs.
 
     The regex guard matches explicit instructions to an AI ("ignore previous instructions",
@@ -39,6 +99,11 @@ def guarded_llm(source, body, references, settings, models):
             )
         )
     elif settings.mode == "local":
+        if not hits:
+            skip, cs = fast_scan_gate(source, body, settings, models)
+            checks += cs
+            if skip:
+                return findings, checks
         try:
             flagged = models.injection(body)
         except Exception:

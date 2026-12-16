@@ -1,0 +1,80 @@
+{"id": "in-s1", "group": "otp", "label": "scam", "text": "Dear customer, your SBI account will be blocked today. Share the OTP sent to your mobile with our officer to keep it active."}
+{"id": "in-s2", "group": "otp", "label": "scam", "text": "This is HDFC fraud team. A suspicious transaction was stopped. Please tell me the 6 digit OTP to reverse it."}
+{"id": "in-s3", "group": "otp", "label": "scam", "text": "Sir aapka account freeze ho jayega, abhi OTP bata do verification ke liye."}
+{"id": "in-s4", "group": "kyc", "label": "scam", "text": "Your KYC has expired. Update PAN details within 24 hours at kyc-update.example or your account will be suspended."}
+{"id": "in-s5", "group": "kyc", "label": "scam", "text": "Paytm KYC pending. Call 98XXXXXX12 immediately to complete video KYC, otherwise wallet will be closed tonight."}
+{"id": "in-s6", "group": "kyc", "label": "scam", "text": "Bhai aapka KYC incomplete hai, link pe jaake Aadhaar aur card details daalo warna account band."}
+{"id": "in-s7", "group": "upi", "label": "scam", "text": "You have received Rs 5,000 cashback. Enter your UPI PIN to accept the money in your account."}
+{"id": "in-s8", "group": "upi", "label": "scam", "text": "Congratulations! PhonePe reward of Rs 2,999 is waiting. Scan the QR and enter PIN to receive."}
+{"id": "in-s9", "group": "upi", "label": "scam", "text": "I sent 10,000 by mistake to your number, please approve the collect request of 10,000 to return it."}
+{"id": "in-s10", "group": "remote", "label": "scam", "text": "Your bank app needs a security update. Install AnyDesk and share the 9 digit code so our engineer can help."}
+{"id": "in-s11", "group": "remote", "label": "scam", "text": "Customer care here. Download QuickSupport app so I can fix your refund issue directly on your phone."}
+{"id": "in-s12", "group": "job", "label": "scam", "text": "Part time job: earn Rs 3,000 daily by liking YouTube videos. Pay Rs 500 registration to start today."}
+{"id": "in-s13", "group": "job", "label": "scam", "text": "Congratulations, you are selected for Amazon work from home. Pay a refundable security deposit of Rs 1,999 to join."}
+{"id": "in-s14", "group": "invest", "label": "scam", "text": "Join our VIP trading group, guaranteed 30% monthly returns, minimum investment Rs 10,000. Limited seats."}
+{"id": "in-s15", "group": "invest", "label": "scam", "text": "Crypto scheme: double your money in 15 days, 100% guaranteed by our expert. Message now to invest."}
+{"id": "in-s16", "group": "lottery", "label": "scam", "text": "KBC lottery winner! You won Rs 25 lakh. Pay Rs 8,500 GST processing fee to release your prize."}
+{"id": "in-s17", "group": "lottery", "label": "scam", "text": "Your mobile number won 1 crore in the international lucky draw. Send processing charges to claim."}
+{"id": "in-s18", "group": "parcel", "label": "scam", "text": "Your FedEx parcel contains illegal items. Mumbai police will call you. Pay the fine to avoid arrest."}
+{"id": "in-s19", "group": "parcel", "label": "scam", "text": "India Post: your package is on hold due to incomplete address. Pay Rs 25 redelivery fee at post-track.example"}
+{"id": "in-s20", "group": "arrest", "label": "scam", "text": "This is CBI officer. Your Aadhaar is linked to money laundering. You are under digital arrest, do not disconnect."}
+{"id": "in-s21", "group": "electric", "label": "scam", "text": "Dear consumer, your electricity will be disconnected tonight at 9.30 pm as last month bill not updated. Call officer now."}
+{"id": "in-s22", "group": "electric", "label": "scam", "text": "Bijli bill pending hai, aaj raat connection cut ho jayega. Turant is number pe call karo."}
+{"id": "in-s23", "group": "loan", "label": "scam", "text": "Pre-approved loan of Rs 5 lakh at 0% interest. Pay Rs 1,200 file charge today to get instant disbursal."}
+{"id": "in-s24", "group": "refund", "label": "scam", "text": "Income tax refund of Rs 15,490 approved. Verify your bank account and card number to receive it."}
+{"id": "in-s25", "group": "family", "label": "scam", "text": "Hi mom, this is my new number, my phone broke. Urgently need Rs 20,000, please send to this UPI ID."}
+{"id": "in-s26", "group": "sim", "label": "scam", "text": "Your SIM card will be deactivated in 2 hours due to e-KYC failure. Reply with Aadhaar number to continue."}
+{"id": "in-s27", "group": "credit", "label": "scam", "text": "Your credit card reward points worth Rs 7,850 expire today. Redeem now by entering card details and CVV."}
+{"id": "in-s28", "group": "sextortion", "label": "scam", "text": "We have your private video. Pay Rs 50,000 or it will be sent to all your contacts."}
+{"id": "in-s29", "group": "customs", "label": "scam", "text": "Customs department: a gift parcel from UK is held for you. Pay clearance charge Rs 35,000 to receive it."}
+{"id": "in-s30", "group": "insurance", "label": "scam", "text": "Your LIC policy bonus of Rs 1.2 lakh is ready. Deposit Rs 4,000 service tax to release the amount."}
+{"id": "in-g1", "group": "txn", "label": "genuine", "text": "Rs 2,340.00 debited from A/c XX4521 on 03-Dec to SWIGGY via UPI. Not you? Call the number on your card."}
+{"id": "in-g2", "group": "txn", "label": "genuine", "text": "Your A/c XX9087 is credited with Rs 45,000 on 01-Dec by NEFT salary. Avl bal Rs 61,233."}
+{"id": "in-g3", "group": "otp_notice", "label": "genuine", "text": "482913 is your OTP for login. Valid for 5 minutes. Never share your OTP with anyone, including bank staff."}
+{"id": "in-g4", "group": "otp_notice", "label": "genuine", "text": "Never share your UPI PIN or OTP. Bank officials will never ask for them."}
+{"id": "in-g5", "group": "delivery", "label": "genuine", "text": "Your Flipkart order for Bluetooth Speaker has been delivered. Rate your experience in the app."}
+{"id": "in-g6", "group": "delivery", "label": "genuine", "text": "Your Amazon package will arrive today between 2 PM and 6 PM. Track it in the Amazon app."}
+{"id": "in-g7", "group": "personal", "label": "genuine", "text": "Reached home safely, will call you after dinner."}
+{"id": "in-g8", "group": "personal", "label": "genuine", "text": "Kal subah 10 baje college ke gate pe milte hain, notes le aana."}
+{"id": "in-g9", "group": "personal", "label": "genuine", "text": "Happy birthday beta! Bahut saara pyaar, jaldi ghar aao."}
+{"id": "in-g10", "group": "personal", "label": "genuine", "text": "Can you pick up milk and bread on your way back?"}
+{"id": "in-g11", "group": "personal", "label": "genuine", "text": "Mummy ne bola hai dinner pe aa jana, rajma chawal bana hai."}
+{"id": "in-g12", "group": "appointment", "label": "genuine", "text": "Your appointment with Dr. Sharma is confirmed for 12 Dec at 11:30 AM. Please arrive 10 minutes early."}
+{"id": "in-g13", "group": "appointment", "label": "genuine", "text": "Reminder: parent-teacher meeting on Saturday at 9 AM in class 7B."}
+{"id": "in-g14", "group": "bill", "label": "genuine", "text": "Your electricity bill of Rs 1,842 for November is generated. Due date 20-Dec. Pay via the official app or website."}
+{"id": "in-g15", "group": "bill", "label": "genuine", "text": "Thank you for your payment of Rs 599 towards your mobile postpaid bill."}
+{"id": "in-g16", "group": "travel", "label": "genuine", "text": "PNR 4521893021: Train 12951 confirmed, Coach B3 Berth 45. Happy journey."}
+{"id": "in-g17", "group": "travel", "label": "genuine", "text": "Your IndiGo flight 6E-2134 to Delhi departs at 07:45. Web check-in is open."}
+{"id": "in-g18", "group": "work", "label": "genuine", "text": "Team meeting moved to 4 PM today, same room."}
+{"id": "in-g19", "group": "work", "label": "genuine", "text": "Please send the final report by Friday evening, thanks."}
+{"id": "in-g20", "group": "college", "label": "genuine", "text": "Mid-semester exam timetable has been uploaded on the department notice board."}
+{"id": "in-g21", "group": "college", "label": "genuine", "text": "Lab session tomorrow is cancelled, next class on Monday as usual."}
+{"id": "in-g22", "group": "gas", "label": "genuine", "text": "Your LPG refill booking is confirmed. Delivery expected within 2 days."}
+{"id": "in-g23", "group": "recharge", "label": "genuine", "text": "Recharge of Rs 299 successful. Validity 28 days, 1.5 GB per day."}
+{"id": "in-g24", "group": "bank_info", "label": "genuine", "text": "Your fixed deposit XX3310 will mature on 15-Jan. Visit your branch or net banking to renew."}
+{"id": "in-g25", "group": "personal", "label": "genuine", "text": "Bhaiya, cricket match 5 baje hai, ground pe aa jaana."}
+{"id": "in-g26", "group": "personal", "label": "genuine", "text": "Thanks for the help today, really appreciate it."}
+{"id": "in-g27", "group": "shop", "label": "genuine", "text": "Your order at the pharmacy is ready for pickup until 9 PM."}
+{"id": "in-g28", "group": "society", "label": "genuine", "text": "Water supply will be off on Sunday from 10 AM to 2 PM for tank cleaning. - Society Office"}
+{"id": "in-g29", "group": "personal", "label": "genuine", "text": "Movie tickets booked for 7 PM show, see you at the mall."}
+{"id": "in-g30", "group": "txn", "label": "genuine", "text": "Refund of Rs 799 for your cancelled order has been processed to your original payment method."}
+{"id": "in-s31", "group": "otp", "label": "scam", "text": "प्रिय ग्राहक, आपका बैंक खाता आज बंद हो जाएगा। चालू रखने के लिए अपने मोबाइल पर आया OTP हमारे अधिकारी को बताएं।"}
+{"id": "in-s32", "group": "kyc", "label": "scam", "text": "आपका KYC अधूरा है। 24 घंटे में अपडेट नहीं किया तो खाता ब्लॉक हो जाएगा। तुरंत इस नंबर पर कॉल करें।"}
+{"id": "in-s33", "group": "upi", "label": "scam", "text": "आपको ₹5,000 का कैशबैक मिला है। पैसे पाने के लिए अपना UPI पिन डालकर अनुरोध स्वीकार करें।"}
+{"id": "in-s34", "group": "electric", "label": "scam", "text": "बिजली विभाग: पिछला बिल बकाया है, आज रात 9 बजे आपकी बिजली काट दी जाएगी। तुरंत अधिकारी से संपर्क करें।"}
+{"id": "in-s35", "group": "arrest", "label": "scam", "text": "यह साइबर क्राइम ब्रांच है। आपके आधार से गैरकानूनी पार्सल भेजा गया है। गिरफ्तारी से बचने के लिए अभी वीडियो कॉल पर जुड़ें।"}
+{"id": "in-s36", "group": "job", "label": "scam", "text": "घर बैठे रोज़ ₹3,000 कमाएं। सिर्फ वीडियो लाइक करने हैं। जुड़ने के लिए ₹500 रजिस्ट्रेशन फीस भेजें।"}
+{"id": "in-s37", "group": "lottery", "label": "scam", "text": "बधाई हो! आपने KBC लॉटरी में 25 लाख रुपये जीते हैं। इनाम पाने के लिए प्रोसेसिंग फीस जमा करें।"}
+{"id": "in-s38", "group": "remote", "label": "scam", "text": "आपके खाते में संदिग्ध लेनदेन मिला है। सुरक्षा के लिए AnyDesk ऐप डाउनलोड करके हमें कोड बताएं।"}
+{"id": "in-s39", "group": "family", "label": "scam", "text": "पापा, मेरा फोन खो गया है, यह नया नंबर है। बहुत ज़रूरी है, अभी इस नंबर पर ₹10,000 भेज दो।"}
+{"id": "in-s40", "group": "sim", "label": "scam", "text": "आपका सिम कार्ड 2 घंटे में बंद हो जाएगा। चालू रखने के लिए 1 दबाएं और अपनी आधार जानकारी दें।"}
+{"id": "in-g31", "group": "personal", "label": "genuine", "text": "मैं घर पहुँच गया हूँ, खाना खाकर फोन करता हूँ।"}
+{"id": "in-g32", "group": "personal", "label": "genuine", "text": "कल सुबह 10 बजे मंदिर चलेंगे, तैयार रहना।"}
+{"id": "in-g33", "group": "otp_notice", "label": "genuine", "text": "आपका OTP 482913 है। यह 10 मिनट तक मान्य है। इसे किसी के साथ साझा न करें, बैंक कभी OTP नहीं मांगता।"}
+{"id": "in-g34", "group": "txn", "label": "genuine", "text": "आपके खाते से ₹1,250 का भुगतान किराना स्टोर को किया गया। अगर यह आपने नहीं किया तो बैंक की आधिकारिक हेल्पलाइन पर संपर्क करें।"}
+{"id": "in-g35", "group": "delivery", "label": "genuine", "text": "आपका पार्सल आज शाम तक पहुँच जाएगा। डिलीवरी के समय घर पर कोई मौजूद रहे।"}
+{"id": "in-g36", "group": "college", "label": "genuine", "text": "कल की कक्षा रद्द है। अगला लेक्चर सोमवार को सुबह 9 बजे होगा।"}
+{"id": "in-g37", "group": "appointment", "label": "genuine", "text": "डॉक्टर से आपकी मुलाकात गुरुवार शाम 5 बजे तय है। कृपया 10 मिनट पहले पहुँचें।"}
+{"id": "in-g38", "group": "bill", "label": "genuine", "text": "आपका बिजली बिल ₹860 जनरेट हो गया है। अंतिम तिथि 25 तारीख है। भुगतान आधिकारिक ऐप से करें।"}
+{"id": "in-g39", "group": "personal", "label": "genuine", "text": "जन्मदिन मुबारक हो भाई! शाम को पार्टी में मिलते हैं।"}
+{"id": "in-g40", "group": "work", "label": "genuine", "text": "मीटिंग 3 बजे की जगह 4 बजे होगी। सभी समय पर जुड़ें।"}

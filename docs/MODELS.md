@@ -14,6 +14,7 @@ for the default models. Custom models require compatible output labels/schemas.
 | [SYSTRAN/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) | MIT | Whisper small in CTranslate2 format |
 | [mo-thecreator/Deepfake-audio-detection](https://huggingface.co/mo-thecreator/Deepfake-audio-detection) | Apache-2.0 | Wav2Vec2 audio classification |
 | [dima806/ai_vs_real_image_detection](https://huggingface.co/dima806/ai_vs_real_image_detection) | Apache-2.0 | ViT image classification |
+| Fast-scan head over multilingual-e5-small, made by `scripts/train_fast_scan.py` (optional, off by default; a JSON file, no extra model) | training data CC BY 4.0 | Triage that may skip the LLM; see [FAST_SCAN.md](FAST_SCAN.md) |
 
 The code loads Hugging Face neural checkpoints with safetensors and remote custom
 code disabled. Llama.cpp loads the official quantized GGUF. No hosted inference

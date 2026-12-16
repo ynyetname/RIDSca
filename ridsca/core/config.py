@@ -24,6 +24,9 @@ class Settings:
     image_model: str = "dima806/ai_vs_real_image_detection"
     audio_model: str = "mo-thecreator/Deepfake-audio-detection"
     whisper_model: str = "small"
+    # Fast scan: a small JSON classifier over embed_model vectors, made by
+    # scripts/train_fast_scan.py (e.g. data/fast_scan_head.json). Empty = off.
+    fast_scan_head: str = ""
     llm_chunks: int = 3  # ~5,000-character chunks the LLM reads per input (up to ~90 s each on CPU)
     url_index: str = "local_data/url_reputation.csv"
     apk_index: str = "local_data/apk_metadata.sqlite"

@@ -46,7 +46,8 @@ def main():
     except Exception as exc:
         # Do not leak paths, document text, or subprocess diagnostics.
         result = {"error": f"Unable to parse this file ({type(exc).__name__})."}
-    print(json.dumps(result, ensure_ascii=False))
+    # Always UTF-8: on Windows the default stdout code page cannot encode Hindi or the OCR page labels.
+    sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode("utf-8") + b"\n")
 
 
 if __name__ == "__main__":

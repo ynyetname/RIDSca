@@ -87,3 +87,9 @@ def test_apk_hash_without_execution():
         z.writestr("AndroidManifest.xml", '<manifest package="example.synthetic"/>')
     p = parse_upload("test.apk", b.getvalue(), "a")
     assert p.kind == "apk" and len(p.metadata["sha256"]) == 64
+
+
+def test_non_ascii_text_survives_parser_worker():
+    # The worker's stdout must be UTF-8 on every OS (Windows defaults to a legacy code page).
+    text = "आपका खाता बंद हो जाएगा · OTP भेजें"
+    assert text in parse_upload("hindi.txt", text.encode("utf-8"), "a").text

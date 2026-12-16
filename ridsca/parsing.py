@@ -111,7 +111,7 @@ def parse_upload(name, data, source):
         )
         if result.returncode or len(result.stdout) > 250_000:
             raise ValueError("Parser failed or exceeded resource limits")
-        obj = json.loads(result.stdout)
+        obj = json.loads(result.stdout.decode("utf-8"))
         if "error" in obj:
             raise ValueError(obj["error"])
         return ParsedInput.model_validate(obj)

@@ -9,16 +9,28 @@ REFUSAL = (
 )
 
 
+# The DeBERTa guard also flags many ordinary OTP and banking questions, so here (as in
+# analysis) it only warns. The regex and misuse guards in allowed() still block, and the
+# model can only pick a topic and known finding ids, never write the reply.
+GUARD_NOTE = (
+    "\n\nNote: the injection classifier flagged this question. It also flags many ordinary "
+    "OTP and banking questions, so this reply is built only from the checked case report."
+)
+
+
 def allowed(question):
     return safe_question(question)
 
 
 def answer(question, report, settings, models):
-    topic, ids = explicit_chat_topic(question), []
+    topic, ids, note = explicit_chat_topic(question), [], ""
     if settings.mode == "local":
         try:
             if models.injection(question):
-                return "This question was withheld by the input guard. Ask about the findings or next steps."
+                note = GUARD_NOTE
+        except Exception:
+            pass  # guard model unavailable; the regex guard already ran in allowed()
+        try:
             if topic is None:
                 selection = models.chat(question, report)
                 known = {f.id for f in report.findings}
@@ -26,8 +38,12 @@ def answer(question, report, settings, models):
                     raise ValueError("Unknown evidence citation")
                 topic, ids = selection.topic, selection.finding_ids
         except Exception:
-            return "The model could not provide a checked reply. " + report.summary + "\n\n" + "\n".join(report.actions[:3])
-    topic = topic or "findings"
+            fallback = report.summary + "\n\n" + "\n".join(report.actions[:3])
+            return "The model could not provide a checked reply. " + fallback + note
+    return reply(topic or "findings", ids, report) + note
+
+
+def reply(topic, ids, report):
     if topic == "actions":
         return "\n\n".join(report.actions)
     if topic == "media":

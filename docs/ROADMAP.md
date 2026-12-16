@@ -35,7 +35,7 @@ git clone https://github.com/ynyetname/RIDSca.git
 cd RIDSca
 conda create -n ridsca python=3.11 -y
 conda activate ridsca
-pip install -e ".[media]"        # after Phase 0 adds the extras
+pip install -e ".[media]"
 ```
 
 **Ayyan's daily flow (straight to `main`):**
@@ -137,9 +137,8 @@ uses them.
 
 ## 2. Code structure (Phase 0)
 
-Today `models.py`, `media.py`, `parser_worker.py` and `service.py` mix both
-tracks, so both of you would edit the same files constantly. **Restructure
-before Priyanshu starts.** Done later, it causes painful merge conflicts.
+**Done in `faa95c0`.** Before it, `models.py`, `media.py`, `parser_worker.py`
+and `service.py` mixed both tracks. Files marked with a phase below do not exist yet.
 
 ```
 ridsca/
@@ -268,20 +267,24 @@ pattern in `tests/test_core.py` already works this way and should be extended.
 Phases run in parallel across the two tracks. Each phase ends with a merged,
 working `main` and a short demo to each other.
 
+Text and shared ticks checked against the code on 2026-12-17 (after `0d6ff0c`).
+Media ticks are Priyanshu's to update.
+
 ### Phase 0: Setup (Ayyan first, then Priyanshu joins)
 
 **Ayyan**
-- [ ] Fix existing defects:
+- [x] Fix existing defects:
   - Restore the Hugging Face YAML block at the top of `README.md` (removed in `6441309`).
   - Restore `NOTICE.md` (removed in `e896d9b`; still linked from the README and `deploy_hf.py`).
   - Remove unused `rank-bm25` from `requirements.txt`.
   - Remove unused `has_text` from `fusion.fuse()`.
-- [ ] Restructure into `core/`, `text/`, `media/`, `ui/` (section 2). Keep
-      behaviour identical and all tests green.
-- [ ] Add the contracts from section 2 to `core/schema.py`.
-- [ ] Split dependencies into `[text]`, `[media]`, `[all]` extras.
-- [ ] Add CODEOWNERS, a pull request template, the `main` ruleset (with
-      admin bypass), and the Projects board; add Priyanshu as a collaborator.
+- [x] Restructure into `core/`, `text/`, `media/`, `ui/` (section 2). Keep
+      behaviour identical and all tests green. (`faa95c0`)
+- [x] Add the contracts from section 2 to `core/schema.py`.
+- [x] Split dependencies into `[text]`, `[media]`, `[all]` extras.
+- [x] Add CODEOWNERS and a pull request template.
+- [ ] Add the `main` ruleset (with admin bypass) and the Projects board; add
+      Priyanshu as a collaborator. (GitHub settings, not visible in the code: ask owner.)
 
 **Priyanshu (in parallel)**
 - [ ] Accept the invitation, clone, set up the environment, run the test suite.
@@ -302,9 +305,15 @@ the `AudioClip` contract using the current ffmpeg decoding.
 - [x] Fix the guard bug: today the DeBERTa injection model flags ordinary
       "send your OTP" messages, which skips LLM analysis on the most common
       scam. The model guard should warn, not block; the regex guard still blocks.
+      (`3c95601`, analysis only.)
+- [x] Same fix in follow-up chat (`text/chat.py`): the DeBERTa guard adds a
+      note to the reply instead of withholding the question.
 - [ ] **Whisper speech-to-text** (`text/asr.py`): `AudioClip` → `Transcript`,
       using the clip's speech regions; check Hindi, English and mixed Hinglish;
       compare Whisper sizes for accuracy vs. CPU time.
+      Partial: `text/asr.py` turns an `AudioClip` into a timestamped `Transcript`
+      with Whisper small; speech regions, the Hinglish check and the size
+      comparison are not done.
 - [ ] Transcript analysis: run rules and the LLM on transcript segments and
       attach timestamps to findings.
 - [x] Semantic chunker for long documents (deck slide 12, Smart Parser).
@@ -312,6 +321,8 @@ the `AudioClip` contract using the current ffmpeg decoding.
 - [ ] Switch reranking to **FlashRank** (deck slide 12).
 - [ ] Expand `data/advisories.json` from 5 to 50–80 curated entries (RBI,
       I4C, NPCI/UPI, CERT-In, SEBI, Sanchar Saathi/Chakshu).
+- [x] Rules for common Indian scams in English, Hindi (Devanagari) and Hinglish,
+      e.g. "OTP bata do", processing charges, digital arrest (`text/rules.py`).
 - [ ] URL lookalike-domain detection against real bank, UPI and government domains.
 - [ ] APK impersonation check: app label vs. official package name.
 - [ ] **Text evaluation set**: 200–500 labelled scam and genuine messages
@@ -339,8 +350,12 @@ the `AudioClip` contract using the current ffmpeg decoding.
 - [ ] **CRAG + web search fallback** (slide 12): query rewriting, web search
       using only redacted claims (never the raw message), retrieval guardrail,
       FlashRank, evidence fusion.
-- [ ] **DeBERTa-v3-small fast scan** (slide 12): fine-tune on the text
-      evaluation set's training split; early exit for clearly low-risk input.
+- [ ] **Fast scan** (slide 12 names DeBERTa-v3-small): early exit for clearly
+      low-risk input. In progress, built as a logistic head over the existing
+      multilingual-e5-small vectors instead (no extra model, trains on CPU).
+      Trains on the UCI and Mendeley SMS sets; `data/fast_scan_india.jsonl`
+      is the held-out check, because the text evaluation set does not exist
+      yet. Off until a head passes the Indian check. See `docs/FAST_SCAN.md`.
 - [ ] **LLM explanations + output guardrail** with a revise-and-recheck loop
       (slide 13), falling back to fixed text when the check fails.
 - [ ] Guardrail adapter with the current local guard as default and an

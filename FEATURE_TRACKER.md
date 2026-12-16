@@ -1,6 +1,6 @@
 # Feature tracker
 
-Status is checked against the code at commit `3c95601` (2026-12-11), not
+Status is checked against the code on 2026-12-17 (after `0d6ff0c`), not
 against the docs. Deck-to-code mapping: [docs/FEATURES.md](docs/FEATURES.md).
 Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -25,7 +25,8 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 | Feature | Status | Where / evidence |
 |---|---|---|
-| Rule catalogue (OTP/credentials, urgency, remote access, advance fee, returns) | Done | `text/rules.py` |
+| Rule catalogue (OTP/credentials, urgency, remote access, advance fee, returns, APK install, unexpected money request) | Done | `text/rules.py` |
+| Common Indian scam rules: English (fees, remote apps, card details, disconnection, arrest/parcel/sextortion threats, % returns), Hindi and Hinglish (negation inside the match) | Done | `text/rules.py`; tests in `tests/test_rules_india.py`. UPI collect requests and "send money to my new number" go to the new `money_request` category (weight 55). The LLM schema (`core/schema.py` `SemanticFinding`) still lists only the six older categories, so only rules can raise it |
 | Offline URL checks (transport, IP host, shortener, deception, APK link) | Done | `text/urls.py` |
 | Local URL reputation CSV | Done | `text/urls.py`, `data/url_reputation.example.csv` |
 | URL lookalike-domain detection vs real bank/UPI/gov domains | Pending | not in code |
@@ -43,8 +44,9 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 | Advisory corpus 50–80 entries | Pending | `data/advisories.json` has 5 |
 | Whisper speech-to-text | In progress | `text/asr.py` works on the whole clip; speech regions and segment confidence not used |
 | Transcript analysis with timestamped findings | In progress | transcript text goes through `analyze_text`; `Finding` has no timestamps |
-| Follow-up chat (topic + finding ids, report-assembled replies) | Broken | `text/chat.py`: in local mode the DeBERTa guard withholds ordinary questions such as "Why was the OTP request flagged?" |
-| DeBERTa-v3-small fast scan, CRAG/web fallback, sufficiency grader | Pending | Phase 2 |
+| Follow-up chat (topic + finding ids, report-assembled replies) | Done | `text/chat.py`; the DeBERTa guard only adds a note to the reply, regex and misuse guards still refuse |
+| Fast scan (deck: DeBERTa-v3-small; built: E5 + logistic head; early exit only, never adds risk) | In progress | Gate, JSON-head loader, CPU training script and tests done (`text/semantic.py`, `text/models.py`, `scripts/train_fast_scan.py`). No head shipped: a UCI-only head lets 4 Indian scams skip the LLM, so it stays off. [docs/FAST_SCAN.md](docs/FAST_SCAN.md) |
+| CRAG/web fallback, evidence-sufficiency grader | Pending | Phase 2 |
 
 ## Media analysis (owner: Priyanshu)
 
@@ -80,18 +82,15 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Known issues
 
-1. **Chat guard withholds ordinary questions** (local mode). `chat.answer` still
-   blocks on `models.injection(question)`; the analysis path was fixed in
-   `3c95601`, the chat path was not.
-2. **Regex guard false positive.** "The system message said the server is down"
+1. **Regex guard false positive.** "The system message said the server is down"
    matches `INJECTION` and blocks the LLM for that text.
-3. **Unfilled contract fields.** `AudioClip.speech`, `TranscriptSegment.confidence`,
+2. **Unfilled contract fields.** `AudioClip.speech`, `TranscriptSegment.confidence`,
    `MediaSignal.reliability`, `reason` and `calibrated` are always defaults.
-4. **Silent truncation limits.** PDF reads only the first 20 pages; each text is cut at
+3. **Silent truncation limits.** PDF reads only the first 20 pages; each text is cut at
    16,000 chars; the retrieval query uses only the first 4,000 chars of the case
    (`service.py`). Checks report the PDF page cap; the retrieval cap is not reported.
-5. **Only 5 advisories**, so references are often weak or missing.
-6. **`aapt` missing on the Windows dev machine**, so APK manifest checks are
+4. **Only 5 advisories**, so references are often weak or missing.
+5. **`aapt` missing on the Windows dev machine**, so APK manifest checks are
    `unavailable` locally; CI has no Tesseract/FFmpeg, so OCR/ffprobe tests skip there.
-7. **No accuracy evidence.** Weights and thresholds are hand-set; the smoke set
+6. **No accuracy evidence.** Weights and thresholds are hand-set; the smoke set
    is synthetic.

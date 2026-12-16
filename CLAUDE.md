@@ -9,6 +9,12 @@ check coverage and next steps.
 ## Every session
 
 - **Start:** read [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) and [FEATURE_TRACKER.md](FEATURE_TRACKER.md).
+  Then run `git log` for commits newer than the latest DEVELOPMENT_LOG entry. If there
+  are any, bring the docs below up to date for them first.
+- **After any change or commit:** update the affected Markdown files without asking.
+  This covers FEATURE_TRACKER.md, DEVELOPMENT_LOG.md and the ticks in
+  [docs/ROADMAP.md](docs/ROADMAP.md), plus any doc that describes the changed code.
+  Tick only what the code shows. Leave media rows for Priyanshu.
 - **End:**
   - Update the statuses in FEATURE_TRACKER.md, checked against the code.
   - Add a dated entry at the top of [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).

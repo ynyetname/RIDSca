@@ -22,7 +22,7 @@ from ridsca.text.pdf import analyze_pdf
 from ridsca.text.retrieval import Retriever
 from ridsca.text.semantic import analyze_text, has_hits
 from .fusion import ACTIONS, fuse
-from .parsing import parse_upload
+from .parsing import UploadRejected, parse_upload
 
 LIMITATIONS = [
     "Risk scores are hand-weighted triage indicators, not calibrated probabilities.",
@@ -84,15 +84,14 @@ class Analyzer:
             seen.add(digest)
             try:
                 parsed = parse_upload(name, data, source)
-            except Exception:
-                checks.append(
-                    Check(
-                        component="Upload parsing",
-                        status="failed",
-                        source=source,
-                        detail="File unsupported, invalid, over limits, or could not be parsed. Other inputs were still analyzed.",
-                    )
+            except Exception as exc:
+                # UploadRejected carries a fixed, user-safe reason; anything else stays generic.
+                reason = (
+                    str(exc)
+                    if isinstance(exc, UploadRejected)
+                    else "The file could not be read. It may be damaged or use a variant RIDSca does not support."
                 )
+                checks.append(Check(component="Upload parsing", status="failed", source=source, detail=reason))
                 inputs.append({"source": source, "kind": "unparsed", "sha256": digest})
                 continue
             inputs.append({"source": source, "kind": parsed.kind, "sha256": digest, "metadata": parsed.metadata})
@@ -129,6 +128,7 @@ class Analyzer:
         # Keep evidence from separate inputs, collapse repeated exact findings.
         findings = list({(f.source, f.category, f.excerpt): f for f in findings}.values())
         score, band, summary = fuse(findings)
+        summary = self._coverage_summary(summary, findings, inputs)
         # Reports never include full raw inputs. Excerpts are best-effort redacted.
         for f in findings:
             f.excerpt = redact(f.excerpt)
@@ -169,6 +169,22 @@ class Analyzer:
                     transcript_text = asr.render(transcript)
             result = media.analyze(path, clip, parsed, self.media_models)
         return result.signals, checks + result.checks, transcript_text
+
+    @staticmethod
+    def _coverage_summary(summary, findings, inputs):
+        """Say plainly when attachments were rejected, so "no warning sign found" is never read
+        as "the file was checked and looked fine"."""
+        rejected = sum(i["kind"] == "unparsed" for i in inputs)
+        if not rejected:
+            return summary
+        files = "1 attachment was" if rejected == 1 else f"{rejected} attachments were"
+        if not findings and all(i["kind"] == "unparsed" for i in inputs):
+            return (
+                f"Nothing in this case could be analysed: {files} rejected before reading. "
+                "See Check coverage for the reason. No result was inferred, and this does not "
+                "establish that the communication is safe."
+            )
+        return f"{summary} {files} rejected and not analysed; see Check coverage for the reason."
 
     @staticmethod
     def _bound(texts):

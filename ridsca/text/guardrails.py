@@ -42,6 +42,18 @@ def validate_semantic(response, text):
     return result
 
 
+# Questions about what was (not) checked, or about not understanding the result.
+COVERAGE_QUESTION = (
+    r"\b(?:fail(?:s|ed|ure)?|errors?|reject(?:s|ed)?|coverage|checks|skipped|missing|incomplete|inconclusive"
+    r"|not (?:read|opened|analy[sz]ed|checked|scanned)"
+    r"|(?:could|can|did|was|is) ?n[o'’]?t (?:be )?(?:read|open(?:ed)?|analy[sz]ed?|check(?:ed)?|scan(?:ned)?"
+    r"|process(?:ed)?|work)"
+    r"|unable to (?:read|open|analy[sz]e|check|scan|process)"
+    r"|do ?n[o'’]?t understand|what does (?:this|it|that) mean|samajh nahi)\b"
+    r"|समझ नहीं"
+)
+
+
 def explicit_chat_topic(question):
     """Honor clear UI intents before using a probabilistic topic classifier."""
     q = normalize(question).casefold()
@@ -52,6 +64,9 @@ def explicit_chat_topic(question):
         return "actions"
     if re.search(r"\b(sources?|references?|citations?)\b", q):
         return "sources"
+    # Before media, so "why did my image fail?" explains the failed check.
+    if re.search(COVERAGE_QUESTION, q):
+        return "coverage"
     if re.search(r"\b(audio|voice|video|image|deepfake|ai)\b", q):
         return "media"
     if re.search(r"\b(safe|certain|certainty|limits?|limitations?|reliable)\b", q):

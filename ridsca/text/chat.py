@@ -57,5 +57,27 @@ def reply(topic, ids, report):
         )
     if topic == "out_of_scope":
         return "Ask about this case's warning signs, media checks, limitations, or protective next steps."
+    if topic == "coverage" or not report.findings:
+        return explain_coverage(report)
     selected = [f for f in report.findings if not ids or f.id in ids]
     return report.summary + "\n\n" + "\n\n".join(f"[{f.id}] {f.title}: {f.detail}" for f in selected[:6])
+
+
+GAP_ORDER = {"failed": 0, "unavailable": 1, "partial": 2}
+
+
+def explain_coverage(report):
+    """The result in plain words: the summary, any warning signs, then every check that did not
+    fully run, failures first. Built only from the report, like every other reply."""
+    parts = [report.summary]
+    if report.findings:
+        parts.append("Warning signs found: " + "; ".join(f.title for f in report.findings[:6]) + ".")
+    gaps = sorted((c for c in report.checks if c.status in GAP_ORDER), key=lambda c: GAP_ORDER[c.status])
+    if gaps:
+        lines = [f"- {c.source} · {c.component} ({c.status}): {c.detail}" for c in gaps[:6]]
+        more = f"\n- …and {len(gaps) - 6} more in the Check coverage tab." if len(gaps) > 6 else ""
+        parts.append("Checks that did not fully run:\n" + "\n".join(lines) + more)
+        parts.append("A check that did not fully run cannot show that the content is safe.")
+    else:
+        parts.append("Every check that ran completed.")
+    return "\n\n".join(parts)

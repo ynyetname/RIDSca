@@ -4,6 +4,43 @@ Newest first. One entry per working session or commit. Each entry gives what
 changed, why (only when the code or commit states it; otherwise
 "reason: ask owner"), and what is left.
 
+## 2026-12-17: Rejected files explained in the check, summary and chat
+
+Problem, found by running a case with one file named `invoice.pdf` whose bytes are
+a Windows program (`MZ`):
+- the failed Check said only "File unsupported, invalid, over limits, or could not
+  be parsed. Other inputs were still analyzed.", although there were no other inputs;
+- the summary said "No supported warning indicator was found by the available
+  checks", which reads as if the file had been checked;
+- the chat could not see the checks, so "why did my file fail?" repeated the summary.
+
+Changes:
+1. **Reason kept** (`parsing.py`): new `UploadRejected(ValueError)` with a fixed,
+   plain sentence for each case: unsupported type, empty, over 20 MB, name and
+   content disagree (PDF, DOCX, PPTX, APK, image, audio/video), zip limits,
+   image pixel limit, parser timeout, worker crash or output cap, worker error.
+   - `service.py` shows that sentence in the failed Check. Any other exception
+     stays generic.
+   - The sentence never includes the file name or content (tested).
+   - DOCX/PPTX/APK that are not zips, and unreadable images, now raise a
+     mismatch instead of a raw `BadZipFile` or Pillow error.
+2. **Honest summary** (`service.py` `_coverage_summary`): if every input was
+   rejected, the summary says "Nothing in this case could be analysed…". If only
+   some were, a sentence is added. The band stays Inconclusive; fusion unchanged.
+3. **Chat coverage topic** (`text/guardrails.py`, `text/chat.py`): questions about
+   failures, errors, rejection, "don't understand", "what does this mean",
+   "inconclusive", "samajh nahi", "समझ नहीं" go to a new `coverage` reply. It
+   lists failed, then unavailable, then partial checks (6 at most). A "findings"
+   reply for a case with no findings gives the same explanation.
+   - Routed by keywords only. Letting Qwen choose it needs `coverage` in
+     `ChatSelection.topic`, which is a `contract` change. Not done.
+
+Tests: `tests/test_upload_feedback.py`, 33 tests. Offline suite: 215 passed,
+7 deselected. ruff clean.
+
+Left: a "disguised program" finding (e.g. `MZ` content named `.pdf`) was proposed
+at weight 55 but not built; the weight is the owner's call.
+
 ## 2026-12-17: Indian scam rules in English, Hindi and Hinglish (`text/rules.py`)
 
 - New `HINDI_PATTERNS` for the six existing categories (no new categories):

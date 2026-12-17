@@ -13,6 +13,7 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 |---|---|---|
 | Case = message + many attachments, SHA-256 dedupe | Done | `service.py` |
 | Content validation (magic bytes, zip and pixel limits) | Done | `parsing.py` |
+| Rejected file explained: plain reason in the failed Check, summary says when nothing could be read | Done | `parsing.py` `UploadRejected`, `service.py` `_coverage_summary`, `tests/test_upload_feedback.py`. The reason never includes the file name or content |
 | Parser subprocess with timeout, 250 KB output cap, Linux rlimits | Done | `parsing.py`, `parser_worker.py` |
 | DOCX / PPTX / HTML / JSON / TXT parsing | Done | `text/documents.py`, `tests/test_parsers.py` |
 | PDF text with link positions (first 20 pages) | Done | `text/pdf.py` |
@@ -45,6 +46,7 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 | Whisper speech-to-text | In progress | `text/asr.py` works on the whole clip; speech regions and segment confidence not used |
 | Transcript analysis with timestamped findings | In progress | transcript text goes through `analyze_text`; `Finding` has no timestamps |
 | Follow-up chat (topic + finding ids, report-assembled replies) | Done | `text/chat.py`; the DeBERTa guard only adds a note to the reply, regex and misuse guards still refuse |
+| Chat explains coverage ("why did my file fail?", "I don't understand") | Done | `coverage` topic routed by keywords (`text/guardrails.py` `COVERAGE_QUESTION`), reply lists failed, unavailable and partial checks (`text/chat.py` `explain_coverage`). Also used when a case has no findings. Qwen cannot pick this topic: that needs a `contract` change to `ChatSelection` |
 | Fast scan (deck: DeBERTa-v3-small; built: E5 + logistic head; early exit only, never adds risk) | In progress | Gate, JSON-head loader, CPU training script and tests done (`text/semantic.py`, `text/models.py`, `scripts/train_fast_scan.py`). No head shipped: a UCI-only head lets 4 Indian scams skip the LLM, so it stays off. [docs/FAST_SCAN.md](docs/FAST_SCAN.md) |
 | CRAG/web fallback, evidence-sufficiency grader | Pending | Phase 2 |
 

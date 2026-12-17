@@ -308,6 +308,9 @@ the `AudioClip` contract using the current ffmpeg decoding.
       (`3c95601`, analysis only.)
 - [x] Same fix in follow-up chat (`text/chat.py`): the DeBERTa guard adds a
       note to the reply instead of withholding the question.
+- [x] Explain rejected files: the failed Check gives the real reason (e.g. the
+      name ends in .pdf but the content is not a PDF), the summary says when
+      nothing could be read, and the chat answers "why did my file fail?".
 - [ ] **Whisper speech-to-text** (`text/asr.py`): `AudioClip` → `Transcript`,
       using the clip's speech regions; check Hindi, English and mixed Hinglish;
       compare Whisper sizes for accuracy vs. CPU time.

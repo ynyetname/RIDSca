@@ -82,6 +82,8 @@ Model-generated media scores do not modify financial scam risk.
 
 The semantic model has six predefined categories. Quotes must exactly occur in
 its bounded input; a separate audit can reject them. Common follow-up intents are routed deterministically. Qwen routes other
-questions to existing finding IDs or one of six topics. The renderer releases fixed
+questions to existing finding IDs or one of six topics. Questions about failed or
+missing checks ("why did my file fail?") are routed by keywords to a seventh topic,
+coverage, which lists the checks that did not fully run. The renderer releases fixed
 text and checked evidence, rather than free-form LLM claims. This reduces output
 attack surface but limits conversational flexibility.

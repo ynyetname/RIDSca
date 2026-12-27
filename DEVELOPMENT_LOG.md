@@ -4,6 +4,41 @@ Newest first. One entry per working session or commit. Each entry gives what
 changed, why (only when the code or commit states it; otherwise
 "reason: ask owner"), and what is left.
 
+## 2026-12-27: Text-only scope; voice, video and image-authenticity code removed
+
+The owner decided to drop voice and video, take over all the work, and continue with
+text only, including "deepfake" detection for text. Why voice and video were dropped:
+reason: ask owner.
+
+Removed (last commit with this code: `271728e`):
+- `ridsca/media/`, `ridsca/text/asr.py` (Whisper), `ridsca/ui/media_panel.py`.
+- The image "AI or real" score. It judges the picture, not the text. OCR and QR stay.
+- `AudioClip`, `Transcript`, `TranscriptSegment`, `MediaSignal`, `MediaResult` and
+  `Report.media` in `core/schema.py`. The exported JSON no longer has a `media` field.
+- Three pinned models (Whisper, audio detector, image detector), `faster-whisper`,
+  FFmpeg in the Dockerfile, and the matching settings.
+- `tests/test_contracts.py` (track isolation and media flow), CODEOWNERS and the pull
+  request template, which existed for the two-person workflow.
+- `requests` from `requirements.txt`: no code imports it.
+
+Changed:
+- Audio and video uploads are refused with "This file type is not supported".
+- `requirements-text.txt` and `requirements-media.txt` merged into
+  `requirements-models.txt`, now also the `[models]` extra. It no longer includes
+  `requirements.txt`, so install both; the Dockerfile does.
+- The report limitations say AI authorship is not checked. "Is this AI-generated?" in
+  the chat gives that answer. The `RIDSCA-LIMITS` advisory was reworded to match.
+- `docs/ROADMAP.md` rewritten for one owner. AI-generated text detection is Phase 2.
+
+Kept: `ridsca/text/` keeps its name and layout.
+
+Tests: 216 passed, 6 deselected (baseline mode). ruff clean. Not run: real-model tests,
+Docker build.
+
+Left: nothing detects AI-generated text yet. The roadmap assumes that is what "deepfake
+detection in the textual part" means; owner to confirm. The deck, the PDFs, the gap report
+and the roadmap document outside the repo still describe the old two-track plan.
+
 ## 2026-12-17: Rejected files explained in the check, summary and chat
 
 Problem, found by running a case with one file named `invoice.pdf` whose bytes are

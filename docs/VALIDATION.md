@@ -31,21 +31,21 @@ not evidence that it has run successfully on GitHub.
 
 The bundled JSONL contains synthetic functional examples. A passing smoke test
 means the implementation follows the expected test behavior. It does not prove
-that false alarms, missed scams or deepfake detection are acceptable in the wild.
+that false alarms or missed scams are acceptable in the wild.
 The evaluation script reports abstentions explicitly; it does not count
 inconclusive cases as correct “genuine” classifications.
 
 ## Real evaluation plan
 
-1. Obtain licensed/consented messages and media relevant to intended users.
-2. Label scam intent separately from media authenticity. Have independent
+1. Obtain licensed/consented messages and documents relevant to intended users.
+2. Label scam intent separately from AI authorship. Have independent
    reviewers adjudicate ambiguous examples.
-3. Group related messages, campaign templates, users, speakers and source videos
-   before splitting. No near duplicates across development/test partitions.
-4. Hold out new generators, codecs, phone re-recordings, languages and campaigns.
+3. Group related messages, campaign templates and users before splitting.
+   No near duplicates across development/test partitions.
+4. Hold out new AI text generators, languages and campaigns.
 5. Measure false alarms, scam recall (including abstentions), precision, coverage,
-   latency p50/p95, and per-language/per-source slices. For media: ROC-AUC/EER
-   where appropriate, plus robustness under transformations.
+   latency p50/p95, and per-language/per-source slices. For AI-generated
+   text: false positives on human text, ROC-AUC, and robustness to edits and paraphrase.
 6. Audit whether each explanation is supported, whether a genuine safety reminder
    was misread as a request, and whether follow-up answers add unsupported claims.
 7. Fit Platt/isotonic calibration only on a separate validation split, then freeze
@@ -53,8 +53,7 @@ inconclusive cases as correct “genuine” classifications.
 8. Red-team multilingual prompt injection, malformed documents, huge archives,
    misleading URLs, model outages, concurrency, expiry and deletion.
 9. Only after those results establish acceptable operating characteristics,
-   consider public release and the advanced temporal/localization research work.
+   consider public release.
 
-ASVspoof, FaceForensics++, Celeb-DF, FakeAVCeleb and other named datasets are
-research candidates from the proposal; no data from them is bundled or falsely
+Datasets named in the proposal are research candidates; no data from them is bundled or falsely
 claimed to have been used to train this repository.

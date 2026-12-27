@@ -3,8 +3,7 @@
 RIDSca is a private-pilot research prototype. Treat every upload, QR payload,
 message and model output as untrusted. No submitted URL is fetched, and no APK
 is installed or executed. Parser processes use generated local filenames and
-argument arrays rather than shell commands. FFmpeg/FFprobe are restricted to
-local-file/pipe protocols. HTML scripts are not executed.
+argument arrays rather than shell commands. HTML scripts are not executed.
 
 Limits, zip expansion checks, process timeouts and a non-root Docker image reduce
 risk; they are not a complete sandbox. Parsing libraries and model runtimes may

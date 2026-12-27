@@ -11,22 +11,22 @@ short_description: Evidence-first scam triage with local open models
 
 # RIDSca(Risk Intelligence & Detection for Scams)
 
-RIDSca helps people review suspicious financial communications before making a payment, sharing credentials, or installing an application. It brings messages, documents, links, QR codes, media, and APK metadata into a single case, then presents the warning signs, supporting evidence, and practical next steps.
+RIDSca helps people review suspicious financial communications before making a payment, sharing credentials, or installing an application. It brings messages, documents, screenshots, links, QR codes, and APK metadata into a single case, then presents the warning signs, supporting evidence, and practical next steps.
 
 Built with **Streamlit** and **locally hosted open-weight models**, RIDSca provides a transparent analysis workflow with no required paid inference API. Docker packaging and deployment automation are included for **Hugging Face Spaces**.
 
 [Quick start](#quick-start) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Models](#models) · [Deployment](#deployment) · [Documentation](#documentation)
 
-> **Project status:** Research prototype for controlled evaluation. Core application flows and local model integrations have been tested. Risk scores are preliminary, media detectors are experimental, and the system does not certify that a communication is safe or authentic.
+> **Project status:** Research prototype for controlled evaluation. Core application flows and local model integrations have been tested. Risk scores are preliminary, and the system does not certify that a communication is safe or authentic.
 
 ## Why RIDSca?
 
-A suspicious request rarely arrives as a single piece of evidence. A message may contain a payment link, refer to a voice note, and ask the recipient to install an app. RIDSca examines these inputs together while keeping the source and limitations of each finding visible.
+A suspicious request rarely arrives as a single piece of evidence. A message may contain a payment link, attach a document, and ask the recipient to install an app. RIDSca examines these inputs together while keeping the source and limitations of each finding visible.
 
 The application follows three principles:
 
 - **Show the evidence.** Explain which input raised a concern and what was observed.
-- **Separate risk from authenticity.** Synthetic media alone does not establish fraudulent intent.
+- **Separate risk from authorship.** AI-written text alone does not establish fraudulent intent.
 - **Make uncertainty explicit.** Missing models, incomplete checks, and insufficient evidence remain visible in the result.
 
 ## Capabilities
@@ -40,12 +40,11 @@ The application follows three principles:
 | Reference retrieval | BM25 and multilingual embeddings, reciprocal-rank fusion, and cross-encoder reranking |
 | URL checks | Offline URL inspection and optional exact-match local reputation lookup |
 | APK checks | SHA-256 hashing, static manifest/permission inspection, and optional metadata lookup |
-| Media analysis | Timestamped transcription, experimental audio/image classification, and sampled video-frame scores |
 | Evidence review | Risk band, preliminary score, per-input findings, references, and check-coverage status |
 | Follow-up assistance | Case-specific answers using checked evidence and vetted response templates |
 | Export | Download a structured JSON case report |
 
-**Scope:** Video analysis currently samples individual frames; it does not implement temporal face-swap detection or lip-sync verification. Pixel-level manipulation masks, native mobile share extensions, and live web search are not implemented. See the [complete feature matrix](docs/FEATURES.md).
+**Scope:** RIDSca analyses text. Audio and video files are not accepted, and images are read only for their text and QR codes. Detecting AI-generated text is [planned](docs/ROADMAP.md), not implemented. Native mobile share extensions and live web search are not implemented. See the [complete feature matrix](docs/FEATURES.md).
 
 ## Quick start
 
@@ -80,18 +79,18 @@ python -m streamlit run app.py
 
 Open **[http://localhost:7860](http://localhost:7860)**.
 
-With no configuration overrides, the application starts in **baseline mode**, which does not download AI models. OCR, media-container inspection, and APK manifest parsing require their respective system tools; unavailable checks are reported in the interface.
+With no configuration overrides, the application starts in **baseline mode**, which does not download AI models. OCR and APK manifest parsing require their respective system tools; unavailable checks are reported in the interface.
 
 ### Runtime modes
 
 | Mode | Behavior | Intended use |
 | :--- | :--- | :--- |
 | `baseline` | Parsing, warning rules, BM25 retrieval, offline URL checks, and available static tools | First launch, UI exploration, development, and offline tests |
-| `local` | Adds local LLM analysis, model guardrails, dense retrieval, reranking, transcription, and media classifiers | Full prototype evaluation |
+| `local` | Adds local LLM analysis, model guardrails, dense retrieval, and reranking | Full prototype evaluation |
 
 ## Run with Docker
 
-The Docker configuration includes the Python model runtimes, FFmpeg, English/Hindi Tesseract, and `aapt`.
+The Docker configuration includes the Python model runtimes, English/Hindi Tesseract, and `aapt`.
 
 ```bash
 docker compose up --build
@@ -125,10 +124,10 @@ On Debian/Ubuntu or Ubuntu under WSL2:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential cmake ffmpeg tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin aapt
+sudo apt-get install -y build-essential cmake tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin aapt
 
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-CC=gcc CXX=g++ CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_OPENMP=ON" python -m pip install -r requirements-models.txt
+CC=gcc CXX=g++ CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_OPENMP=ON" python -m pip install -r requirements.txt -r requirements-models.txt
 
 cp .env.example .env
 python scripts/doctor.py
@@ -137,13 +136,7 @@ python -m streamlit run app.py
 
 The example environment sets `RIDSCA_MODE=local`. Native Windows installation of `llama-cpp-python` requires a compatible C++ toolchain; the Bash commands above are intended for Linux/WSL2.
 
-To install only one track's models while developing, use the package extras (install PyTorch first, as above):
-
-```bash
-python -m pip install -e ".[text]"    # LLM, guard, embeddings, reranker, Whisper
-python -m pip install -e ".[media]"   # audio / video / image detectors
-python -m pip install -e ".[all]"     # both; same as requirements-models.txt
-```
+The same model packages are available as an extra: `python -m pip install -e ".[models]"` (install PyTorch first, as above).
 
 To download the pinned default model weights before launching:
 
@@ -151,14 +144,14 @@ To download the pinned default model weights before launching:
 python scripts/download_models.py
 ```
 
-Use `--text-only` to omit the image, audio, and transcription models. Weights are downloaded from Hugging Face and are not included in this repository.
+Weights are downloaded from Hugging Face and are not included in this repository.
 
 ## Using the application
 
 1. **Add the communication.** Paste a message or link and attach related files. Built-in examples are available for a quick demonstration.
 2. **Confirm consent.** Submit only content you have permission to process.
 3. **Analyze the case.** Review the preliminary assessment and the status of each check.
-4. **Inspect the evidence.** Explore warning signs, media results, references, and recommended next steps.
+4. **Inspect the evidence.** Explore warning signs, check coverage, references, and recommended next steps.
 5. **Follow up.** Ask about the current case, add context and reanalyze, or export the JSON report.
 6. **Clear the session.** Use **Clear case and uploads** when finished.
 
@@ -171,10 +164,8 @@ Use `--text-only` to omit the image, audio, and transcription models. Weights ar
 | PDF extraction | First 20 pages; up to 5 scanned pages OCR'd (English/Hindi, 60 s budget); password-locked PDFs reported, not read |
 | PPTX extraction | Text boxes from the first 30 slides |
 | Images | Up to 16 megapixels |
-| Audio/video analysis | First 120 seconds |
-| Video frame sampling | Up to 6 frames |
 
-Additional extraction and execution limits are documented in [Architecture](docs/ARCHITECTURE.md). Legacy `.ppt` files are not supported; use `.pptx`.
+Additional extraction and execution limits are documented in [Architecture](docs/ARCHITECTURE.md). Audio, video and legacy `.ppt` files are not supported; use `.pptx` for slides.
 
 ## Architecture
 
@@ -183,18 +174,16 @@ flowchart TD
     A["Case input and consent"] --> B["Validation and extraction"]
     B --> C["Content assessment"]
     B --> D["Offline URL and static APK checks"]
-    B --> E["Experimental media analysis"]
     F["Curated references"] --> G["Hybrid retrieval and reranking"]
     G --> C
     C --> H["Deduplicated risk indicators"]
     D --> H
     H --> I["Evidence report and follow-up"]
-    E --> I
 ```
 
 The Streamlit interface calls a shared analysis service. Files are parsed in short-lived subprocesses, while model instances are loaded lazily and reused. A process-level lock limits the instance to one active analysis at a time.
 
-Risk indicators are deduplicated by category across related inputs. Media classifier outputs remain separate from the financial scam-risk score. Follow-up responses use existing case evidence and constrained response templates.
+Risk indicators are deduplicated by category across related inputs. Follow-up responses use existing case evidence and constrained response templates.
 
 Read the [architecture reference](docs/ARCHITECTURE.md) for component boundaries, contracts, and resource limits.
 
@@ -206,14 +195,11 @@ Read the [architecture reference](docs/ARCHITECTURE.md) for component boundaries
 | Prompt-injection screening | `protectai/deberta-v3-base-prompt-injection-v2` and backend rules |
 | Dense retrieval | `intfloat/multilingual-e5-small` |
 | Reranking | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` |
-| Speech recognition | Whisper `small` through `faster-whisper`, int8 CPU |
-| Audio synthetic-content classification | `mo-thecreator/Deepfake-audio-detection` |
-| Image and sampled-frame classification | `dima806/ai_vs_real_image_detection` |
 | OCR and QR extraction | Tesseract `eng+hin` and OpenCV |
 
 Model revisions are recorded in [`data/models.lock.json`](data/models.lock.json). These choices balance CPU feasibility, language coverage, and licensing; they are not a claim of best-in-class detection accuracy.
 
-The injection classifier is English-focused, its upstream project is archived, and false positives were observed during testing. When it blocks semantic analysis, the application exposes that limitation and retains available rule-based findings. Model audits can also misinterpret evidence.
+The injection classifier is English-focused, its upstream project is archived, and false positives were observed during testing. It therefore only adds a warning; a separate rule-based guard is what blocks the language model. Model audits can also misinterpret evidence.
 
 See [Model decisions and licenses](docs/MODELS.md) for checkpoint details and limitations.
 
@@ -227,8 +213,6 @@ See [Model decisions and licenses](docs/MODELS.md) for checkpoint details and li
 | Inconclusive | No supported positive indicator was established by the available checks |
 
 The numeric score is a **hand-weighted triage indicator**, not a probability of fraud. Missing findings or reputation records do not establish safety. A low score does not verify the sender, website, application, or transaction.
-
-Media values are raw, uncalibrated classifier outputs. They do not measure the percentage of a file created by AI, and they do not independently increase the scam-risk score.
 
 ## Configuration
 
@@ -324,29 +308,26 @@ python scripts/evaluate.py --dataset data/evaluation_smoke.jsonl
 
 | Check | Recorded outcome |
 | :--- | :--- |
-| Offline, parser, deployment-filter, and Streamlit UI tests | 57 passed |
-| Real local-model integration tests | 7 passed |
+| Offline tests (2026-12-27, Windows, baseline mode) | 216 passed |
+| Real local-model integration tests (2026-10-24, original build) | 7 passed; not re-run since |
 | Ruff static analysis | Passed |
 | Streamlit HTTP health check | HTTP 200 |
 | Docker build and hosted deployment | Not executed in the original validation environment |
 
-These results describe the recorded build, not a live CI status. Synthetic fixtures and inference smoke tests establish software behavior, not real-world detection accuracy. See the [build report](docs/BUILD_REPORT.md) and [validation methodology](docs/VALIDATION.md).
+These results describe recorded runs, not a live CI status. Synthetic fixtures and inference smoke tests establish software behavior, not real-world detection accuracy. See the [build report](docs/BUILD_REPORT.md) and [validation methodology](docs/VALIDATION.md).
 
 ## Repository guide
 
-The code is split into two tracks that meet only through the contracts in `ridsca/core/schema.py`. See the [team roadmap](docs/ROADMAP.md) for ownership and workflow.
-
-| Location | Track | Responsibility |
-| :--- | :--- | :--- |
-| `app.py` | Shared | Streamlit shell and session state |
-| `ridsca/service.py` | Shared | Case orchestration across both tracks |
-| `ridsca/fusion.py` | Shared | Risk aggregation |
-| `ridsca/parsing.py` / `parser_worker.py` | Shared | Upload validation and bounded extraction subprocess |
-| `ridsca/core/` | Shared | Contracts (`schema.py`), settings, pinned model loading |
-| `ridsca/text/` | Text | Documents, OCR/QR, speech-to-text, rules, retrieval, LLM, guardrails, chat, URL and APK checks |
-| `ridsca/media/` | Media | Audio/video decoding, quality, windowing, audio/video/image detectors |
-| `ridsca/ui/` | Both | `evidence.py` (text) and `media_panel.py` (media) Streamlit panels |
-| `scripts/` | Shared | Diagnostics, CLI analysis, downloads, evaluation, and deployment |
+| Location | Responsibility |
+| :--- | :--- |
+| `app.py` | Streamlit shell and session state |
+| `ridsca/service.py` | Case orchestration |
+| `ridsca/fusion.py` | Risk aggregation |
+| `ridsca/parsing.py` / `parser_worker.py` | Upload validation and bounded extraction subprocess |
+| `ridsca/core/` | Data contracts (`schema.py`), settings, pinned model loading |
+| `ridsca/text/` | Documents, OCR/QR, rules, retrieval, LLM, guardrails, chat, URL and APK checks |
+| `ridsca/ui/` | Streamlit report panels |
+| `scripts/` | Diagnostics, CLI analysis, downloads, evaluation, fast-scan training, and deployment |
 | `data/` | Curated references, model revisions, and synthetic fixtures |
 | `tests/` | Offline and opt-in model test suites |
 | `docs/` | Architecture, deployment, scope, and validation references |
@@ -370,13 +351,13 @@ Resource limits, guardrails, and subprocesses provide defense in depth, not a co
 - [Deployment and troubleshooting](docs/DEPLOYMENT.md)
 - [Evaluation methodology](docs/VALIDATION.md)
 - [Recorded build verification](docs/BUILD_REPORT.md)
-- [Team roadmap and contribution workflow](docs/ROADMAP.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ## Contributing
 
 Contributions that improve extraction quality, multilingual coverage, test cases, documentation, or evaluation are welcome. For substantial changes, open an issue describing the problem and proposed approach before submitting a pull request.
 
-The maintainer commits directly to `main`. Everyone else works on a branch (`media/…` or `shared/…`) and opens a pull request, which the maintainer reviews; `main` is protected for everyone except the repository admin. Changes to `ridsca/core/schema.py` start as an issue labelled `contract`. Include relevant tests with behavioral changes, run the offline suite, and document model or configuration changes. Use synthetic or appropriately consented examples; keep credentials and personal financial information out of issues and commits. Report security concerns privately when a repository security channel is available.
+The maintainer commits directly to `main`; everyone else opens a pull request. Include relevant tests with behavioral changes, run the offline suite, and document model or configuration changes. Use synthetic or appropriately consented examples; keep credentials and personal financial information out of issues and commits. Report security concerns privately when a repository security channel is available.
 
 ## License and acknowledgments
 
@@ -384,4 +365,4 @@ Application code is released under the [MIT License](LICENSE). Model weights, de
 
 **Project concept: Team SCAMURAI · IIT Roorkee.**
 
-RIDSca builds on the work of the open-model and open-source communities, including Qwen, Hugging Face, Streamlit, Sentence Transformers, Whisper, Tesseract, OpenCV, and the publishers of the specialist detection checkpoints.
+RIDSca builds on the work of the open-model and open-source communities, including Qwen, Hugging Face, Streamlit, Sentence Transformers, Tesseract, and OpenCV.

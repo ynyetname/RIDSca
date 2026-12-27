@@ -1,5 +1,9 @@
 # Build and verification report
 
+> **Historical record.** This describes the original build of 2026-10-24, which still had
+> voice, video and image-authenticity models. They were removed on 2026-12-27. For current
+> results see [DEVELOPMENT_LOG.md](../DEVELOPMENT_LOG.md).
+
 Prepared 2026-10-24. Source based on the supplied RIDSca proposal and the requested
 Streamlit/Hugging Face/open-model substitutions.
 

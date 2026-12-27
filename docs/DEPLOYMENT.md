@@ -46,7 +46,7 @@ curl --fail http://localhost:7860/_stcore/health
 
 A healthy HTTP endpoint means the UI server started; it does not prove all model
 weights are present. Run the opt-in model integration tests and inspect coverage
-with text, image and voice samples before your demonstration.
+with text, document and image samples before your demonstration.
 
 ## Common problems
 

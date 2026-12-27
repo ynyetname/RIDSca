@@ -1,8 +1,8 @@
 # Feature tracker
 
-Status is checked against the code on 2026-12-17 (after `0d6ff0c`), not
-against the docs. Deck-to-code mapping: [docs/FEATURES.md](docs/FEATURES.md).
-Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
+Status is checked against the code on 2026-12-27, not against the docs.
+Scope is text only; voice, video and image-authenticity features were removed that day. Deck-to-code mapping: [docs/FEATURES.md](docs/FEATURES.md).
+Plan: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 **Done** = implemented and covered by tests. **In progress** = partly in code.
 **Pending** = not in code. **Broken** = in code but misbehaves.
@@ -20,9 +20,9 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 | Scanned-PDF OCR (up to 5 pages, 60 s) | Done | `text/pdf.py` `ocr_scanned`, `tests/test_pdf.py` |
 | Encrypted PDF: empty-password unlock, else visible Check | Done | `text/pdf.py` `_unlock` |
 | Image OCR (eng + hin) with confidence Check; QR decode | Done | `text/ocr.py` |
-| Legacy `.ppt` | Pending | rejected by design |
+| Audio, video and legacy `.ppt` | Not supported | refused with a plain reason; `tests/test_upload_feedback.py` |
 
-## Text analysis (owner: Ayyan)
+## Text analysis
 
 | Feature | Status | Where / evidence |
 |---|---|---|
@@ -43,56 +43,36 @@ Plan and owners: [docs/ROADMAP.md](docs/ROADMAP.md).
 | Hybrid retrieval (BM25 + E5, RRF, cross-encoder rerank, top 3) | Done | `text/retrieval.py` |
 | FlashRank reranking | Pending | cross-encoder used instead |
 | Advisory corpus 50–80 entries | Pending | `data/advisories.json` has 5 |
-| Whisper speech-to-text | In progress | `text/asr.py` works on the whole clip; speech regions and segment confidence not used |
-| Transcript analysis with timestamped findings | In progress | transcript text goes through `analyze_text`; `Finding` has no timestamps |
 | Follow-up chat (topic + finding ids, report-assembled replies) | Done | `text/chat.py`; the DeBERTa guard only adds a note to the reply, regex and misuse guards still refuse |
-| Chat explains coverage ("why did my file fail?", "I don't understand") | Done | `coverage` topic routed by keywords (`text/guardrails.py` `COVERAGE_QUESTION`), reply lists failed, unavailable and partial checks (`text/chat.py` `explain_coverage`). Also used when a case has no findings. Qwen cannot pick this topic: that needs a `contract` change to `ChatSelection` |
+| Chat explains coverage ("why did my file fail?", "I don't understand") | Done | `coverage` topic routed by keywords (`text/guardrails.py` `COVERAGE_QUESTION`), reply lists failed, unavailable and partial checks (`text/chat.py` `explain_coverage`). Also used when a case has no findings. Qwen cannot pick this topic: `ChatSelection` does not list it |
 | Fast scan (deck: DeBERTa-v3-small; built: E5 + logistic head; early exit only, never adds risk) | In progress | Gate, JSON-head loader, CPU training script and tests done (`text/semantic.py`, `text/models.py`, `scripts/train_fast_scan.py`). No head shipped: a UCI-only head lets 4 Indian scams skip the LLM, so it stays off. [docs/FAST_SCAN.md](docs/FAST_SCAN.md) |
-| CRAG/web fallback, evidence-sufficiency grader | Pending | Phase 2 |
-
-## Media analysis (owner: Priyanshu)
-
-| Feature | Status | Where / evidence |
-|---|---|---|
-| ffprobe/ffmpeg decode → 16 kHz mono `AudioClip` | Done | `media/decode.py` `decode_audio` |
-| Quality: RMS, clipping, near-silence | Done | `media/quality.py` |
-| Quality: SNR, codec, bitrate, speech ratio | Pending | noted in `media/quality.py` docstring |
-| 4 s / 2 s windowing, quiet windows skipped | Done | `media/vad.py` |
-| Real voice-activity detection (`AudioClip.speech`) | Pending | field never filled |
-| Audio spoof score (Wav2Vec2 stand-in, uncalibrated) | Done | `media/audio.py` |
-| Image synthetic score (ViT stand-in) | Done | `media/image.py` |
-| Video: sampled-frame scores + audio branch | Done | `media/video.py` |
-| Suspicious timestamps, `reason`, `reliability`, calibration | Pending | `MediaSignal` fields never filled |
-| Face alignment, lip-sync, NPR/frequency image branch | Pending | Phase 2 |
+| CRAG/web fallback, evidence-sufficiency grader | Pending | Phase 3 |
+| **AI-generated text detection** | Pending | Phase 2, not in code. The report limitations and the chat say it is not checked |
 
 ## Scoring, reporting, platform
 
 | Feature | Status | Where / evidence |
 |---|---|---|
 | Fusion: max per category, summed, capped; Inconclusive when empty | Done | `fusion.py` |
-| Media kept out of the risk score | Done | `fusion.py`, `service.py` |
 | Coverage Checks across all steps | Done | `core/schema.py` `Check` |
 | Excerpt redaction | Done | `service.py` |
-| Streamlit UI with evidence and media panels | Done | `app.py`, `ui/`, `tests/test_ui.py` |
+| Streamlit UI: warning signs, check coverage, references, chat | Done | `app.py`, `ui/`, `tests/test_ui.py` |
 | CLI and smoke evaluation | Done | `scripts/analyze.py`, `scripts/evaluate.py` |
-| Track isolation test, `[text]`/`[media]`/`[all]` extras | Done | `tests/test_contracts.py`, `pyproject.toml` |
-| CODEOWNERS, PR template | Done | `.github/` |
+| One model dependency file and `[models]` extra | Done | `requirements-models.txt`, `pyproject.toml` |
 | CI (ruff + baseline tests + container build) | Done | `.github/workflows/ci.yml`; green on `3c95601` |
 | HF Space deploy workflow | Done | `scripts/deploy_hf.py`, `deploy.yml` (manual) |
-| Labelled text / media evaluation sets, calibration | Pending | Phase 1–2 |
-| REST API, AI indicator, mobile client | Pending | Phase 3–4 |
+| Labelled text evaluation set, calibration | Pending | Phase 1–2 |
+| REST API, mobile client | Pending | Phase 4–5 |
 
 ## Known issues
 
 1. **Regex guard false positive.** "The system message said the server is down"
    matches `INJECTION` and blocks the LLM for that text.
-2. **Unfilled contract fields.** `AudioClip.speech`, `TranscriptSegment.confidence`,
-   `MediaSignal.reliability`, `reason` and `calibrated` are always defaults.
-3. **Silent truncation limits.** PDF reads only the first 20 pages; each text is cut at
+2. **Silent truncation limits.** PDF reads only the first 20 pages; each text is cut at
    16,000 chars; the retrieval query uses only the first 4,000 chars of the case
    (`service.py`). Checks report the PDF page cap; the retrieval cap is not reported.
-4. **Only 5 advisories**, so references are often weak or missing.
-5. **`aapt` missing on the Windows dev machine**, so APK manifest checks are
-   `unavailable` locally; CI has no Tesseract/FFmpeg, so OCR/ffprobe tests skip there.
-6. **No accuracy evidence.** Weights and thresholds are hand-set; the smoke set
+3. **Only 5 advisories**, so references are often weak or missing.
+4. **`aapt` missing on the Windows dev machine**, so APK manifest checks are
+   `unavailable` locally; CI has no Tesseract, so OCR tests skip there.
+5. **No accuracy evidence.** Weights and thresholds are hand-set; the smoke set
    is synthetic.

@@ -1,7 +1,8 @@
 # RIDSca project overview
 
-RIDSca is a scam-triage prototype. A person submits one **case**: a message plus
-any attachments (PDF, DOCX, PPTX, HTML, text, images, voice notes, videos, APKs).
+RIDSca is a scam-triage prototype for **text**. A person submits one **case**: a message plus
+any attachments (PDF, DOCX, PPTX, HTML, text, images, APKs).
+Images are read for their text and QR codes. Audio and video are refused.
 The app answers four questions about that case:
 
 1. Which warning signs are present, and where exactly is the evidence?
@@ -10,8 +11,9 @@ The app answers four questions about that case:
 4. What should the person do next?
 
 It runs locally on CPU with open, pretrained models. Nothing is trained or
-calibrated in this repo. The team pitch deck is the target; what exists today
-versus the deck is tracked in [FEATURE_TRACKER.md](FEATURE_TRACKER.md).
+calibrated in this repo. Detecting AI-generated text is the next planned capability
+(roadmap Phase 2); nothing in the code does it yet. The team pitch deck is the target;
+what exists today versus the deck is tracked in [FEATURE_TRACKER.md](FEATURE_TRACKER.md).
 
 Deeper reading: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 [docs/FEATURES.md](docs/FEATURES.md) · [docs/MODELS.md](docs/MODELS.md) ·
@@ -35,13 +37,11 @@ All three user-facing entries call the same orchestrator:
 
 ```
 upload bytes ──► parsing.parse_upload ──► subprocess: parser_worker ──► ParsedInput (JSON)
-                 (magic bytes, zip/pixel        (documents, pdf, ocr, apk manifest,
-                  limits, size)                  media probe; records facts only)
+                 (magic bytes, zip/pixel        (documents, pdf, ocr, apk manifest;
+                  limits, size)                  records facts only)
                                                          │
 service.Analyzer ◄───────────────────────────────────────┘
   ├─ file-level analyzers:  text/pdf.analyze_pdf, text/apk.analyze_apk   → Findings
-  ├─ media:  media.prepare_audio → AudioClip → text/asr (Whisper) → transcript text
-  │          media scores (audio windows, image, video frames)          → MediaSignals
   ├─ bound all text to MAX_CASE_TEXT
   ├─ text/retrieval.search (once per case)                              → references
   ├─ per text: text/semantic.analyze_text
@@ -49,7 +49,7 @@ service.Analyzer ◄────────────────────
   │     guardrails (regex blocks LLM; DeBERTa only warns)
   │     chunking → Qwen3-4B (JSON grammar) → quotes verified → audit ──► Findings
   ├─ dedupe findings → fusion.fuse → risk band
-  └─ redact excerpts → Report (findings, checks, references, media, next steps)
+  └─ redact excerpts → Report (findings, checks, references, next steps)
 ```
 
 Follow-up chat (`text/chat.py`) works only from the finished report: the model
@@ -58,20 +58,15 @@ report, never generated free-form.
 
 ## Code layout
 
-| Path | Owner | Role |
-|---|---|---|
-| `ridsca/core/` | shared | `schema.py` (contracts), `config.py` (env + hard limits), `model_cache.py` (lazy, pinned loading) |
-| `ridsca/parsing.py`, `parser_worker.py` | shared | Content validation and the isolated parser subprocess |
-| `ridsca/service.py`, `fusion.py` | shared | Orchestration and scoring |
-| `ridsca/text/` | Ayyan | Documents, PDF, OCR/QR, URLs, APK, rules, guard, LLM, chunking, retrieval, ASR, chat |
-| `ridsca/media/` | Priyanshu | Decode, quality, windowing, audio/image/video authenticity scores |
-| `ridsca/ui/` | shared | Evidence and media panels |
-| `data/` | shared | Advisories corpus, model lock file, examples, example CSVs |
-| `tests/` | shared | Unit, contract, UI, deploy and opt-in real-model tests |
-
-`text/` and `media/` never import each other; they exchange only the types in
-`core/schema.py` (`AudioClip`, `Transcript`, `MediaSignal`, `MediaResult`, `Check`).
-A test enforces this. Ownership and branch rules: [docs/ROADMAP.md](docs/ROADMAP.md) §1.
+| Path | Role |
+|---|---|
+| `ridsca/core/` | `schema.py` (data contracts), `config.py` (env + hard limits), `model_cache.py` (lazy, pinned loading) |
+| `ridsca/parsing.py`, `parser_worker.py` | Content validation and the isolated parser subprocess |
+| `ridsca/service.py`, `fusion.py` | Orchestration and scoring |
+| `ridsca/text/` | Documents, PDF, OCR/QR, URLs, APK, rules, guard, LLM, chunking, retrieval, chat |
+| `ridsca/ui/` | Report panels and chat |
+| `data/` | Advisories corpus, model lock file, examples, example CSVs, fast-scan check set |
+| `tests/` | Unit, parser, UI, deploy and opt-in real-model tests |
 
 ## How risk is decided
 
@@ -79,7 +74,6 @@ A test enforces this. Ownership and branch rules: [docs/ROADMAP.md](docs/ROADMAP
   (`text/rules.py` `CATALOG`, `text/urls.py`, `text/apk.py`, `text/pdf.py`).
 - `fusion.fuse`: highest weight per category, summed across categories, capped at 100.
   ≥70 High, ≥40 Suspicious, 1–39 Low. No findings → **Inconclusive**, never "safe".
-- Media authenticity scores are shown but never change the score.
 - Every step also emits `Check`s (`complete / partial / skipped / unavailable / failed`)
   so missing coverage is visible in the report.
 
@@ -87,7 +81,7 @@ A test enforces this. Ownership and branch rules: [docs/ROADMAP.md](docs/ROADMAP
 
 `RIDSCA_MODE=baseline` runs rules, URL/APK/PDF checks and BM25 only; any model
 call raises inside `ModelCache` and the step degrades to an `unavailable` Check.
-`RIDSCA_MODE=local` adds the seven pinned open models (list and licences in
+`RIDSCA_MODE=local` adds the four pinned open models (list and licences in
 [docs/MODELS.md](docs/MODELS.md); revisions in `data/models.lock.json`).
 CI runs baseline mode only.
 
@@ -111,10 +105,10 @@ Decisions visible in the code. Where the code does not state the reason, the
    the DeBERTa guard only warns because it flags ordinary OTP/KYC scam text
    (comment in `text/semantic.py`).
 6. **Bounded work.** Hard limits in `core/config.py` (16k chars per text, 48k per
-   case, 20 MB per file, 120 s media), 20 PDF pages, 5 OCR pages, up to
+   case, 20 MB per file), 20 PDF pages, 5 OCR pages, up to
    `RIDSCA_LLM_CHUNKS` (default 3) LLM chunks, rule/URL-hit chunks first.
 7. **Pinned, local, safetensors-only models** with `trust_remote_code=False`;
-   detector labels are looked up by name, not by index.
+   classifier labels are looked up by name, not by index.
 8. **No raw input in reports.** Excerpts are redacted before the report is built.
 
 ## Deployment

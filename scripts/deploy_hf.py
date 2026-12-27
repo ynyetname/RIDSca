@@ -23,6 +23,8 @@ ROOT_FILES = {
     "compose.yaml",
 }
 DIRS = {"ridsca", "docs", "scripts", "tests", "data", ".streamlit", ".github"}
+# The other files in docs/ are local notes (see .gitignore) and must not be uploaded.
+PUBLIC_DOCS = {"ARCHITECTURE.md"}
 
 
 def deployment_files(root=ROOT):
@@ -36,6 +38,8 @@ def deployment_files(root=ROOT):
         ):
             continue
         if p.name == "secrets.toml" or p.suffix in {".pyc", ".sqlite", ".gguf", ".safetensors"}:
+            continue
+        if rel.parts[0] == "docs" and rel.as_posix() not in {f"docs/{name}" for name in PUBLIC_DOCS}:
             continue
         if (len(rel.parts) == 1 and p.name in ROOT_FILES) or (
             len(rel.parts) > 1

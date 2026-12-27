@@ -21,3 +21,5 @@ build/
 /DEVELOPMENT_LOG.md
 /FEATURE_TRACKER.md
 /PROJECT_OVERVIEW.md
+/docs/*.md
+!/docs/ARCHITECTURE.md

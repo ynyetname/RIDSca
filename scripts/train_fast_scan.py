@@ -1,7 +1,7 @@
 """Train RIDSca's fast scan: a logistic-regression head over multilingual-e5-small
 embeddings that triages short messages as genuine or risky (risky = spam or smishing).
 It reuses the E5 model RIDSca already loads for retrieval, so it runs on a CPU in a few
-minutes; see docs/FAST_SCAN.md.
+minutes.
 
 Training data, both CC BY 4.0 (credited in NOTICE.md and in the output file):
 - Mishra & Soni (2022), "SMS Phishing Dataset for Machine Learning and Pattern Recognition",

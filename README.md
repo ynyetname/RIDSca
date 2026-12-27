@@ -44,7 +44,7 @@ The application follows three principles:
 | Follow-up assistance | Case-specific answers using checked evidence and vetted response templates |
 | Export | Download a structured JSON case report |
 
-**Scope:** RIDSca analyses text. Audio and video files are not accepted, and images are read only for their text and QR codes. Detecting AI-generated text is [planned](docs/ROADMAP.md), not implemented. Native mobile share extensions and live web search are not implemented. See the [complete feature matrix](docs/FEATURES.md).
+**Scope:** RIDSca analyses text. Audio and video files are not accepted, and images are read only for their text and QR codes. Estimating how much of a text was written by AI is planned, not implemented. Native mobile share extensions and live web search are not implemented.
 
 ## Quick start
 
@@ -114,7 +114,7 @@ docker compose up --build
 
 On Linux/macOS, use `RIDSCA_MODE=baseline docker compose up --build`.
 
-> Docker configuration is provided, but an image build was not executed in the original validation environment. See the [build report](docs/BUILD_REPORT.md) for the exact verification scope.
+> Docker configuration is provided, but an image build was not executed in the original validation environment. See [recorded verification](#recorded-verification) for what was tested.
 
 ## Enable local models without Docker
 
@@ -197,11 +197,9 @@ Read the [architecture reference](docs/ARCHITECTURE.md) for component boundaries
 | Reranking | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` |
 | OCR and QR extraction | Tesseract `eng+hin` and OpenCV |
 
-Model revisions are recorded in [`data/models.lock.json`](data/models.lock.json). These choices balance CPU feasibility, language coverage, and licensing; they are not a claim of best-in-class detection accuracy.
+Model revisions and licenses are recorded in [`data/models.lock.json`](data/models.lock.json). These choices balance CPU feasibility, language coverage, and licensing; they are not a claim of best-in-class detection accuracy.
 
 The injection classifier is English-focused, its upstream project is archived, and false positives were observed during testing. It therefore only adds a warning; a separate rule-based guard is what blocks the language model. Model audits can also misinterpret evidence.
-
-See [Model decisions and licenses](docs/MODELS.md) for checkpoint details and limitations.
 
 ## Understanding the results
 
@@ -270,8 +268,6 @@ Deployment is manually triggered. CI runs separately on pushes and pull requests
 
 **Hosting costs:** Local inference requires no paid API. Hosting eligibility, subscriptions, and hardware charges are separate; consult the [current Hugging Face documentation](https://huggingface.co/docs/hub/en/spaces-overview) before deployment. A free hosted runtime is not guaranteed.
 
-Further guidance is available in the [deployment runbook](docs/DEPLOYMENT.md).
-
 ## Testing and validation
 
 Install the development dependencies and run the offline suite:
@@ -309,12 +305,12 @@ python scripts/evaluate.py --dataset data/evaluation_smoke.jsonl
 | Check | Recorded outcome |
 | :--- | :--- |
 | Offline tests (2026-12-27, Windows, baseline mode) | 216 passed |
-| Real local-model integration tests (2026-10-24, original build) | 7 passed; not re-run since |
+| Real local-model integration tests (2026-10-24, original build, Linux, Python 3.12, CPU) | 7 passed; not re-run since |
 | Ruff static analysis | Passed |
 | Streamlit HTTP health check | HTTP 200 |
 | Docker build and hosted deployment | Not executed in the original validation environment |
 
-These results describe recorded runs, not a live CI status. Synthetic fixtures and inference smoke tests establish software behavior, not real-world detection accuracy. See the [build report](docs/BUILD_REPORT.md) and [validation methodology](docs/VALIDATION.md).
+These results describe recorded runs, not a live CI status. Synthetic fixtures and inference smoke tests establish software behavior, not real-world detection accuracy.
 
 ## Repository guide
 
@@ -330,7 +326,7 @@ These results describe recorded runs, not a live CI status. Synthetic fixtures a
 | `scripts/` | Diagnostics, CLI analysis, downloads, evaluation, fast-scan training, and deployment |
 | `data/` | Curated references, model revisions, and synthetic fixtures |
 | `tests/` | Offline and opt-in model test suites |
-| `docs/` | Architecture, deployment, scope, and validation references |
+| `docs/` | Architecture reference |
 | `.github/workflows/` | CI and manual deployment automation |
 
 ## Privacy and security
@@ -346,12 +342,8 @@ Resource limits, guardrails, and subprocesses provide defense in depth, not a co
 ## Documentation
 
 - [Architecture and execution limits](docs/ARCHITECTURE.md)
-- [Implemented features and research gaps](docs/FEATURES.md)
-- [Model selection and licenses](docs/MODELS.md)
-- [Deployment and troubleshooting](docs/DEPLOYMENT.md)
-- [Evaluation methodology](docs/VALIDATION.md)
-- [Recorded build verification](docs/BUILD_REPORT.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Security and privacy](SECURITY.md)
+- [Notices and licenses](NOTICE.md)
 
 ## Contributing
 
@@ -361,7 +353,7 @@ The maintainer commits directly to `main`; everyone else opens a pull request. I
 
 ## License and acknowledgments
 
-Application code is released under the [MIT License](LICENSE). Model weights, dependencies, and external reference material retain their respective licenses; see [NOTICE.md](NOTICE.md) and [Model decisions](docs/MODELS.md).
+Application code is released under the [MIT License](LICENSE). Model weights, dependencies, and external reference material retain their respective licenses; see [NOTICE.md](NOTICE.md).
 
 **Project concept: Team SCAMURAI · IIT Roorkee.**
 

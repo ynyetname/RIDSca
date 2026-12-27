@@ -1,7 +1,8 @@
 # Notices
 
 Application code is MIT licensed. Third-party models, libraries and upstream
-content retain their own licenses; see docs/MODELS.md. No model weights, training
+content retain their own licenses; model licenses are
+listed in data/models.lock.json. No model weights, training
 datasets, original private pitch deck, AndroZoo corpus or live threat feed are
 redistributed here.
 

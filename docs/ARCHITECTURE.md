@@ -27,7 +27,7 @@ separate process that extracts the content.
 `ridsca/text/` holds every parser and check (documents, OCR/QR, rules, retrieval, LLM,
 guardrails, chat, URLs, APKs), `ridsca/core/` the data contracts, limits and model
 loading, and `ridsca/ui/` the report panels. Audio and video uploads are refused
-during validation. Plans are in [ROADMAP.md](ROADMAP.md).
+during validation.
 
 ## Execution and limits
 

@@ -16,3 +16,8 @@ reports/
 dist/
 build/
 .DS_Store
+# Local working notes, kept off GitHub
+/CLAUDE.md
+/DEVELOPMENT_LOG.md
+/FEATURE_TRACKER.md
+/PROJECT_OVERVIEW.md

@@ -13,14 +13,6 @@ def download(repo, info, workers=2):
         hf_hub_download(repo, "Qwen3-4B-Q4_K_M.gguf", revision=info["revision"])
     else:
         patterns = ["model.safetensors", "*.json", "*.txt", "*.model"]
-        if repo == "Systran/faster-whisper-small":
-            patterns = [
-                "config.json",
-                "model.bin",
-                "tokenizer.json",
-                "vocabulary.*",
-                "preprocessor_config.json",
-            ]
         snapshot_download(
             repo,
             revision=info["revision"],
@@ -33,16 +25,9 @@ def download(repo, info, workers=2):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--text-only", action="store_true", help="Skip image, audio and Whisper models")
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     lock = json.loads((ROOT / "data/models.lock.json").read_text())
-    if args.text_only:
-        lock = {
-            k: v
-            for k, v in lock.items()
-            if k.startswith(("Qwen/", "intfloat/", "cross-encoder/", "protectai/"))
-        }
     # Snapshot progress locks are process-global; serialize model snapshots.
     # Files within one snapshot may still download concurrently.
     for repo, info in lock.items():

@@ -61,11 +61,11 @@ def parse_pptx(path, parsed):
         f"[Slide {i + 1}] " + " ".join(s.text for s in slide.shapes if s.has_text_frame)
         for i, slide in enumerate(slides[:30])
     )
-    parsed.add_check("PPTX coverage", "partial", "Text boxes on up to 30 slides only; embedded media and notes not read.")
+    parsed.add_check("PPTX coverage", "partial", "Text boxes on up to 30 slides only; embedded images and notes not read.")
 
 
 def parse_image(path, parsed):
-    """English/Hindi OCR and QR decoding. Image authenticity is scored by the media track."""
+    """English/Hindi OCR and QR decoding. Whether the image itself is genuine is not checked."""
     from PIL import Image
 
     parsed.kind = "image"

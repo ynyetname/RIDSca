@@ -7,7 +7,6 @@ from ridsca.text.apk import analyze_apk
 from ridsca.core.config import Settings, MAX_TEXT
 from ridsca.fusion import fuse
 from ridsca.text.guardrails import has_injection, redact, validate_semantic
-from ridsca.media.models import fake_score
 from ridsca.parsing import parse_upload, validate_upload
 from ridsca.text.retrieval import bm25
 from ridsca.text.rules import scan
@@ -45,7 +44,7 @@ def test_missing_evidence_inconclusive(engine):
 
 
 def test_dedup_across_inputs():
-    fs = scan("Send your OTP", "text") + scan("Send your OTP", "transcript")
+    fs = scan("Send your OTP", "text") + scan("Send your OTP", "attachment-1")
     assert fuse(fs)[0] == 70
 
 
@@ -112,12 +111,6 @@ def test_semantic_quotes_must_exist():
 def test_unknown_semantic_category_rejected():
     with pytest.raises(ValueError):
         validate_semantic({"findings": [{"category": "certainly_safe", "quote": "hello"}]}, "hello")
-
-
-def test_fake_label_mapping():
-    assert fake_score([{"label": "REAL", "score": 0.2}, {"label": "FAKE", "score": 0.8}]) == 0.8
-    with pytest.raises(ValueError):
-        fake_score([{"label": "LABEL_0", "score": 0.8}])
 
 
 def test_url_no_network(tmp_path, monkeypatch):
@@ -207,12 +200,18 @@ def test_apk_index(tmp_path):
     assert any(c.component == "APK behavior" and c.status == "skipped" for c in cs)
 
 
+def test_parsed_input_add_check():
+    parsed = ParsedInput(source="a", kind="document")
+    parsed.add_check("OCR", "complete", "ok")
+    assert parsed.checks[0].source == "a" and parsed.checks[0].component == "OCR"
+
+
 def test_bm25_relevance():
     scores = bm25("otp", ["Never share your OTP", "The weather is sunny"])
     assert scores[0] > scores[1]
 
 
-def test_media_does_not_make_scam_score():
+def test_no_findings_means_no_score():
     assert fuse([])[0] is None
 
 
@@ -277,7 +276,8 @@ def test_no_cross_session_case_storage(engine):
     [
         ("What should I do next?", "actions"),
         ("Give me sources", "sources"),
-        ("Is this audio fake?", "media"),
+        ("Is this AI-generated?", "limits"),
+        ("Is this a deepfake?", "limits"),
         ("Is it safe?", "limits"),
         ("Explain the score", None),
     ],

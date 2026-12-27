@@ -1,4 +1,4 @@
-"""Private parser entrypoint (shared). Routes each file type to the owning track's parser.
+"""Private parser entrypoint. Routes each file type to its parser in ridsca.text.
 No incoming filenames become commands or output paths."""
 
 import json
@@ -6,10 +6,9 @@ from pathlib import Path
 import sys
 from ridsca.core.config import MAX_TEXT
 from ridsca.core.schema import ParsedInput
-from ridsca.media.decode import probe
 from ridsca.text import documents
 from ridsca.text.apk import inspect_package
-from .parsing import AUDIO, VIDEO, IMAGES, clamp_text
+from .parsing import IMAGES, clamp_text
 
 
 def parse(path, source):
@@ -17,10 +16,6 @@ def parse(path, source):
     r = ParsedInput(source=source, kind="document")
     if ext in documents.TEXT_FILES | documents.OFFICE_FILES | IMAGES:
         documents.parse(path, ext, r, IMAGES)
-    elif ext in AUDIO:
-        probe(path, r, "audio")
-    elif ext in VIDEO:
-        probe(path, r, "video")
     elif ext == ".apk":
         inspect_package(path, r)
     r.text, truncated = clamp_text(r.text)

@@ -1,4 +1,4 @@
-"""Lazy, pinned model loading shared by both tracks. Local inference only; no paid API."""
+"""Lazy, pinned model loading. Local inference only; no paid API."""
 
 import json
 from .config import ROOT

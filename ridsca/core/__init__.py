@@ -1,1 +1,1 @@
-"""Shared contracts and configuration. Changes here need review from both tracks."""
+"""Data contracts, settings and pinned model loading."""

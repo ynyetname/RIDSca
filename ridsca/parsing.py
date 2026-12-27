@@ -23,22 +23,9 @@ EXTENSIONS = {
     ".jpg",
     ".jpeg",
     ".webp",
-    ".wav",
-    ".mp3",
-    ".ogg",
-    ".opus",
-    ".amr",
-    ".aac",
-    ".m4a",
-    ".mp4",
-    ".mov",
-    ".avi",
-    ".webm",
     ".apk",
 }
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
-AUDIO = {".wav", ".mp3", ".ogg", ".opus", ".amr", ".aac", ".m4a"}
-VIDEO = {".mp4", ".mov", ".avi", ".webm"}
 # Wall-clock limit for the parser subprocess. PDFs get more because scanned pages are OCR'd
 # (text.pdf.OCR_SECONDS of OCR, plus rendering and text extraction).
 PARSE_SECONDS = {".pdf": 110}
@@ -79,8 +66,8 @@ def validate_upload(name, data):
     ext = Path(name).suffix.lower()
     if ext not in EXTENSIONS:
         raise UploadRejected(
-            "This file type is not supported. Use text, PDF, DOCX, PPTX, PNG/JPEG/WEBP, common audio or video, "
-            "or APK (PPTX instead of legacy PPT)."
+            "This file type is not supported. Use text, PDF, DOCX, PPTX, PNG/JPEG/WEBP or APK "
+            "(PPTX instead of legacy PPT)."
         )
     if not data:
         raise UploadRejected("The file is empty.")
@@ -113,14 +100,6 @@ def validate_upload(name, data):
             raise UploadRejected("The image is larger than the 16-megapixel limit.") from None
         except Exception:
             raise mismatch(ext, "PNG, JPEG or WEBP image") from None
-    if ext in AUDIO | VIDEO:
-        plausible = (
-            data.startswith((b"RIFF", b"ID3", b"OggS", b"#!AMR", b"\x1a\x45\xdf\xa3"))
-            or data[4:8] == b"ftyp"
-            or data[0] == 0xFF
-        )
-        if not plausible:
-            raise mismatch(ext, "audio or video")
     return ext
 
 

@@ -64,11 +64,10 @@ def explicit_chat_topic(question):
         return "actions"
     if re.search(r"\b(sources?|references?|citations?)\b", q):
         return "sources"
-    # Before media, so "why did my image fail?" explains the failed check.
+    # Before limits, so "why did the AI check fail?" explains the failed check.
     if re.search(COVERAGE_QUESTION, q):
         return "coverage"
-    if re.search(r"\b(audio|voice|video|image|deepfake|ai)\b", q):
-        return "media"
-    if re.search(r"\b(safe|certain|certainty|limits?|limitations?|reliable)\b", q):
+    # Who or what wrote the content is not checked; the limitations say so.
+    if re.search(r"\b(safe|certain|certainty|limits?|limitations?|reliable|deepfakes?|ai)\b", q):
         return "limits"
     return None

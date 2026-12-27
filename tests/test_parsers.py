@@ -1,8 +1,5 @@
 import io
-import shutil
-import wave
 import zipfile
-import pytest
 from ridsca.parsing import parse_upload
 from ridsca.core.config import Settings
 from ridsca.service import Analyzer
@@ -66,19 +63,6 @@ def test_qr_payload_routes_to_url_check():
     report = Analyzer(Settings()).analyze(uploads=[("qr.png", data)], consent=True)
     assert any(c.component == "QR decoding" for c in report.checks)
     assert any(c.component == "URL network" and c.status == "skipped" for c in report.checks)
-
-
-@pytest.mark.skipif(not shutil.which("ffprobe"), reason="ffprobe not installed")
-def test_wav_container():
-    b = io.BytesIO()
-    with wave.open(b, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(16000)
-        w.writeframes(b"\x00\x00" * 16000)
-    p = parse_upload("voice.wav", b.getvalue(), "a")
-    assert p.kind == "audio"
-    assert p.metadata["has_audio"]
 
 
 def test_apk_hash_without_execution():

@@ -6,7 +6,7 @@ import zipfile
 import pytest
 
 from ridsca.core.config import Settings
-from ridsca.parsing import UploadRejected, validate_upload
+from ridsca.parsing import EXTENSIONS, UploadRejected, validate_upload
 from ridsca.service import Analyzer
 from ridsca.text.chat import explain_coverage
 from ridsca.text.guardrails import explicit_chat_topic
@@ -36,7 +36,6 @@ def zipped(**members):
         ("slides.pptx", b"plain text", "not a valid PowerPoint (PPTX)"),
         ("app.apk", WINDOWS_PROGRAM, "not a valid Android app (APK)"),
         ("photo.jpg", WINDOWS_PROGRAM, "not a valid PNG, JPEG or WEBP image"),
-        ("voice.mp3", b"hello there", "not a valid audio or video"),
         ("setup.exe", WINDOWS_PROGRAM, "type is not supported"),
         ("empty.pdf", b"", "empty"),
     ],
@@ -45,6 +44,30 @@ def test_rejection_states_the_reason(name, data, expected):
     with pytest.raises(UploadRejected) as caught:
         validate_upload(name, data)
     assert expected in str(caught.value)
+
+
+VOICE_NOTE = b"OggS" + b"\x00" * 200
+
+
+@pytest.mark.parametrize(
+    "ext", ["wav", "mp3", "ogg", "opus", "amr", "aac", "m4a", "mp4", "mov", "avi", "webm"]
+)
+def test_audio_and_video_are_refused(ext):
+    assert f".{ext}" not in EXTENSIONS
+    with pytest.raises(UploadRejected, match="type is not supported"):
+        validate_upload(f"clip.{ext}", VOICE_NOTE)
+
+
+def test_voice_note_next_to_a_message(engine):
+    r = engine.analyze("Send your OTP now", [("voice.ogg", VOICE_NOTE)], consent=True)
+    assert r.risk_band == "High risk"  # the message was still analysed
+    assert any(c.status == "failed" and "type is not supported" in c.detail for c in r.checks)
+    assert "1 attachment was rejected" in r.summary
+
+
+def test_chat_says_ai_authorship_is_not_checked(engine):
+    r = engine.analyze("Send your OTP now", consent=True)
+    assert "does not check whether text or images were generated" in engine.chat("Was this written by AI?", r)
 
 
 def test_rejection_is_still_a_value_error():
@@ -121,7 +144,7 @@ def test_coverage_questions_route_to_coverage(question):
 
 @pytest.mark.parametrize(
     "question,expected",
-    [("What should I do next?", "actions"), ("Is this audio fake?", "media"), ("Explain the score", None)],
+    [("What should I do next?", "actions"), ("Is this AI-generated?", "limits"), ("Explain the score", None)],
 )
 def test_other_questions_keep_their_topic(question, expected):
     assert explicit_chat_topic(question) == expected

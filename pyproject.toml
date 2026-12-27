@@ -18,9 +18,7 @@ include = ["ridsca*"]
 dependencies = { file = ["requirements.txt"] }
 
 [tool.setuptools.dynamic.optional-dependencies]
-text = { file = ["requirements-text.txt"] }
-media = { file = ["requirements-media.txt"] }
-all = { file = ["requirements-text.txt", "requirements-media.txt"] }
+models = { file = ["requirements-models.txt"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

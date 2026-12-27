@@ -9,7 +9,7 @@ ACTIONS = [
 
 
 def fuse(findings: list[Finding]):
-    # Identical/correlated categories count once even across OCR/transcript/message.
+    # Identical/correlated categories count once even across message, document and OCR text.
     by_category = {}
     for f in findings:
         if f.weight:

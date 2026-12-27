@@ -3,7 +3,6 @@
 import os
 import pytest
 from ridsca.core.config import Settings
-from ridsca.media.models import MediaModels
 from ridsca.text.models import TextModels
 from ridsca.core.schema import ChatSelection
 
@@ -37,22 +36,6 @@ def test_real_embedding_and_reranker():
     assert x.shape[0] == 2 and q.shape[1] == x.shape[1]
     scores = models.rerank("OTP fraud", ["Never share an OTP", "The weather is sunny"])
     assert scores[0] > scores[1]
-
-
-def test_real_image_audio_and_asr():
-    import numpy as np
-    from PIL import Image
-
-    media_models = MediaModels(Settings.from_env())
-    # Synthetic pixels/audio verify plumbing only, never detector accuracy.
-    score = media_models.image_score(Image.new("RGB", (224, 224), "gray"))
-    assert 0 <= score <= 1
-    rng = np.random.default_rng(42)
-    samples = rng.normal(0, 0.02, 16000).astype(np.float32)
-    assert 0 <= media_models.audio_score(samples) <= 1
-    segments, language = TextModels(Settings.from_env()).transcribe(np.zeros(16000, dtype=np.float32))
-    assert isinstance(segments, list)
-    assert isinstance(language, str)
 
 
 def test_real_case_and_followup():

@@ -14,14 +14,14 @@ s = Settings.from_env()
 print(f"Python {sys.version.split()[0]}; mode={s.mode}")
 modules = ["streamlit", "pydantic", "pypdf", "PIL", "cv2", "pytesseract", "docx", "pptx"]
 if s.mode == "local":
-    modules += ["torch", "transformers", "sentence_transformers", "faster_whisper", "llama_cpp"]
+    modules += ["torch", "transformers", "sentence_transformers", "llama_cpp"]
 missing = []
 for mod in modules:
     found = bool(importlib.util.find_spec(mod))
     print(f"{'OK' if found else 'MISSING'} Python module: {mod}")
     if not found:
         missing.append(mod)
-for exe in ["ffmpeg", "ffprobe", "tesseract", "aapt"]:
+for exe in ["tesseract", "aapt"]:
     found = shutil.which(exe)
     print(f"{'OK' if found else 'OPTIONAL MISSING'} command: {exe}")
 print("Local models:", s.llm_repo, s.llm_file)

@@ -6,14 +6,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential cmake ffmpeg tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin aapt libgomp1 \
+    build-essential cmake tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin aapt libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 RUN useradd -m -u 1000 user
 WORKDIR /home/user/app
 COPY requirements*.txt ./
 RUN pip install --upgrade pip && \
     pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu && \
-    CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_OPENMP=ON" pip install -r requirements-models.txt
+    CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_OPENMP=ON" pip install -r requirements.txt -r requirements-models.txt
 COPY --chown=user:user . .
 USER user
 EXPOSE 7860

@@ -344,7 +344,7 @@ def _pages(indexes):
     return f"Page {numbers} has" if len(indexes) == 1 else f"Pages {numbers} have"
 
 
-# ---------------------------------------------------------------- service (text track)
+# ---------------------------------------------------------------- service side
 
 HOST = re.compile(r"(?i)\b((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,24}))\b")
 NOT_TLDS = {"pdf", "doc", "docx", "jpg", "jpeg", "png", "apk", "html", "htm", "txt", "exe", "zip"}

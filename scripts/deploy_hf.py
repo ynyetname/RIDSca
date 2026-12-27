@@ -13,8 +13,6 @@ ROOT_FILES = {
     "pyproject.toml",
     "requirements.txt",
     "requirements-models.txt",
-    "requirements-text.txt",
-    "requirements-media.txt",
     "requirements-dev.txt",
     "LICENSE",
     "NOTICE.md",

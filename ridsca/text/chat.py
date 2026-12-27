@@ -46,8 +46,6 @@ def answer(question, report, settings, models):
 def reply(topic, ids, report):
     if topic == "actions":
         return "\n\n".join(report.actions)
-    if topic == "media":
-        return f"{len(report.media)} experimental media score(s) are available in the evidence panel. They are raw classifier outputs, not a percentage of AI use or proof of fraud. Audio/video authenticity may remain inconclusive."
     if topic == "limits":
         return "\n\n".join(report.limitations)
     if topic == "sources":
@@ -56,7 +54,7 @@ def reply(topic, ids, report):
             or "No relevant reference was retrieved for this case."
         )
     if topic == "out_of_scope":
-        return "Ask about this case's warning signs, media checks, limitations, or protective next steps."
+        return "Ask about this case's warning signs, checks, limitations, or protective next steps."
     if topic == "coverage" or not report.findings:
         return explain_coverage(report)
     selected = [f for f in report.findings if not ids or f.id in ids]

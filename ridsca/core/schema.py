@@ -1,13 +1,10 @@
-"""Shared data contracts between the text and media tracks.
+"""Data contracts: parser output, findings, checks, the case report and the LLM output schemas.
 
-Change a contract only through a GitHub issue labelled `contract`, agreed by both owners,
-merged in its own pull request before the feature work that depends on it.
+`Report` is also the exported JSON file, so a change here changes the export format.
 """
 
-from dataclasses import dataclass, field
 from typing import Literal
 
-import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -31,62 +28,6 @@ class Check(Strict):
     status: Literal["complete", "partial", "unavailable", "skipped", "failed"]
     detail: str
     source: str = "case"
-
-
-class MediaSignal(Strict):
-    """Media track -> fusion / UI. One detector score for one input, window or frame."""
-
-    source: str
-    modality: Literal["audio", "image", "video_frame", "av_sync"]
-    model: str
-    raw_score: float = Field(ge=0, le=1)  # higher = more likely manipulated
-    start: float | None = None  # seconds, same clock as AudioClip
-    end: float | None = None
-    reliability: float | None = Field(default=None, ge=0, le=1)  # quality-weighted
-    reason: str | None = None  # e.g. "TTS suspected", "lip-sync mismatch"
-    calibrated: bool = False
-    label: str = "experimental synthetic-content score; not a probability of fraud"
-
-
-class MediaResult(Strict):
-    """Media track -> service: everything a media input produced except the transcript."""
-
-    signals: list[MediaSignal] = Field(default_factory=list)
-    checks: list[Check] = Field(default_factory=list)
-
-
-@dataclass(frozen=True)
-class AudioClip:
-    """Media track -> text track (in memory, never serialized). Decoded audio of a voice
-    note or of a video's audio track. All timestamps in the system are seconds from the
-    start of this clip."""
-
-    source: str
-    samples: np.ndarray  # float32, mono, 16 kHz
-    duration: float  # seconds
-    quality: dict  # rms, clipping, near_silent; later snr_db, codec, bitrate, speech_ratio
-    speech: list[tuple[float, float]] = field(default_factory=list)  # voice-activity regions
-    sample_rate: int = 16000
-
-    @property
-    def usable(self):
-        """False when the audio is too quiet for speech recognition or spoof scoring."""
-        return not self.quality.get("near_silent", False)
-
-
-class TranscriptSegment(Strict):
-    start: float  # seconds, same clock as AudioClip
-    end: float
-    text: str
-    confidence: float | None = None
-
-
-class Transcript(Strict):
-    """Text track: speech-to-text output for one AudioClip."""
-
-    source: str
-    language: str | None = None
-    segments: list[TranscriptSegment] = Field(default_factory=list)
 
 
 class Reference(Strict):
@@ -119,7 +60,6 @@ class Report(Strict):
     summary: str
     findings: list[Finding] = Field(default_factory=list)
     checks: list[Check] = Field(default_factory=list)
-    media: list[MediaSignal] = Field(default_factory=list)
     references: list[Reference] = Field(default_factory=list)
     actions: list[str] = Field(default_factory=list)
     inputs: list[dict] = Field(default_factory=list)
@@ -138,7 +78,7 @@ class SemanticResponse(Strict):
 
 
 class ChatSelection(Strict):
-    topic: Literal["findings", "actions", "media", "limits", "sources", "out_of_scope"]
+    topic: Literal["findings", "actions", "limits", "sources", "out_of_scope"]
     finding_ids: list[str] = Field(default_factory=list, max_length=6)
 
 

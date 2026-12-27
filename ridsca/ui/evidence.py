@@ -1,4 +1,4 @@
-"""Text-track panels: warning signs, check coverage, references and the follow-up chat."""
+"""Report panels: warning signs, check coverage, references and the follow-up chat."""
 
 import streamlit as st
 

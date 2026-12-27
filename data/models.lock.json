@@ -30,27 +30,5 @@
     "files": [
       "model.safetensors"
     ]
-  },
-  "dima806/ai_vs_real_image_detection": {
-    "revision": "5d647683672ffd0080441f4e8b4345934c44cc61",
-    "license": "apache-2.0",
-    "files": [
-      "checkpoint-1688/model.safetensors",
-      "checkpoint-2250/model.safetensors",
-      "checkpoint-3376/model.safetensors",
-      "model.safetensors"
-    ]
-  },
-  "mo-thecreator/Deepfake-audio-detection": {
-    "revision": "e4d9874b493362149cec96ced85f00b00b1a04c0",
-    "license": "apache-2.0",
-    "files": [
-      "model.safetensors"
-    ]
-  },
-  "Systran/faster-whisper-small": {
-    "revision": "536b0662742c02347bc0e980a01041f333bce120",
-    "license": "mit",
-    "files": []
   }
 }

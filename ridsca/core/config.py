@@ -8,7 +8,6 @@ MAX_TOTAL_BYTES = 40 * 1024 * 1024
 MAX_FILES = 5
 MAX_TEXT = 16000
 MAX_CASE_TEXT = 48000
-MAX_MEDIA_SECONDS = 120
 
 
 @dataclass(frozen=True)
@@ -21,9 +20,6 @@ class Settings:
     embed_model: str = "intfloat/multilingual-e5-small"
     rerank_model: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
     guard_model: str = "protectai/deberta-v3-base-prompt-injection-v2"
-    image_model: str = "dima806/ai_vs_real_image_detection"
-    audio_model: str = "mo-thecreator/Deepfake-audio-detection"
-    whisper_model: str = "small"
     # Fast scan: a small JSON classifier over embed_model vectors, made by
     # scripts/train_fast_scan.py (e.g. data/fast_scan_head.json). Empty = off.
     fast_scan_head: str = ""

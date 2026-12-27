@@ -1,4 +1,8 @@
-# Everything needed for local mode (used by the Dockerfile).
--r requirements.txt
--r requirements-text.txt
--r requirements-media.txt
+# Local-mode models: LLM, prompt-injection guard, embeddings, reranker.
+# Install requirements.txt and PyTorch first (see README).
+# No "-r" lines here: pyproject.toml reads this file for the [models] extra.
+transformers==4.57.1
+sentence-transformers==5.1.1
+sentencepiece==0.2.1
+protobuf==6.32.1
+llama-cpp-python==0.3.16

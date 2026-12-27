@@ -8,7 +8,6 @@ from ridsca.core.config import Settings, ROOT
 from ridsca.parsing import EXTENSIONS
 from ridsca.service import Analyzer, BusyError
 from ridsca.ui.evidence import render_chat, render_coverage, render_findings, render_references
-from ridsca.ui.media_panel import render_media
 
 load_dotenv()
 st.set_page_config(page_title="RIDSca | Check before you trust", page_icon="🛡️", layout="wide")
@@ -70,10 +69,10 @@ with st.sidebar:
 
 st.caption("TEAM SCAMURAI  /  IIT ROORKEE")
 st.title("Check before you trust.")
-st.write("Bring a suspicious message, link, QR code, document or media file into one evidence-based review.")
+st.write("Bring a suspicious message, link, QR code, screenshot or document into one evidence-based review.")
 if settings.mode == "baseline":
     st.info(
-        "Baseline mode runs rules, parsing, QR/OCR and local indexes. AI models and media authenticity checks are off. See README to enable them."
+        "Baseline mode runs rules, parsing, QR/OCR and local indexes. AI models are off. See README to enable them."
     )
 
 left, right = st.columns([2, 1], gap="large")
@@ -98,7 +97,7 @@ with left:
         key=f"files_{state.epoch}",
     )
     st.caption(
-        "PDF, DOCX, PPTX, text, HTML, JSON, images, audio, video and APK. Max 20 MiB each. Media analysis covers up to 120 seconds. Legacy PPT is not supported."
+        "PDF, DOCX, PPTX, text, HTML, JSON, images and APK. Max 20 MiB each. Audio, video and legacy PPT are not supported."
     )
     consent = st.checkbox(
         "I have permission to submit this content and consent to processing it on this app's server.",
@@ -109,7 +108,7 @@ with right:
     with st.container(border=True):
         st.subheader("What you will get")
         st.write("**A risk assessment**\n\nSupported warning signs, with uncertainty made visible.")
-        st.write("**Evidence by input**\n\nQuotes, URL checks, APK metadata and experimental media scores.")
+        st.write("**Evidence by input**\n\nQuotes, URL checks and APK metadata.")
         st.write("**Practical next steps**\n\nWays to verify the request independently.")
         st.caption(
             "Add more context and analyze again to replace the current assessment. The uploaded evidence remains selected until you clear it."
@@ -144,15 +143,13 @@ if "report" in state:
     b.metric("Preliminary triage score", "—" if report.risk_score is None else f"{report.risk_score}/100")
     c.metric("Coverage gaps", sum(ch.status != "complete" for ch in report.checks))
     st.write(report.summary)
-    st.caption("The score is not a probability of fraud. AI/media scores are separate and uncalibrated.")
-    tabs = st.tabs(["Warning signs", "Media evidence", "Check coverage", "References & next steps"])
+    st.caption("The score is not a probability of fraud.")
+    tabs = st.tabs(["Warning signs", "Check coverage", "References & next steps"])
     with tabs[0]:
         render_findings(report)
     with tabs[1]:
-        render_media(report)
-    with tabs[2]:
         render_coverage(report)
-    with tabs[3]:
+    with tabs[2]:
         render_references(report)
     st.download_button(
         "Download case report (JSON)",

@@ -1,20 +1,16 @@
-"""One bounded case pipeline used by Streamlit, CLI, and tests (shared).
+"""One bounded case pipeline used by Streamlit, CLI, and tests.
 
-Orchestrates the two tracks: the text track (ridsca.text) and the media track
-(ridsca.media). They exchange data only through the contracts in ridsca.core.schema.
+Parses each input, runs the checks in ridsca.text on every extracted text, and builds the Report.
 """
 
 from datetime import datetime, timezone
 import hashlib
-from pathlib import Path
 import threading
 import uuid
 
-from ridsca import media
 from ridsca.core.config import MAX_FILES, MAX_TEXT, MAX_CASE_TEXT, MAX_TOTAL_BYTES
 from ridsca.core.schema import Check, Report
-from ridsca.media.models import MediaModels
-from ridsca.text import asr, chat
+from ridsca.text import chat
 from ridsca.text.apk import analyze_apk
 from ridsca.text.guardrails import redact
 from ridsca.text.models import TextModels
@@ -26,9 +22,10 @@ from .parsing import UploadRejected, parse_upload
 
 LIMITATIONS = [
     "Risk scores are hand-weighted triage indicators, not calibrated probabilities.",
-    "Synthetic media is not automatically fraudulent; media scores never increase scam risk by themselves.",
+    "RIDSca does not check whether text or images were generated or edited with AI. AI-written content is not automatically a scam.",
     "Missing, failed, partial or skipped checks do not establish safety.",
-    "No native mobile share-sheet integration, live web search, temporal video detector or pixel-level manipulation masks.",
+    "Audio and video files are not supported.",
+    "No native mobile share-sheet integration or live web search.",
 ]
 
 
@@ -37,10 +34,9 @@ class BusyError(RuntimeError):
 
 
 class Analyzer:
-    def __init__(self, settings, text_models=None, media_models=None):
+    def __init__(self, settings, text_models=None):
         self.settings = settings
         self.text_models = text_models or TextModels(settings)
-        self.media_models = media_models or MediaModels(settings)
         self.retriever = Retriever(self.text_models)
         self.lock = threading.Lock()
 
@@ -63,7 +59,7 @@ class Analyzer:
             self.lock.release()
 
     def _analyze(self, text, uploads):
-        checks, findings, signals, inputs, texts = [], [], [], [], []
+        checks, findings, inputs, texts = [], [], [], []
         if text.strip():
             texts.append(("message", text))
             inputs.append({"source": "message", "kind": "text", "characters": len(text)})
@@ -100,12 +96,6 @@ class Analyzer:
                 texts.append((source, parsed.text))
             for qr in parsed.qr:
                 texts.append((source + ":QR", qr))
-            if parsed.kind in {"audio", "video", "image"}:
-                media_signals, media_checks, transcript = self._media(data, Path(name).suffix.lower(), parsed)
-                signals.extend(media_signals)
-                checks.extend(media_checks)
-                if transcript:
-                    texts.append((source + ":transcript", transcript[:MAX_TEXT]))
             if parsed.metadata.get("pdf"):
                 fs, cs = analyze_pdf(parsed, self.settings.url_index)
                 findings.extend(fs)
@@ -141,34 +131,11 @@ class Analyzer:
             summary=summary,
             findings=findings,
             checks=checks,
-            media=signals,
             references=refs,
             actions=ACTIONS,
             inputs=inputs,
             limitations=LIMITATIONS,
         )
-
-    def _media(self, data, ext, parsed):
-        """Media track decodes and scores; text track transcribes the same AudioClip.
-
-        Returns (signals, checks, rendered transcript text).
-        """
-        if self.settings.mode != "local":
-            return [], [media.skipped_check(parsed)], ""
-        if parsed.kind == "image":
-            result = media.analyze_image(data, parsed, self.media_models)
-            return result.signals, result.checks, ""
-        checks, transcript_text = media.coverage_checks(parsed), ""
-        with media.staged_file(data, ext) as path:
-            clip, audio_checks = media.prepare_audio(path, parsed)
-            checks += audio_checks
-            if clip is not None and clip.usable:
-                transcript, asr_checks = asr.transcribe(clip, self.text_models)
-                checks += asr_checks
-                if transcript is not None:
-                    transcript_text = asr.render(transcript)
-            result = media.analyze(path, clip, parsed, self.media_models)
-        return result.signals, checks + result.checks, transcript_text
 
     @staticmethod
     def _coverage_summary(summary, findings, inputs):

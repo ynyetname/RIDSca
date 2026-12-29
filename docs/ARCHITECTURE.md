@@ -27,7 +27,9 @@ separate process that extracts the content.
 `ridsca/text/` holds every parser and check (documents, OCR/QR, rules, retrieval, LLM,
 guardrails, chat, URLs, APKs), `ridsca/core/` the data contracts, limits and model
 loading, and `ridsca/ui/` the report panels. Audio and video uploads are refused
-during validation.
+during validation. Each refused or unreadable file gets its own reason in the
+report (wording in `ridsca/file_problems.py`). Only a program disguised as another file type is a warning sign; the
+other reasons never change the risk score.
 
 ## Execution and limits
 

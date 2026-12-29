@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+from ridsca.file_problems import FILE_LABELS
+
 
 def render_findings(report):
     if not report.findings:
@@ -15,6 +17,11 @@ def render_findings(report):
 
 
 def render_coverage(report):
+    # The table cuts long text short, so file problems are also written out in full.
+    for ch in report.checks:
+        if ch.component in FILE_LABELS:
+            box = st.info if ch.status == "skipped" else st.warning
+            box(f"**{ch.source.replace('-', ' ').capitalize()}: {ch.component}**\n\n{ch.detail}")
     st.dataframe([ch.model_dump() for ch in report.checks], use_container_width=True, hide_index=True)
     with st.expander("Input metadata"):
         st.json(report.inputs)

@@ -5,11 +5,12 @@ Parses each input, runs the checks in ridsca.text on every extracted text, and b
 
 from datetime import datetime, timezone
 import hashlib
+import re
 import threading
 import uuid
 
 from ridsca.core.config import MAX_FILES, MAX_TEXT, MAX_CASE_TEXT, MAX_TOTAL_BYTES
-from ridsca.core.schema import Check, Report
+from ridsca.core.schema import Check, Finding, Report
 from ridsca.text import chat
 from ridsca.text.apk import analyze_apk
 from ridsca.text.guardrails import redact
@@ -18,6 +19,7 @@ from ridsca.text.pdf import analyze_pdf
 from ridsca.text.retrieval import Retriever
 from ridsca.text.semantic import analyze_text, has_hits
 from .fusion import ACTIONS, fuse
+from .file_problems import explain
 from .parsing import UploadRejected, parse_upload
 
 LIMITATIONS = [
@@ -31,6 +33,35 @@ LIMITATIONS = [
 
 class BusyError(RuntimeError):
     pass
+
+
+PAGE_LABEL = re.compile(r"\[(?:Page|Slide) \d+(?: · OCR)?\]")  # added by the parsers, not file text
+
+
+def has_text(parsed):
+    return bool(PAGE_LABEL.sub("", parsed.text).strip() or parsed.qr)
+
+
+def is_locked(parsed):
+    pdf = parsed.metadata.get("pdf") or {}
+    return bool(pdf.get("encrypted")) and "pages" not in pdf
+
+
+def in_summary(source, label):
+    return f"{source} ({label[0].lower()}{label[1:]})"
+
+
+def disguised_finding(source, digest, refusal):
+    """The one rejection that is itself a warning sign: a program under a harmless-looking name."""
+    return Finding(
+        id="F-" + hashlib.sha256((digest + "disguised").encode()).hexdigest()[:12],
+        category="disguised_file",
+        source=source,
+        title=refusal.label,
+        detail=str(refusal),
+        weight=55,
+        method="file-header",
+    )
 
 
 class Analyzer:
@@ -59,7 +90,7 @@ class Analyzer:
             self.lock.release()
 
     def _analyze(self, text, uploads):
-        checks, findings, inputs, texts = [], [], [], []
+        checks, findings, inputs, texts, rejected, no_text = [], [], [], [], [], []
         if text.strip():
             texts.append(("message", text))
             inputs.append({"source": "message", "kind": "text", "characters": len(text)})
@@ -68,30 +99,29 @@ class Analyzer:
             source = f"attachment-{i}"
             digest = hashlib.sha256(data).hexdigest()
             if digest in seen:
-                checks.append(
-                    Check(
-                        component="Deduplication",
-                        status="skipped",
-                        source=source,
-                        detail="Duplicate attachment ignored.",
-                    )
-                )
+                label, detail = explain("duplicate")
+                checks.append(Check(component=label, status="skipped", source=source, detail=detail))
                 continue
             seen.add(digest)
             try:
                 parsed = parse_upload(name, data, source)
             except Exception as exc:
                 # UploadRejected carries a fixed, user-safe reason; anything else stays generic.
-                reason = (
-                    str(exc)
-                    if isinstance(exc, UploadRejected)
-                    else "The file could not be read. It may be damaged or use a variant RIDSca does not support."
-                )
-                checks.append(Check(component="Upload parsing", status="failed", source=source, detail=reason))
+                refusal = exc if isinstance(exc, UploadRejected) else UploadRejected("unreadable")
+                checks.append(Check(component=refusal.label, status="failed", source=source, detail=str(refusal)))
+                rejected.append(in_summary(source, refusal.label))
+                if refusal.kind == "disguised":
+                    findings.append(disguised_finding(source, digest, refusal))
                 inputs.append({"source": source, "kind": "unparsed", "sha256": digest})
                 continue
             inputs.append({"source": source, "kind": parsed.kind, "sha256": digest, "metadata": parsed.metadata})
             checks.extend(parsed.checks)
+            if is_locked(parsed):
+                rejected.append(in_summary(source, explain("locked")[0]))  # the parser added the check
+            elif parsed.kind != "apk" and not has_text(parsed):
+                label, detail = explain("no_text")
+                checks.append(Check(component=label, status="partial", source=source, detail=detail))
+                no_text.append(source)
             if parsed.text.strip():
                 texts.append((source, parsed.text))
             for qr in parsed.qr:
@@ -118,7 +148,7 @@ class Analyzer:
         # Keep evidence from separate inputs, collapse repeated exact findings.
         findings = list({(f.source, f.category, f.excerpt): f for f in findings}.values())
         score, band, summary = fuse(findings)
-        summary = self._coverage_summary(summary, findings, inputs)
+        summary = self._coverage_summary(summary, findings, inputs, rejected, no_text)
         # Reports never include full raw inputs. Excerpts are best-effort redacted.
         for f in findings:
             f.excerpt = redact(f.excerpt)
@@ -138,20 +168,21 @@ class Analyzer:
         )
 
     @staticmethod
-    def _coverage_summary(summary, findings, inputs):
-        """Say plainly when attachments were rejected, so "no warning sign found" is never read
-        as "the file was checked and looked fine"."""
-        rejected = sum(i["kind"] == "unparsed" for i in inputs)
+    def _coverage_summary(summary, findings, inputs, rejected, no_text):
+        """Name each attachment that was not analysed and why, so "no warning sign found" is never
+        read as "the file was checked and looked fine"."""
+        if no_text:
+            summary += f" No readable text was found in {', '.join(no_text)}."
         if not rejected:
             return summary
-        files = "1 attachment was" if rejected == 1 else f"{rejected} attachments were"
-        if not findings and all(i["kind"] == "unparsed" for i in inputs):
+        files = ", ".join(rejected)
+        if not findings and len(rejected) == len(inputs):
             return (
-                f"Nothing in this case could be analysed: {files} rejected before reading. "
-                "See Check coverage for the reason. No result was inferred, and this does not "
+                f"Nothing in this case could be analysed: {files}. "
+                "See Check coverage for details. No result was inferred, and this does not "
                 "establish that the communication is safe."
             )
-        return f"{summary} {files} rejected and not analysed; see Check coverage for the reason."
+        return f"{summary} Not analysed: {files}. See Check coverage for details."
 
     @staticmethod
     def _bound(texts):
@@ -163,10 +194,10 @@ class Analyzer:
             if len(body) > allowed:
                 checks.append(
                     Check(
-                        component="Case coverage",
+                        component="Only part of the text was checked",
                         status="partial",
                         source=source,
-                        detail="Case text budget exceeded; some extracted text was not analyzed.",
+                        detail="This case has more text than RIDSca can check at once, so some of this text was not checked.",
                     )
                 )
         return [(s, b) for s, b in bounded if b.strip()], checks

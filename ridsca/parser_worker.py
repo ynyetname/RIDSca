@@ -20,7 +20,7 @@ def parse(path, source):
         inspect_package(path, r)
     r.text, truncated = clamp_text(r.text)
     if truncated:
-        r.add_check("Text coverage", "partial", f"Extracted text limited to {MAX_TEXT} characters.")
+        r.add_check("Only part of the text was checked", "partial", f"This file has a lot of text. Only the first {MAX_TEXT:,} characters were checked.")
     return r
 
 

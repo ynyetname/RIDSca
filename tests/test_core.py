@@ -51,7 +51,7 @@ def test_dedup_across_inputs():
 def test_duplicate_upload_ignored(engine):
     r = engine.analyze(uploads=[("one.txt", b"Send your OTP"), ("two.txt", b"Send your OTP")], consent=True)
     assert r.risk_score == 70
-    assert any(c.component == "Deduplication" for c in r.checks)
+    assert any(c.component == "Same file added twice" for c in r.checks)
 
 
 @pytest.mark.parametrize("text,consent", [("hi", False), ("", True), ("x" * (MAX_TEXT + 1), True)])

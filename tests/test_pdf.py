@@ -114,7 +114,7 @@ def test_locked_pdf_is_a_visible_check():
     writer = text_pdf("Send your OTP")
     writer.encrypt("secret", algorithm="RC4-128")
     parsed = parse_upload("locked.pdf", pdf_bytes(writer), "a")
-    assert any(c.status == "unavailable" and "Password-protected" in c.detail for c in parsed.checks)
+    assert any(c.status == "failed" and c.component == "File is locked with a password" for c in parsed.checks)
 
 
 def test_owner_password_only_is_still_read():

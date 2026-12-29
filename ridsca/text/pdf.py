@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 from ridsca.core.schema import Check, Finding
 from . import ocr
+from ridsca.file_problems import explain
 from .urls import analyze_url, canonical_url
 
 MAX_PAGES = 20
@@ -47,12 +48,8 @@ def parse_pdf(path, parsed):
     info = {"encrypted": bool(reader.is_encrypted)}
     parsed.metadata["pdf"] = info
     if reader.is_encrypted and not _unlock(reader):
-        parsed.add_check(
-            "PDF extraction",
-            "unavailable",
-            "Password-protected PDF: its content could not be read. Locked files are sometimes used "
-            "to get past scanners; get the content another way and do not treat this file as checked.",
-        )
+        label, detail = explain("locked")
+        parsed.add_check(label, "failed", detail)
         return
     pages = reader.pages
     info["pages"] = len(pages)
@@ -71,7 +68,7 @@ def parse_pdf(path, parsed):
     ocr_scanned(path, scanned, parts, parsed)
     parsed.text = "\n\n".join(f"{label}\n{text}" for label, text in parts)
     if len(pages) > MAX_PAGES:
-        parsed.add_check("PDF extraction", "partial", f"Only the first {MAX_PAGES} pages were read.")
+        parsed.add_check("Only part of the PDF was read", "partial", f"Only the first {MAX_PAGES} pages were read. Upload later pages separately if they matter.")
 
 
 def _unlock(reader):

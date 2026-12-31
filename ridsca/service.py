@@ -17,7 +17,9 @@ from ridsca.text.guardrails import redact
 from ridsca.text.models import TextModels
 from ridsca.text.pdf import analyze_pdf
 from ridsca.text.retrieval import Retriever
+from ridsca.text.safe_browsing import SafeBrowsing, check_links
 from ridsca.text.semantic import analyze_text, has_hits
+from ridsca.text.urls import extract_urls
 from .fusion import ACTIONS, fuse
 from .file_problems import explain
 from .parsing import UploadRejected, parse_upload
@@ -69,6 +71,8 @@ class Analyzer:
         self.settings = settings
         self.text_models = text_models or TextModels(settings)
         self.retriever = Retriever(self.text_models)
+        key = settings.safe_browsing_key
+        self.safe_browsing = SafeBrowsing(key) if key else None
         self.lock = threading.Lock()
 
     def analyze(self, text="", uploads=(), consent=False):
@@ -91,6 +95,7 @@ class Analyzer:
 
     def _analyze(self, text, uploads):
         checks, findings, inputs, texts, rejected, no_text = [], [], [], [], [], []
+        links = []  # (source, link) pairs for the live check
         if text.strip():
             texts.append(("message", text))
             inputs.append({"source": "message", "kind": "text", "characters": len(text)})
@@ -127,6 +132,8 @@ class Analyzer:
             for qr in parsed.qr:
                 texts.append((source + ":QR", qr))
             if parsed.metadata.get("pdf"):
+                uris = [link["uri"] for link in parsed.metadata["pdf"].get("links", [])]
+                links += [(source, u) for u in uris if re.match(r"(?i)https?://|www\.", u)]
                 fs, cs = analyze_pdf(parsed, self.settings.url_index)
                 findings.extend(fs)
                 checks.extend(cs)
@@ -145,6 +152,10 @@ class Analyzer:
             fs, cs = analyze_text(source, body, refs, self.settings, self.text_models, case_flagged=flagged)
             findings.extend(fs)
             checks.extend(cs)
+            links += [(source, url) for url in extract_urls(body)]
+        fs, cs = check_links(list(dict.fromkeys(links)), self.safe_browsing)
+        findings.extend(fs)
+        checks.extend(cs)
         # Keep evidence from separate inputs, collapse repeated exact findings.
         findings = list({(f.source, f.category, f.excerpt): f for f in findings}.values())
         score, band, summary = fuse(findings)

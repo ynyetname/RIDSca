@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from ridsca.core.config import Settings, ROOT
 from ridsca.parsing import EXTENSIONS
 from ridsca.service import Analyzer, BusyError
+from ridsca.text.safe_browsing import NOTICE
 from ridsca.ui.evidence import render_chat, render_coverage, render_findings, render_references
 
 load_dotenv()
@@ -99,6 +100,8 @@ with left:
     st.caption(
         "PDF, DOCX, PPTX, text, HTML, JSON, images and APK. Max 20 MiB each. Audio, video and legacy PPT are not supported."
     )
+    if settings.safe_browsing_key:
+        st.caption(NOTICE)
     consent = st.checkbox(
         "I have permission to submit this content and consent to processing it on this app's server.",
         key=f"consent_{state.epoch}",

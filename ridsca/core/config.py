@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import os
 from pathlib import Path
 
@@ -27,15 +27,18 @@ class Settings:
     url_index: str = "local_data/url_reputation.csv"
     apk_index: str = "local_data/apk_metadata.sqlite"
     session_ttl: int = 1800
+    # Google Safe Browsing API key; empty = off. repr=False keeps it out of logs and errors.
+    safe_browsing_key: str = field(default="", repr=False)
 
     @classmethod
     def from_env(cls):
         values = {}
-        for name, field in cls.__dataclass_fields__.items():
-            raw = os.getenv("RIDSCA_" + name.upper(), field.default)
+        for name, spec in cls.__dataclass_fields__.items():
+            raw = os.getenv("RIDSCA_" + name.upper(), spec.default)
             values[name] = int(raw) if name in {"threads", "session_ttl", "llm_chunks"} else raw
         if values["mode"] not in {"baseline", "local"}:
             raise ValueError("RIDSCA_MODE must be baseline or local")
+        values["safe_browsing_key"] = values["safe_browsing_key"].strip()
         values["threads"] = max(1, min(values["threads"], 8))
         values["session_ttl"] = max(60, min(values["session_ttl"], 3600))
         values["llm_chunks"] = max(1, min(values["llm_chunks"], 10))

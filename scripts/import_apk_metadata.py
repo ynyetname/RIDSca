@@ -27,7 +27,7 @@ def build_index(source, destination):
                 "INSERT OR REPLACE INTO apk_metadata VALUES (?, ?, ?, ?)",
                 (
                     sha,
-                    row.get("package_name", "unknown"),
+                    row.get("package_name") or row.get("pkg_name") or "unknown",  # AndroZoo: pkg_name
                     detections,
                     row.get("observed_at", row.get("vt_scan_date", "unknown")),
                 ),

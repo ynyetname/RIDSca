@@ -43,6 +43,13 @@ CATALOG = {
         "Application installation request",
         "An unsolicited APK or app installation request can expose a device to harm.",
     ),
+    # Raised by the injection guard (guardrails.py), not by the patterns below.
+    "ai_manipulation": (
+        40,
+        "Tries to trick an AI checker",
+        "The content has wording that tells an AI to ignore its instructions or call the message safe. "
+        "Real banks and companies have no reason to write this. Text that only discusses AI can also use these words.",
+    ),
 }
 PATTERNS = {
     "credentials": r"\b(?:share|send|tell|provide|give|enter|verify|confirm)(?:ing)?\b.{0,65}"

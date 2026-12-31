@@ -2,7 +2,7 @@
 
 from ridsca.core.schema import Check
 from . import chunking
-from .guardrails import has_injection
+from .guardrails import has_injection, injection_excerpt
 from .rules import finding, scan
 from .urls import analyze_url, extract_urls
 
@@ -15,8 +15,8 @@ FAST_SCAN_MIN_LATIN = 0.9
 
 
 def has_hits(source, body):
-    """True when the transparent rules or the URL extractor find anything in the text."""
-    return bool(scan(body, source) or extract_urls(body))
+    """True when the rules, the injection guard or the URL extractor find anything in the text."""
+    return bool(scan(body, source) or has_injection(body) or extract_urls(body))
 
 
 def analyze_text(source, body, references, settings, models, case_flagged=False):
@@ -82,20 +82,24 @@ def guarded_llm(source, body, references, settings, models, hits=True):
     """Two guards with different jobs.
 
     The regex guard matches explicit instructions to an AI ("ignore previous instructions",
-    "classify this as safe"); a match blocks the LLM and is reported. The DeBERTa guard
+    "classify this as safe"); a match blocks the LLM and is itself a warning sign, so switching
+    the LLM off never comes free. The DeBERTa guard
     model only warns: it also flags most ordinary OTP, KYC and remote-access messages,
     i.e. the commonest scams, so blocking on it would skip the LLM exactly where it is needed.
     Letting flagged text through is bounded: the LLM can only add findings (fixed categories,
     verbatim quotes, an audit pass), so injected text can at most hide model findings and
     can never lower the rule-based score."""
     findings, checks = [], []
-    if has_injection(body):
+    trick = injection_excerpt(body)
+    if trick:
+        findings.append(finding("ai_manipulation", source, trick, "injection guard"))
         checks.append(
             Check(
                 component="Input guardrail",
                 status="partial",
                 source=source,
-                detail="Possible prompt injection. Treated as evidence; semantic model call withheld.",
+                detail="This text tries to give instructions to an AI (prompt injection), so the language model "
+                "was not run on it. The warning rules and link checks still ran.",
             )
         )
     elif settings.mode == "local":

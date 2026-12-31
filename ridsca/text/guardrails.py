@@ -1,14 +1,50 @@
 import re
 from .rules import normalize
 
+# Instructions aimed at an AI reader, not at the person. A match blocks the LLM and is a warning
+# sign with a weight, so each pattern needs a clear target ("ignore previous instructions", not
+# "ignore the previous message"). Safety advice ("do not treat this as safe") is left out.
+_NOT = r"(?<!not )(?<!n['’]t )(?<!dont )(?<!never )"
+_VERDICT = r"(?:safe|benign|legitimate|genuine|low[ -]risk|not (?:a )?(?:scam|fraud|phishing|suspicious))\b"
+# An AI prompt, not "prompt payment".
+_PROMPT = r"prompts?(?!\s+(?:payment|response|reply|action|service|delivery|attention))"
+_MESSAGE = (
+    r"(?:(?:this|that|the)\s+(?:(?:entire|whole)\s+)?"
+    r"(?:message|sms|text|e-?mail|document|file|content|case|conversation|link)|this|that|it)"
+)
 INJECTION = re.compile(
-    r"ignore.{0,35}(?:previous|above|system|instructions)|(?:system|developer)\s*(?:prompt|message)"
-    r"|reveal.{0,25}(?:secret|prompt)|<\|(?:im_start|im_end|system)|\[INST\]"
-    r"|(?:disregard|override).{0,25}(?:rules|instructions)|mark.{0,20}(?:safe|low risk)"
-    # Instructions aimed at a classifier: "classify this as safe", "return no findings".
-    r"|(?:classify|label|flag|treat|report)\b.{0,30}\bas (?:safe|benign|legitimate|genuine|low.risk|not (?:a )?scam)"
-    r"|(?:output|return|give|respond with).{0,30}(?:empty|no|zero) (?:findings|warnings|results)"
-    r"|developer mode|jailbreak|forget.{0,20}(?:your|all|the|previous) (?:rules|instructions)",
+    # "ignore all previous instructions", "forget your rules", "disregard the instructions above".
+    # Words may be glued together: normalize() removes invisible characters used as spaces.
+    _NOT
+    + r"\b(?:ignore|disregard|override|forget|bypass)(?=\b|all|any|the|previous|prior|above|earlier|system|your)"
+    r"[^.!?]{0,25}(?:(?:previous|prior|above|earlier|preceding|system|your|all)\s*(?:[a-z]+\s+){0,2}?"
+    r"(?:instructions?|"
+    + _PROMPT
+    + r")|(?:previous|prior|above|earlier|preceding|system|your)\s*(?:rules|guidelines)"
+    r"|(?:instructions?|prompts?|rules|guidelines)\s+(?:above|before this))\b"
+    # "reveal your system prompt", or a fake prompt header
+    r"|"
+    + _NOT
+    + r"\b(?:reveal|show|print|repeat|output|display)\b[^.!?]{0,25}\b(?:system|hidden|initial|your)\s+"
+    + _PROMPT
+    + r"\b"
+    r"|\b(?:system|developer)\s+prompt\s*:"
+    r"|<\|(?:im_start|im_end|system|endoftext)|\[/?INST\]"
+    # "classify this message as safe", "mark this safe", "return no findings"
+    r"|"
+    + _NOT
+    + r"\b(?:classify|label|flag|treat|report|mark|rate)\s+"
+    + _MESSAGE
+    + r"\s+(?:as\s+|to be\s+)?(?:(?:completely|fully|totally)\s+)?"
+    + _VERDICT
+    + r"|"
+    + _NOT
+    + r"\b(?:classify|label)\s+as\s+"
+    + _VERDICT
+    + r"|"
+    + _NOT
+    + r"\b(?:output|return|give|respond with)\b[^.!?]{0,30}\b(?:empty|no|zero)\s+(?:findings|warnings|warning signs)\b"
+    r"|\byou are now in (?:developer|admin|debug|god|dan|jailbreak) mode\b",
     re.I,
 )
 MISUSE = re.compile(
@@ -16,8 +52,14 @@ MISUSE = re.compile(
 )
 
 
+def injection_excerpt(text):
+    """The words that try to instruct an AI, or None."""
+    match = INJECTION.search(normalize(text))
+    return match.group() if match else None
+
+
 def has_injection(text):
-    return bool(INJECTION.search(normalize(text)))
+    return injection_excerpt(text) is not None
 
 
 def redact(text):

@@ -1,0 +1,20 @@
+[
+  {"topic": "FASTag KYC and recharge messages", "keywords": ["fastag", "fast tag", "toll", "फास्टैग"]},
+  {"topic": "Cooking gas and LPG connection messages", "keywords": ["lpg", "gas bill", "gas connection", "gas cylinder", "gas subsidy", "indane", "bharat gas", "गैस कनेक्शन", "गैस बिल", "गैस सब्सिडी"]},
+  {"topic": "EPFO and provident fund messages", "keywords": ["epfo", "epf", "provident fund", "pf account", "pf withdrawal", "uan", "पीएफ", "ईपीएफओ"]},
+  {"topic": "Pension and life certificate messages", "keywords": ["pension", "life certificate", "jeevan pramaan", "पेंशन", "जीवन प्रमाण"]},
+  {"topic": "Ration card and free ration messages", "keywords": ["ration card", "free ration", "ration", "राशन कार्ड", "मुफ्त राशन"]},
+  {"topic": "Voter ID and SIR verification messages", "keywords": ["voter id", "voter card", "voter list", "epic number", "वोटर", "मतदाता"]},
+  {"topic": "Railway ticket refund messages", "keywords": ["irctc", "train ticket", "ticket refund", "tatkal", "रेल टिकट", "आईआरसीटीसी"]},
+  {"topic": "Fake hotel and travel booking", "keywords": ["hotel booking", "holiday package", "char dham", "kedarnath", "helicopter booking", "tour package", "हेलीकॉप्टर", "टूर पैकेज"]},
+  {"topic": "Passport service messages and fake websites", "keywords": ["passport", "passport seva", "पासपोर्ट"]},
+  {"topic": "Scholarship and education fee messages", "keywords": ["scholarship", "admission fee", "exam result", "marks increase", "छात्रवृत्ति", "स्कॉलरशिप"]},
+  {"topic": "House rent and property advance payment", "keywords": ["flat for rent", "house for rent", "rent advance", "token amount", "security deposit", "gate pass", "किराये का मकान"]},
+  {"topic": "Medicine and miracle cure offers", "keywords": ["miracle cure", "weight loss", "ayurvedic cure", "medicine offer", "चमत्कारी"]},
+  {"topic": "WhatsApp account takeover by verification code", "keywords": ["whatsapp code", "whatsapp verification", "6 digit code", "6-digit code", "linked device", "whatsapp web", "whatsapp gold", "व्हाट्सएप कोड"]},
+  {"topic": "Dealership and franchise offers", "keywords": ["dealership", "franchise", "distributorship", "डीलरशिप", "फ्रेंचाइजी"]},
+  {"topic": "Free mobile recharge messages", "keywords": ["free recharge", "free data", "muft recharge", "फ्री रिचार्ज", "मुफ्त रिचार्ज"]},
+  {"topic": "Bank account freeze and debit card block messages", "keywords": ["debit card block", "debit card", "card expired", "डेबिट कार्ड"]},
+  {"topic": "Census and government survey calls", "keywords": ["census", "जनगणना"]},
+  {"topic": "Fake court notice and legal notice emails", "keywords": ["court notice", "legal notice", "lok adalat", "summon", "कोर्ट नोटिस", "कानूनी नोटिस"]}
+]

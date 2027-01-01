@@ -1,22 +1,402 @@
 [
   {
     "id": "RBI-OTP", "title": "Protect banking secrets", "text": "Do not disclose OTPs, PINs, passwords or card security codes to someone contacting you. Independently verify requests using a known bank channel. An account-blocking or KYC warning can be used to pressure a recipient.",
-    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=7", "reviewed_on": "2026-12-29"
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=7", "reviewed_on": "2026-12-29",
+    "keywords": ["otp", "one time password", "upi pin", "atm pin", "cvv", "password", "card number", "digit code", "verification code", "ओटीपी", "पिन", "पासवर्ड", "code bata*", "otp bata*", "otp bhej*"]
+  },
+  {
+    "id": "RBI-KYC", "title": "KYC update threats", "text": "Fraudsters call, message or email about a pending KYC update and threaten to freeze, block or close the account. They want login details, card details or an OTP, or they send a link to an unverified app. Contact your bank yourself, using a number from its official website.",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57244", "reviewed_on": "2027-01-01",
+    "keywords": ["kyc", "account block*", "account will be blocked", "account suspended", "account freeze", "account closed", "khata block*", "khata band", "account band", "pan link*", "pan update", "update your pan", "केवाईसी", "खाता ब्लॉक", "खाता बंद"]
+  },
+  {
+    "id": "RBI-PHISHING", "title": "Links to fake bank and shopping websites", "text": "Fraudsters copy the website of a bank, shop or search engine and send its link by SMS, social media or email. Anything typed there, such as a PIN, OTP or password, reaches them. Do not open unknown links; go to the official website yourself and check the spelling of its address.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=6", "reviewed_on": "2027-01-01",
+    "keywords": ["click the link", "click here", "click on", "click now", "netbanking", "net banking", "internet banking", "login now", "verify your account", "link par click", "link pe click", "is link par", "लिंक पर क्लिक", "इस लिंक", "नेट बैंकिंग"]
+  },
+  {
+    "id": "RBI-KYC-DOCS", "title": "Misuse of identity documents", "text": "Stolen identity cards, bank details and KYC papers can be used to take loans in your name. Fraudsters may pose as finance company staff to collect them. Give KYC papers only to the company's authorised staff or official email address.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=26", "reviewed_on": "2027-01-01",
+    "keywords": ["aadhaar photo", "pan photo", "photo of your aadhaar", "copy of aadhaar", "aadhaar card bhej*", "kyc documents", "cancelled cheque", "nach form", "आधार की फोटो", "पैन की फोटो"]
+  },
+  {
+    "id": "SS-CREDITCARD", "title": "Calls about a problem or service on your card", "text": "Scammers posing as bank staff say a policy, service or problem is active on your credit card and send a form or link that looks real. Details typed there are used for online payments. Check with the bank through its app or the number printed on your card.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/CreditCardScam.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["credit card", "reward point*", "card charges", "annual fee", "yearly fee", "card policy", "card activate", "card block*", "क्रेडिट कार्ड", "रिवॉर्ड पॉइंट", "कार्ड चालू", "कार्ड बंद", "कार्ड ब्लॉक"]
+  },
+  {
+    "id": "RBI-LOAN-OTP", "title": "Offers to raise a credit or loan limit", "text": "Fraudsters posing as lenders offer a loan or a higher credit limit, ask you to call a mobile number and fill in forms, and then ask for an OTP or PIN. Never share these. Use the lender's official website or branch.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=23", "reviewed_on": "2027-01-01",
+    "keywords": ["credit limit", "limit increase", "increase your limit", "limit badha*", "limit enhancement", "क्रेडिट लिमिट", "लिमिट बढ़*"]
+  },
+  {
+    "id": "RBI-SEARCH", "title": "Fake customer care numbers", "text": "Customer care numbers shown by search engines may belong to fraudsters. When you call, they ask for card details to 'verify' you. Take contact numbers only from the official website of the bank or company.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=13", "reviewed_on": "2027-01-01",
+    "keywords": ["customer care", "customer support number", "helpline number", "toll free", "customer care number", "कस्टमर केयर", "हेल्पलाइन नंबर"]
+  },
+  {
+    "id": "RBI-NAME", "title": "Messages in the name of RBI", "text": "Fraudsters use fake RBI letterheads and email addresses to offer lottery money, foreign funds or government schemes for a fee, or threaten to freeze bank accounts. RBI does not send such messages, open accounts for the public or ask for bank details.",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58595", "reviewed_on": "2027-01-01",
+    "keywords": ["rbi", "reserve bank", "आरबीआई", "रिज़र्व बैंक", "रिजर्व बैंक", "rbi approved", "foreign remittance"]
+  },
+  {
+    "id": "DP-WALLET", "title": "Payment app KYC calls", "text": "A bulk message says a payment app account will be blocked until its KYC is done and gives a number to call. The person who answers asks for a screen-sharing app and then moves money out while keeping you on the call. End the call and check inside the app itself.",
+    "url": "https://cyber.delhipolice.gov.in/Appkyc.html", "reviewed_on": "2027-01-01",
+    "keywords": ["paytm", "phonepe", "google pay", "gpay", "wallet", "paytm kyc", "wallet kyc", "wallet block*", "पेटीएम", "फोनपे", "वॉलेट"]
   },
   {
     "id": "RBI-APPS", "title": "Unverified apps and permissions", "text": "Unverified application links distributed through messages can impersonate legitimate services. Check the publisher and requested permissions. Avoid installing an app simply because an unknown caller or message directs you to do so.",
-    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=9", "reviewed_on": "2026-12-29"
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=9", "reviewed_on": "2026-12-29",
+    "keywords": ["apk", "install", "app download", "download the app", "download app", "unknown app", "app install", "ऐप इंस्टॉल", "ऐप डाउनलोड", "एपीके", "app daal*", "app dalo"]
   },
   {
     "id": "RBI-REMOTE", "title": "Remote access and screen sharing", "text": "Screen-sharing and remote-access tools can expose private information and device actions to another person. A request to install such a tool during an unsolicited financial conversation warrants independent verification.",
-    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=11", "reviewed_on": "2026-12-29"
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=11", "reviewed_on": "2026-12-29",
+    "keywords": ["anydesk", "any desk", "teamviewer", "quicksupport", "quick support", "rustdesk", "airdroid", "screen share", "screen sharing", "share your screen", "remote access", "स्क्रीन शेयर", "एनीडेस्क"]
+  },
+  {
+    "id": "I4C-BANKAPP", "title": "Fake mobile banking apps", "text": "Criminals build apps that look like a bank's own app and spread them through links and unofficial stores. Once installed they steal login details. Install a banking app only from the official app store or the bank's website, and check the developer's name.",
+    "url": "https://i4c.mha.gov.in/cyber-awareness-material/book/DOs%20Donts%20English.pdf#page=20", "reviewed_on": "2027-01-01",
+    "keywords": ["banking app", "bank app", "yono", "mobile banking", "new version of the app", "update the app", "बैंक ऐप", "बैंकिंग ऐप", "मोबाइल बैंकिंग"]
+  },
+  {
+    "id": "MHA-APPS", "title": "Fake apps for government services", "text": "Police action in December 2026 found a network sending Android APK files disguised as apps for government services and schemes, messaging and video calls, to reach people's bank accounts. The Home Ministry asks people not to install apps from unknown links.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347847", "reviewed_on": "2027-01-01",
+    "keywords": ["apk", "government app", "yojana app", "scheme app", "pm kisan apk", "सरकारी ऐप", "योजना ऐप"]
+  },
+  {
+    "id": "CERTIN-WEDDING", "title": "Wedding invitation apps", "text": "CERT-In reported harmful software spread on WhatsApp as a wedding invitation app or a fake messaging app. It asks for accessibility, notification and SMS access, and then steals contacts, messages and bank OTPs. A real invitation never needs an app installed.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVA01&VACODE=CIVA-2025-2216", "reviewed_on": "2027-01-01",
+    "keywords": ["wedding invitation", "wedding card", "shaadi card", "shadi card", "shaadi ka card", "shadi ka card", "invitation apk", "invitation.apk", "शादी का कार्ड", "निमंत्रण"]
+  },
+  {
+    "id": "CERTIN-TECH", "title": "Fake technical support", "text": "A caller claiming to be from a technology company says your computer has a virus and guides you to allow remote access. They can then steal information, install harmful software or charge for services you do not need. Do not install remote access software for anyone.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2024-0050", "reviewed_on": "2027-01-01",
+    "keywords": ["virus", "tech support", "technical support", "microsoft support", "windows support", "computer is infected", "device is infected", "your computer", "वायरस"]
+  },
+  {
+    "id": "I4C-RANSOM", "title": "Files locked for ransom", "text": "Ransomware locks a person's files and demands money for the key. Paying does not guarantee that the files return and encourages more attacks. Isolate the affected device, use backups kept elsewhere, and report the incident.",
+    "url": "https://i4c.mha.gov.in/cyber-awareness-material/book/DOs%20Donts%20English.pdf#page=28", "reviewed_on": "2027-01-01",
+    "keywords": ["ransom", "ransomware", "files are encrypted", "files have been encrypted", "decrypt", "files locked", "bitcoin"]
+  },
+  {
+    "id": "RBI-SIM", "title": "SIM swap", "text": "Fraudsters posing as telecom staff offer a free SIM upgrade or benefits to collect your details and get a duplicate SIM. They then receive your OTPs. Never share details about your SIM, and contact your operator if the phone has no network for an unusually long time.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=12", "reviewed_on": "2027-01-01",
+    "keywords": ["sim swap", "duplicate sim", "esim", "e-sim", "sim upgrade", "sim replacement", "5g sim", "5g upgrade", "4g to 5g", "new sim", "sim number", "सिम अपग्रेड", "डुप्लीकेट सिम"]
+  },
+  {
+    "id": "DOT-FORWARD", "title": "Codes that forward your calls", "text": "A caller posing as telecom support says your SIM or network has a fault and asks you to dial *401# followed by a number. This sends all your calls to the fraudster. Operators never ask for it; check the call-forwarding setting on your phone and switch it off.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1995304", "reviewed_on": "2027-01-01",
+    "keywords": ["*401", "*21*", "401#", "call forward*", "call forwarding", "dial this code", "dial *", "कॉल फॉरवर्ड*"]
+  },
+  {
+    "id": "DOT-DISCONNECT", "title": "Calls threatening to disconnect your number", "text": "The Department of Telecommunications and TRAI do not call people to threaten disconnection. Such calls, including WhatsApp calls from foreign numbers such as +92, are used to steal personal information. Do not share anything; report them on the Sanchar Saathi portal.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020557", "reviewed_on": "2027-01-01",
+    "keywords": ["number will be disconnected", "number disconnect*", "mobile number block*", "sim block*", "sim will be blocked", "sim band", "sim card", "number band", "+92*", "सिम बंद", "सिम ब्लॉक", "सिम कार्ड", "नंबर बंद"]
+  },
+  {
+    "id": "TRAI-NAME", "title": "Messages in the name of TRAI", "text": "TRAI does not contact customers about disconnecting a mobile number and has not authorised anyone to do so. Billing, KYC and misuse are handled only by your own operator. Check with the operator's customer care instead of answering the message.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2047369", "reviewed_on": "2027-01-01",
+    "keywords": ["trai", "telecom regulatory", "sim kyc", "sim block*", "sim band", "press 9", "9 dabaye", "ट्राई", "सिम बंद"]
+  },
+  {
+    "id": "SS-OTPFLOOD", "title": "A sudden flood of messages", "text": "A flood of unwanted SMS can hide an important bank alert among the spam and slow the phone down. Do not enter your number on unknown websites, look through the messages for alerts from your bank, and report the flood.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/SMSBombarding.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["sms bomb*", "too many otp", "so many otp", "otp aa rahe", "bahut saare otp", "flood of messages", "spam messages"]
+  },
+  {
+    "id": "SS-CHAKSHU", "title": "Report a suspicious call or message", "text": "Chakshu on the Sanchar Saathi portal takes reports of suspected fraud calls, SMS and WhatsApp messages, such as fake KYC, electricity or government calls, within 30 days. If money is already lost, use 1930 or cybercrime.gov.in instead.",
+    "url": "https://sancharsaathi.gov.in/sfc/", "reviewed_on": "2027-01-01",
+    "keywords": ["chakshu", "spam call*", "unwanted call*", "sanchar saathi", "fraud call", "चक्षु", "संचार साथी"]
+  },
+  {
+    "id": "SS-UPI", "title": "A UPI PIN is only for sending money", "text": "You never need a UPI PIN to receive money. If someone asks for your PIN or an OTP to send you money, a prize or a refund, it is a fraud. Decline payment requests you did not expect.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/UPIFraudAlert.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["upi", "upi pin", "upi id", "payment request", "collect request", "cashback", "request accept", "यूपीआई", "कैशबैक", "भुगतान अनुरोध"]
+  },
+  {
+    "id": "RBI-COLLECT", "title": "Fake payment requests", "text": "Fraudsters misuse the UPI 'collect request' with messages such as 'Enter your UPI PIN to receive money'. Receiving money never needs a PIN or a QR scan. If you see a payment you did not make, tell the bank at once and block all debits, including UPI.",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53185", "reviewed_on": "2027-01-01",
+    "keywords": ["collect request", "receive money", "to receive the money", "paisa lene ke liye", "paise lene ke liye", "request par tap", "enter your upi pin", "approve the request", "पैसे पाने के लिए", "पैसा पाने के लिए"]
+  },
+  {
+    "id": "RBI-QR", "title": "QR codes sent to receive money", "text": "A QR code holds account details for sending money. Scanning one that a stranger sent can approve a payment out of your account. Never scan a QR code to receive money.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=14", "reviewed_on": "2027-01-01",
+    "keywords": ["qr", "qr code", "scan the code", "scan this", "scan karo", "scan kare*", "क्यूआर", "स्कैन कर*"]
+  },
+  {
+    "id": "SS-DEPOSIT", "title": "Money 'sent by mistake'", "text": "A stranger sends a small amount, or claims to have, and urgently asks for it back. The payment request that follows is for a much larger sum. Do not approve it; ask your bank to check and reverse a real mistake.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/JumpDepositFraud.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["by mistake", "sent by mistake", "mistakenly", "wrong transfer", "wrong account", "galti se", "wapas bhej*", "return the money", "गलती से", "वापस भेज*"]
+  },
+  {
+    "id": "RBI-SELLER", "title": "Buyers who send a payment request", "text": "When you sell something online, a fake buyer, often claiming to be in the armed forces, sends a UPI request or QR code instead of paying. Entering your PIN moves money out of your account.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=8", "reviewed_on": "2027-01-01",
+    "keywords": ["olx", "quikr", "facebook marketplace", "second hand", "army officer", "army man", "posted in", "i want to buy", "buyer", "ओएलएक्स", "सेना में"]
+  },
+  {
+    "id": "IT-REFUND", "title": "Income tax refund messages", "text": "Emails and SMS that ask you to claim a tax refund through a link are fake. The Income Tax Department does not ask for a PIN, OTP, password or card details by email, SMS or phone. Update bank details only after logging in to the official e-filing site.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1571730", "reviewed_on": "2027-01-01",
+    "keywords": ["income tax", "tax refund", "incometax", "itr", "taxpayer", "refund approved", "approved refund", "your refund", "e-filing", "e-filling", "टैक्स रिफंड", "आयकर", "इनकम टैक्स"]
+  },
+  {
+    "id": "RBI-AFTER", "title": "What to do after a fraud", "text": "Block the card and also freeze debits on the linked bank account, at a branch or through the number on the bank's website. Check net banking and mobile banking too. Call 1930 or report at cybercrime.gov.in. If an app leaked your data, reset the phone.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=30", "reviewed_on": "2027-01-01",
+    "keywords": ["lost money", "money deducted", "amount deducted", "unauthorised transaction", "unauthorized transaction", "paise kat gaye", "paisa kat gaya", "fraud ho gaya", "not done by you", "not you?", "पैसे कट गए", "धोखाधड़ी हो गई"]
+  },
+  {
+    "id": "RBI-MULE", "title": "Lending out your bank account", "text": "People are offered a commission to receive money in their account and pass it on. The money is usually stolen, and the account holder becomes the target of the police investigation. Never let anyone use your account for a fee.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=19", "reviewed_on": "2027-01-01",
+    "keywords": ["account on rent", "rent your account", "bank account rent", "account kiraye", "khata kiraye", "use your bank account", "need bank account", "current account chahiye", "saving account chahiye", "corporate account", "खाता किराये", "खाता किराए"]
+  },
+  {
+    "id": "SS-PARCEL", "title": "'Parcel could not be delivered' messages", "text": "A fake courier message says the address is incomplete and gives a link or a code such as *21* to dial. The code forwards your calls, including OTP calls, to the fraudster. Real delivery companies do not ask for this; check the order on the company's official site.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/UndeliverableParcelScam.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["parcel", "courier", "delivery", "undeliver*", "redeliver*", "re-deliver*", "address incomplete", "incomplete address", "address update", "wrong address", "pincode", "blue dart", "bluedart", "dtdc", "delhivery", "ekart", "speed post", "speedpost", "india post", "पार्सल", "कूरियर", "दोबारा डिलीवरी", "पता अधूरा", "पता गलत"]
+  },
+  {
+    "id": "CBIC-CUSTOMS", "title": "Customs duty calls and messages", "text": "Indian Customs never calls or messages people to ask for duty in a private account. Every real customs letter has a Document Identification Number that can be checked on the CBIC website. Requests to pay for holding, clearing or releasing a parcel or gift are a common fraud.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2025648", "reviewed_on": "2027-01-01",
+    "keywords": ["customs", "custom duty", "clearance charge*", "clearance fee", "held at customs", "customs officer", "import duty", "कस्टम", "सीमा शुल्क"]
+  },
+  {
+    "id": "CERTIN-PARCEL", "title": "'Illegal parcel' calls", "text": "Callers say a parcel in your name was seized because it holds drugs or other illegal items, and threaten arrest unless you pay a fine. Do not stay on the call or send money; contact the courier company or the police yourself.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2024-0050", "reviewed_on": "2027-01-01",
+    "keywords": ["drugs", "illegal parcel", "parcel seized", "parcel", "passports", "contraband", "narcotics", "fedex", "dhl", "ड्रग्स", "नशीले पदार्थ", "अवैध पार्सल"]
+  },
+  {
+    "id": "MHA-ARREST", "title": "'Digital arrest' blackmail", "text": "Criminals pose as police, CBI, narcotics, RBI or Enforcement Directorate officers. They claim a parcel or your identity is linked to a crime and keep you on a video call until you pay. They may wear uniforms and use rooms made to look like police stations. End the call and report to 1930.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570", "reviewed_on": "2027-01-01",
+    "keywords": ["digital arrest", "arrest warrant", "arrest", "warrant", "cbi", "enforcement directorate", "narcotics", "ncb", "cyber cell", "inspector", "skype", "money laundering", "hawala", "fir", "police", "डिजिटल अरेस्ट", "गिरफ्तार*", "सीबीआई", "हवाला", "पुलिस", "वारंट", "वीडियो कॉल"]
+  },
+  {
+    "id": "I4C-ARREST", "title": "There is no 'digital arrest' in law", "text": "I4C says that police and government officials never question people over video calls, and that no 'digital arrest' process exists in India. Do not share personal details or send money under pressure. Report the caller at cybercrime.gov.in.",
+    "url": "https://i4c.mha.gov.in/cyber-awareness-material/book/DOs%20Donts%20English.pdf#page=9", "reviewed_on": "2027-01-01",
+    "keywords": ["digital arrest", "stay on camera", "stay on the call", "video call", "do not tell anyone", "phone mat kaat*", "call mat kaat*", "warrant", "डिजिटल अरेस्ट", "वीडियो कॉल", "फोन मत काट*", "कॉल मत काट*"]
+  },
+  {
+    "id": "MHA-RELATIVE", "title": "'Your relative is in custody' calls", "text": "Callers say a family member was caught in a crime or had an accident and is in their custody, and ask for money to settle the case. The Home Ministry lists this among known frauds. Call the family member yourself before doing anything.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570", "reviewed_on": "2027-01-01",
+    "keywords": ["in custody", "your son", "your daughter", "aapka beta", "aapki beti", "pakda gaya", "jail", "thane se", "case settle", "आपका बेटा", "आपकी बेटी", "पकड़ा गया", "जेल", "थाने से"]
+  },
+  {
+    "id": "MORTH-CHALLAN", "title": "Fake traffic challan messages", "text": "Fake SMS and WhatsApp messages say a traffic fine is pending and push you to pay through a link or QR code. They may show your correct vehicle number. Check and pay only on the official e-Challan site, echallan.parivahan.gov.in.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357160", "reviewed_on": "2027-01-01",
+    "keywords": ["challan", "chalan", "e-challan", "echallan", "traffic fine", "traffic violation", "overspeeding", "license suspension", "licence suspension", "vehicle number", "parivahan", "rto", "चालान", "ट्रैफिक", "परिवहन"]
+  },
+  {
+    "id": "CERTIN-CHALLAN", "title": "Challan apps that steal OTPs", "text": "CERT-In reported Android files named like 'RTO Challan.apk' or 'MParivahan.apk'. The app installs a second hidden app that reads SMS and shows fake payment screens. Do not install it. If you already did, disconnect the phone from the internet and uninstall the app.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&CACODE=CICA-2026-3492", "reviewed_on": "2027-01-01",
+    "keywords": ["challan", "chalan", "rto", "mparivahan", "parivahan", "challan apk", "apk", "चालान"]
+  },
+  {
+    "id": "CBIC-SUMMONS", "title": "Fake GST summons and notices", "text": "Fraudsters send fake GST summons that carry the department's logo and a made-up Document Identification Number. Check any CBIC notice with the 'Verify CBIC-DIN' page on the CBIC website, and report a fake one to the office it names.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2095881", "reviewed_on": "2027-01-01",
+    "keywords": ["gst summons", "gst notice", "gst number", "summons", "cgst", "dggi", "gst registration", "जीएसटी नोटिस", "समन"]
+  },
+  {
+    "id": "UIDAI-OTP", "title": "Protecting your Aadhaar", "text": "Do not give your Aadhaar OTP or m-Aadhaar PIN to anyone who is not authorised, and do not post your Aadhaar in public. You can lock Aadhaar or its biometrics when you are not using them. UIDAI's helpline is 1947.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1887539", "reviewed_on": "2027-01-01",
+    "keywords": ["aadhaar otp", "aadhar otp", "aadhaar update", "aadhar update", "aadhaar suspend*", "aadhaar block*", "aadhaar link*", "uidai", "biometric", "आधार ओटीपी", "आधार अपडेट", "आधार बंद"]
+  },
+  {
+    "id": "DP-GOVSITE", "title": "Fake government scheme websites", "text": "Fake websites copy schemes such as Ayushman or PM-Kisan and offer money, jobs or free equipment for a registration or verification fee. Addresses ending in .gov.in are government sites; a similar site ending in .in or .org needs checking, and a government symbol on the page proves nothing. Check doubtful offers with the department or PIB Fact Check.",
+    "url": "https://cyber.delhipolice.gov.in/Fakegovtwebsite.html", "reviewed_on": "2027-01-01",
+    "keywords": ["yojana", "government scheme", "pm kisan", "pm-kisan", "pmkisan", "ayushman", "mudra", "subsidy", "free laptop", "sarkar", "pradhan mantri", "योजना", "सरकारी योजना", "प्रधानमंत्री", "सब्सिडी", "आयुष्मान", "मुद्रा"]
+  },
+  {
+    "id": "NIC-SMS", "title": "Fake government job SMS", "text": "A fake SMS with a job offer used the name of the National Informatics Centre. It had not come from NIC. Report such messages to incident@cert-in.org.in and cybercrime.gov.in, and look for government jobs only on official sites.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1873592", "reviewed_on": "2027-01-01",
+    "keywords": ["government job", "govt job", "sarkari naukri", "sarkari job", "railway job", "direct recruitment", "bharti", "सरकारी नौकरी", "रेलवे", "भर्ती"]
+  },
+  {
+    "id": "INDIAPOST-SURVEY", "title": "Surveys and gifts in the name of India Post", "text": "India Post does not give subsidies, bonuses or prizes through surveys or quizzes. Short links on WhatsApp, Telegram, email or SMS that say so are fake. Do not share your date of birth, account number, mobile number or OTP.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1819189", "reviewed_on": "2027-01-01",
+    "keywords": ["india post", "survey", "quiz", "lucky draw", "anniversary", "free gift", "subsidy", "डाक", "सर्वे", "लकी ड्रॉ"]
+  },
+  {
+    "id": "TRAI-TOWER", "title": "Mobile tower rent offers", "text": "Offers of high monthly rent for a mobile tower on your land or roof, in return for a registration fee, are a known fraud and often carry forged TRAI approvals. TRAI does not ask for Aadhaar, bank details or OTPs.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2153153", "reviewed_on": "2027-01-01",
+    "keywords": ["mobile tower", "tower installation", "tower lagwa*", "tower lagane", "tower rent", "jio tower", "airtel tower", "मोबाइल टावर", "टावर लग*"]
+  },
+  {
+    "id": "BSES-POWER", "title": "Electricity disconnection messages", "text": "The Delhi electricity company BSES Rajdhani says fraudsters send messages about an unpaid bill and threaten to cut the supply. They give a number to call or a link to pay. Real companies do not ask for an OTP or UPI PIN. Check the bill in the company's own app or helpline.",
+    "url": "https://www.bsesdelhi.com/web/brpl/be-cyber-safe", "reviewed_on": "2027-01-01",
+    "keywords": ["electricity", "power supply", "power cut", "electricity bill", "bijli", "bijli bill", "bijli ka bill", "light bill", "connection kaat*", "meter", "disconnect*", "बिजली", "बिजली बिल", "कनेक्शन काट*", "मीटर"]
+  },
+  {
+    "id": "TATA-POWER", "title": "'Bill not updated' messages", "text": "Tata Power Delhi Distribution warns of messages that say power will be cut because the last bill payment was not updated. They ask you to call or WhatsApp a number, install an app or accept a visit. Do not call unofficial numbers or install apps for a bill.",
+    "url": "https://tatapower-ddl.com/pr-details/199/2169686/fraud-alert-advisory---tata-power-delhi-distribution-limited-warns-its-customers-against-frauds", "reviewed_on": "2027-01-01",
+    "keywords": ["bill not updated", "bill was not updated", "bill update", "bill pending", "previous month bill", "electricity officer", "connection kaat*", "update nahi hua", "electricity", "bijli", "बिजली", "बिल अपडेट", "बकाया बिल"]
+  },
+  {
+    "id": "RBI-LOTTERY", "title": "Lottery and prize fees", "text": "Callers and emails say you won a large prize and ask for tax, shipping or processing charges, or for bank details, before it can be released. Nobody gives away large sums. Do not pay or share anything to receive a prize.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=17", "reviewed_on": "2027-01-01",
+    "keywords": ["lottery", "lucky draw", "winner", "you have won", "you won", "prize", "jackpot", "congratulations", "scratch card", "gift", "inaam", "mubarak ho", "lottery laga", "लॉटरी", "इनाम", "बधाई हो", "स्क्रैच कार्ड", "उपहार", "विजेता"]
+  },
+  {
+    "id": "DP-KBC", "title": "KBC and Jio lottery messages", "text": "WhatsApp messages, mostly from +92 numbers, say your mobile number won Rs 25 lakh in a Kaun Banega Crorepati lottery. The 'refundable' processing fee and GST never end, and the prize never comes. Any message about a lottery you did not enter is almost certainly a fraud.",
+    "url": "https://cyber.delhipolice.gov.in/KBClottery.html", "reviewed_on": "2027-01-01",
+    "keywords": ["kbc", "kaun banega", "crorepati", "25 lakh", "jio lottery", "+92*", "lottery", "केबीसी", "कौन बनेगा", "करोड़पति", "25 लाख", "लॉटरी"]
+  },
+  {
+    "id": "CERTIN-PRIZE", "title": "Prize notices that ask for a fee", "text": "CERT-In describes notices about a lottery the person never entered, made to look real with fake endorsements, and a processing fee or tax to claim it. Do not pay to receive a prize.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2024-0050", "reviewed_on": "2027-01-01",
+    "keywords": ["claim your prize", "claim now", "prize money", "processing fee", "prize", "free recharge", "iphone", "delivery charge", "muft recharge", "फ्री रिचार्ज", "मुफ्त रिचार्ज", "इनाम"]
+  },
+  {
+    "id": "DP-ADVANCE", "title": "Help moving a large sum of money", "text": "An email from an unknown person asks for help to move a large sum of money and promises a share of it. Transfer fees, taxes or other 'costs' are then asked for again and again. These operations are generally run from abroad.",
+    "url": "https://cyber.delhipolice.gov.in/cheatingscams.html", "reviewed_on": "2027-01-01",
+    "keywords": ["inheritance", "next of kin", "million dollars", "million usd", "fund transfer", "beneficiary", "donation to you", "late husband", "barrister", "transfer of funds"]
+  },
+  {
+    "id": "RBI-JOB", "title": "Job offers that ask for money", "text": "Fraudsters pose as officers of known companies, hold fake interviews and then ask for registration, training or laptop charges. Fake job sites also collect card details. A genuine company never asks for money to give a job.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=18", "reviewed_on": "2027-01-01",
+    "keywords": ["job", "vacancy", "resume", "shortlisted", "interview", "joining", "offer letter", "registration fee", "registration charge*", "training fee", "uniform", "salary", "naukri", "hiring", "back office", "airlines", "नौकरी", "वेतन", "इंटरव्यू", "भर्ती", "सैलरी"]
+  },
+  {
+    "id": "I4C-TASK", "title": "Part-time 'task' jobs", "text": "Ads such as 'ghar baithe job' lead to a WhatsApp or Telegram agent who pays a little for liking videos or rating places. You are then asked to invest for bigger tasks, and the larger deposit is frozen. Do not send money to earn from tasks.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1982936", "reviewed_on": "2027-01-01",
+    "keywords": ["part time", "part-time", "work from home", "ghar baithe", "like youtube", "youtube videos", "daily income", "task", "tasks", "prepaid task", "telegram", "rating", "review", "reviews", "online earning", "घर बैठे", "पार्ट टाइम", "रोज़ कमाएं", "रोज कमाएं", "टास्क"]
+  },
+  {
+    "id": "SS-JOBCALLS", "title": "Fake job calls", "text": "Warning signs in a job call or email are a request for money or bank details and an address from a free or unofficial email service. If an offer sounds too good to be true, it is likely a fraud. Report the call on Sanchar Saathi.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeJobCalls.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["job", "job offer", "hr team", "hr manager", "recruiter", "no experience", "salary", "vacancy", "नौकरी", "जॉब"]
+  },
+  {
+    "id": "CBI-ABROAD", "title": "High-paying jobs abroad", "text": "The CBI is investigating agents who promised well-paid jobs overseas and sent people to scam compounds in Myanmar and Cambodia. There, passports were often taken and people were forced to run online frauds. Check the agent and the employer before you travel or pay.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258474", "reviewed_on": "2027-01-01",
+    "keywords": ["job in dubai", "job abroad", "overseas job", "foreign job", "cambodia", "myanmar", "thailand", "laos", "visa", "work visa", "free visa", "videsh me naukri", "passport", "विदेश में नौकरी", "वीज़ा", "वीजा"]
+  },
+  {
+    "id": "RBI-LOAN-FEE", "title": "Loan offers with an upfront fee", "text": "Fake lenders advertise cheap or easy loans, take a processing fee, GST or an advance instalment, and disappear. Real banks and finance companies deduct the fee from the loan amount and do not ask for it in advance.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=21", "reviewed_on": "2027-01-01",
+    "keywords": ["loan", "instant loan", "loan approved", "loan sanctioned", "processing fee", "file charge", "advance emi", "low interest", "without cibil", "cibil", "personal loan", "loan pass", "लोन", "ऋण", "लोन पास", "बिना गारंटी", "प्रोसेसिंग फीस"]
+  },
+  {
+    "id": "RBI-LOAN-LETTER", "title": "Fake loan approval letters", "text": "Bulk loan messages use the logo of a known finance company as the profile picture. The callers share fake sanction letters, cheques and identity cards, then ask for charges. Do not trust a loan offer that arrives on its own; check it with the company.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=22", "reviewed_on": "2027-01-01",
+    "keywords": ["sanction letter", "loan sanction*", "loan approval", "approval letter", "bajaj finance", "loan offer", "loan", "mudra", "लोन स्वीकृत", "स्वीकृति पत्र", "लोन"]
+  },
+  {
+    "id": "RBI-LOAN-APP", "title": "Fake loan apps and websites", "text": "Unsafe loan apps offer instant short loans, charge far more than expected and use 'limited period' pressure. Check that the lender is registered, has a real address and looks at your credit score. A reputed lender never asks for payment before processing a loan.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=24", "reviewed_on": "2027-01-01",
+    "keywords": ["loan app", "instant loan", "quick loan", "loan in minutes", "minute loan", "minute me loan", "5 minute me", "लोन ऐप", "तुरंत लोन", "2 मिनट में"]
+  },
+  {
+    "id": "SS-LOANAPP", "title": "Loan apps that misuse contacts and photos", "text": "Fraud loan apps ask for contacts, gallery, location and microphone access. The data is then used to threaten and shame the borrower. Install loan apps only from official stores, check that RBI authorises the lender, and refuse access that a loan does not need.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FraudLoanApps.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["loan app", "recovery agent", "recovery call", "contact list", "all permissions", "sabhi permission", "photos to your contacts", "repay", "overdue loan", "लोन ऐप", "सभी परमिशन", "रिकवरी"]
+  },
+  {
+    "id": "SEBI-APPS", "title": "Fake trading apps and assured returns", "text": "SEBI warns of social media offers of assured returns, discounted or guaranteed IPO shares and 'institutional' trading accounts. No one can promise returns in the securities market. Use only SEBI-registered intermediaries and check their registration on SEBI's website.",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["ipo", "trading app", "demat", "guaranteed return*", "assured return*", "stock market", "share market", "shares", "institutional account", "block trade", "trading", "आईपीओ", "ट्रेडिंग", "शेयर", "शेयर बाजार", "पक्का मुनाफा"]
+  },
+  {
+    "id": "SEBI-GROUPS", "title": "Stock tips in WhatsApp groups", "text": "In invitation-only groups, a so-called expert gives stock tips while other members post planted profit claims. If a group is banned, members are invited to a new one. SEBI asks investors to leave such groups and not to send money to any platform they suggest.",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792675550417.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["stock tips", "join the group", "whatsapp group", "telegram group", "previous group", "group has been banned", "vip group", "professor", "stocks daily", "share tips", "multibagger", "स्टॉक टिप्स", "ग्रुप जॉइन", "ग्रुप में"]
+  },
+  {
+    "id": "SEBI-COPYCAT", "title": "Groups posing as registered brokers", "text": "Groups pretend to be SEBI-registered firms and push foreign shares, 'block trades' or plans to recover past losses. Admins often use +44 or +65 numbers. Check the registration and the bank account name before you send money.",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795578311073.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["sebi", "sebi registered", "recover your loss*", "+44*", "+65*", "foreign stocks", "us stocks", "institutional trading", "block trade", "सेबी"]
+  },
+  {
+    "id": "SEBI-PUMP", "title": "Pump and dump tips", "text": "Channels praise a small share with messages such as 'Buy now', show made-up profits and push up its price. The organisers then sell, and the followers are left with the loss. Do not buy because a channel is excited.",
+    "url": "https://investor.sebi.gov.in/pdf/Pump%20and%20Dump%20Scam%20final.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["buy now", "hot stock", "penny stock", "upper circuit", "target price", "sure shot", "jackpot call", "multibagger", "stock"]
+  },
+  {
+    "id": "SS-INVEST", "title": "Investment links from unknown numbers", "text": "A message from an unknown number promises high returns with little risk. Members of the group show fake profit screenshots, and money goes to personal accounts or UPI IDs. A dashboard that shows a profit is not proof that you can take the money out.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["invest", "investment", "high return*", "double", "profit", "daily profit", "daily return", "screenshot dekh*", "paisa double", "lagao", "nivesh", "earn daily", "निवेश", "मुनाफा", "दोगुना", "पैसा दोगुना", "कमाए", "लगाएं"]
+  },
+  {
+    "id": "RBI-PONZI", "title": "Chain and pyramid schemes", "text": "Schemes that pay for bringing in new members, not for selling something, collapse when fewer people join. The first payments are made only to win trust. High returns always carry high risk.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=25", "reviewed_on": "2027-01-01",
+    "keywords": ["mlm", "network marketing", "refer and earn", "refer friends", "add members", "join under", "chain system", "pyramid", "ponzi", "10 logo ko", "forward karo", "log jodo", "लोगों को जोड़*", "चेन सिस्टम"]
+  },
+  {
+    "id": "I4C-CRYPTO", "title": "Crypto investment fraud", "text": "I4C lists cryptocurrency offers with guaranteed high returns, giveaways and cloud mining among known frauds. Treat a fixed daily income from crypto as a warning sign.",
+    "url": "https://i4c.mha.gov.in/cyber-crime-categories.aspx", "reviewed_on": "2027-01-01",
+    "keywords": ["crypto", "cryptocurrency", "bitcoin", "usdt", "cloud mining", "mining", "token", "binance", "क्रिप्टो", "बिटकॉइन"]
+  },
+  {
+    "id": "I4C-GAMING", "title": "Gaming and betting offers", "text": "Many real-money gaming apps may be fraudulent. Be careful with offers of assured winnings, download games only from official stores, and do not share personal or bank details to play.",
+    "url": "https://i4c.mha.gov.in/cyber-awareness-material/book/DOs%20Donts%20English.pdf#page=11", "reviewed_on": "2027-01-01",
+    "keywords": ["betting", "satta", "matka", "casino", "rummy", "teen patti", "online game", "gaming app", "aviator", "cricket id", "सट्टा", "जुआ", "कैसीनो", "रम्मी", "गेमिंग"]
+  },
+  {
+    "id": "RBI-FRIEND", "title": "Requests for money from a friend's account", "text": "Fraudsters copy or take over a friend's social media account and ask for urgent money, often for a medical need. Confirm by calling the person on a number you already have before you pay.",
+    "url": "https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=15", "reviewed_on": "2027-01-01",
+    "keywords": ["urgent money", "need money", "medical emergency", "hospital", "my new number", "new number", "phone is broken", "urgent zarurat", "zarurat hai", "paise chahiye", "अस्पताल", "पैसों की ज़रूरत", "पैसों की जरूरत", "नया नंबर", "तुरंत पैसे"]
+  },
+  {
+    "id": "DP-FRIENDSHIP", "title": "Online friends who send expensive gifts", "text": "A new online friend or marriage prospect, seemingly abroad, says a costly gift is on its way. A 'customs officer' then calls for duty and other charges. The gift, the friend and the officer are all fake.",
+    "url": "https://cyber.delhipolice.gov.in/FaceBookfriendship.html", "reviewed_on": "2027-01-01",
+    "keywords": ["matrimonial", "marriage proposal", "shaadi.com", "gift from uk", "gift from usa", "expensive gift", "i sent you a gift", "sent you a parcel", "dear friend", "pound", "dollars", "शादी का प्रस्ताव", "महंगा गिफ्ट"]
+  },
+  {
+    "id": "CERTIN-DATING", "title": "Dating and emotional manipulation", "text": "Someone met on a dating app builds trust over long chats, then describes a crisis such as a medical emergency and asks for money, often in cryptocurrency. Do not send money to a person you have never met.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2024-0050", "reviewed_on": "2027-01-01",
+    "keywords": ["dating", "tinder", "my love", "darling", "i love you", "sweetheart", "met online", "dating app"]
+  },
+  {
+    "id": "SS-SEXTORTION", "title": "Blackmail with private photos or video calls", "text": "A stranger wins trust or starts a video call, records private images and threatens to send them to family and friends. Do not pay. Save the evidence and report at cybercrime.gov.in or 1930.",
+    "url": "https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/SextortionAlert.pdf", "reviewed_on": "2027-01-01",
+    "keywords": ["private photo*", "private video*", "nude", "video viral", "viral kar*", "your video", "send to your family", "send it to your contacts", "webcam", "recorded you", "video call", "वीडियो वायरल", "वायरल कर*", "निजी वीडियो", "न्यूड"]
+  },
+  {
+    "id": "I4C-DEEPFAKE", "title": "Fake voices and videos", "text": "Criminals can use AI to make a false voice or video of a known person. Check whether a clip is genuine before you believe or share it, and confirm any request for money on a number you already know.",
+    "url": "https://i4c.mha.gov.in/cyber-awareness-material/book/DOs%20Donts%20English.pdf#page=25", "reviewed_on": "2027-01-01",
+    "keywords": ["deepfake", "ai voice", "ai video", "voice clone", "cloned voice", "fake video", "डीपफेक", "नकली आवाज़", "नकली आवाज"]
+  },
+  {
+    "id": "CERTIN-CHARITY", "title": "Fake charity appeals", "text": "During a crisis, fake charities use convincing websites, pictures and urgent stories to collect donations. Check the organisation independently before you give.",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2024-0050", "reviewed_on": "2027-01-01",
+    "keywords": ["donate", "donation", "charity", "relief fund", "ngo", "flood relief", "help this child", "crowdfunding", "दान", "राहत कोष", "मदद करें"]
+  },
+  {
+    "id": "I4C-BOSS", "title": "'Boss' messages and account statement files", "text": "I4C warns finance staff about files named like 'Statement of Account.zip', 'RBI.zip' or 'MCA.zip' that take over WhatsApp Web on a computer. The sender then poses as a senior officer and orders an urgent payment. Confirm any payment order by a direct call.",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295889", "reviewed_on": "2027-01-01",
+    "keywords": ["statement of account", "mca", ".zip", "zip file", "finance manager", "ceo", "director", "urgent payment", "account statement", "company payment", "accounts team"]
+  },
+  {
+    "id": "DP-GIFTCARD", "title": "'Buy gift cards for me' messages", "text": "A message that seems to come from your boss asks you to buy gift cards and send the codes, saying they are in a meeting. The codes are spent at once and cannot be traced. Call the person before buying anything.",
+    "url": "https://cyber.delhipolice.gov.in/Amazongiftcardfraud.html", "reviewed_on": "2027-01-01",
+    "keywords": ["gift card*", "gift voucher", "voucher code", "claim code", "amazon voucher", "google play card", "in a meeting", "गिफ्ट कार्ड", "वाउचर"]
+  },
+  {
+    "id": "DP-INVOICE", "title": "Changed bank details in an email", "text": "Fraudsters register an address almost identical to a supplier's and email new bank details for a payment. Compare the sender's address letter by letter, and confirm new bank details by phone on a known number.",
+    "url": "https://cyber.delhipolice.gov.in/wiredtransfer.html", "reviewed_on": "2027-01-01",
+    "keywords": ["invoice", "bank details have changed", "new bank details", "changed our bank", "updated bank details", "wire transfer", "purchase order", "supplier", "vendor", "remittance"]
+  },
+  {
+    "id": "DP-SHOPPING", "title": "Fake shopping websites", "text": "Fake shops copy a known brand or offer goods very cheaply, take the payment and send nothing or a used item. Some then call about a 'free gift' that needs a refundable deposit. Check the site's address and reviews, and prefer paying on delivery if unsure.",
+    "url": "https://cyber.delhipolice.gov.in/Fakeshoppingsite.html", "reviewed_on": "2027-01-01",
+    "keywords": ["90% off", "80% off", "70% off", "big sale", "clearance sale", "cheap price", "free gift", "flipkart", "amazon", "meesho", "order now", "iphone", "सेल", "भारी छूट"]
+  },
+  {
+    "id": "IRDAI-CALLS", "title": "Calls about insurance bonuses", "text": "The insurance regulator warns about callers who pose as its officials and make fictitious offers. Check a claim about your policy with the insurer directly.",
+    "url": "https://policyholder.gov.in/w/public-notice-spurious-calls-1", "reviewed_on": "2027-01-01",
+    "keywords": ["insurance", "irdai", "policy bonus", "insurance bonus", "insurance policy", "policy lapse*", "lic", "policy maturity", "बीमा", "पॉलिसी", "एलआईसी", "बोनस"]
+  },
+  {
+    "id": "DP-INSURANCE", "title": "Fake insurance calls", "text": "Delhi Police lists common lines: a bonus lying unclaimed, a dividend that will go to your agent, a policy about to be cancelled, or a 'verification department' that needs PAN and Aadhaar. Each ends in a request for details or a deposit. End the call.",
+    "url": "https://cyber.delhipolice.gov.in/insurancefrauds.html", "reviewed_on": "2027-01-01",
+    "keywords": ["unclaimed bonus", "loyalty bonus", "dividend", "insurance agent", "policy cancel*", "policy", "insurance", "lic", "बीमा", "पॉलिसी", "एलआईसी", "लावारिस बोनस"]
   },
   {
     "id": "I4C-REPORT", "title": "Report financial cyber fraud in India", "text": "If you suspect financial cyber fraud, promptly contact your bank and preserve the original communication and transaction details. The national reporting portal is cybercrime.gov.in; 1930 provides assistance for financial cyber fraud complaints.",
-    "url": "https://cybercrime.gov.in/", "reviewed_on": "2026-12-29"
+    "url": "https://cybercrime.gov.in/", "reviewed_on": "2026-12-29",
+    "keywords": ["1930", "cybercrime.gov.in", "complaint", "report fraud", "shikayat", "shikayat kare", "शिकायत", "साइबर अपराध"]
   },
   {
     "id": "RIDSCA-LIMITS", "title": "RIDSca evidence interpretation policy", "text": "AI-generated text is not automatically a scam, and a scam is not always AI-generated. RIDSca does not check who or what wrote a message. No reputation match does not prove safety. Missing checks require explicit uncertainty.",
-    "url": "local:ridsca-policy", "reviewed_on": "2026-12-27"
+    "url": "local:ridsca-policy", "reviewed_on": "2026-12-27",
+    "keywords": ["ai generated", "ai-generated", "written by ai", "chatgpt", "is this safe", "is this real"]
   }
 ]

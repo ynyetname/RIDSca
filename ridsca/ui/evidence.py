@@ -31,7 +31,15 @@ def render_references(report):
     for step in report.actions:
         st.write("• " + step)
     st.divider()
+    if not report.references:
+        st.info("No advisory in the library matches this case. That does not mean the content is safe.")
     for ref in report.references:
+        if ref.id.startswith("WEB-"):  # text from outside: shown as plain text, never as Markdown
+            st.text(ref.title)
+            st.text(ref.text)
+            st.caption(f"{ref.id} · found by web search on an official site · not reviewed by RIDSca")
+            st.link_button("Read source", ref.url)
+            continue
         st.write(f"**{ref.title}**")
         st.write(ref.text)
         st.caption(f"{ref.id} · reviewed {ref.reviewed_on}")

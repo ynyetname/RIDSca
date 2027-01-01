@@ -20,6 +20,7 @@ from ridsca.text.retrieval import Retriever
 from ridsca.text.safe_browsing import SafeBrowsing, check_links
 from ridsca.text.semantic import analyze_text, has_hits
 from ridsca.text.urls import extract_urls
+from ridsca.text.web_search import WebSearch
 from .fusion import ACTIONS, fuse
 from .file_problems import explain
 from .parsing import UploadRejected, parse_upload
@@ -29,7 +30,8 @@ LIMITATIONS = [
     "RIDSca does not check whether text or images were generated or edited with AI. AI-written content is not automatically a scam.",
     "Missing, failed, partial or skipped checks do not establish safety.",
     "Audio and video files are not supported.",
-    "No native mobile share-sheet integration or live web search.",
+    "References describe known scam patterns. No web search checks the sender or the claims in a message.",
+    "No native mobile share-sheet integration.",
 ]
 
 
@@ -70,7 +72,8 @@ class Analyzer:
     def __init__(self, settings, text_models=None):
         self.settings = settings
         self.text_models = text_models or TextModels(settings)
-        self.retriever = Retriever(self.text_models)
+        key = settings.web_search_key
+        self.retriever = Retriever(self.text_models, web=WebSearch(key) if key else None)
         key = settings.safe_browsing_key
         self.safe_browsing = SafeBrowsing(key) if key else None
         self.lock = threading.Lock()
@@ -143,7 +146,7 @@ class Analyzer:
                 checks.extend(cs)
         texts, budget_checks = self._bound(texts)
         checks.extend(budget_checks)
-        refs, retrieval_checks = self.retriever.search("\n".join(b for _, b in texts)[:4000])
+        refs, retrieval_checks = self.retriever.search("\n".join(b for _, b in texts))
         checks.extend(retrieval_checks)
         # A file-level finding, or a rule or link hit in any text of the case, disables the
         # fast-scan early exit for every text, so attachment order does not matter.

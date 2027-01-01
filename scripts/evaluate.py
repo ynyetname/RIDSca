@@ -1,6 +1,7 @@
 """Evaluate supplied held-out labels; explicit abstentions, no invented accuracy."""
 
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 import sys
@@ -72,7 +73,8 @@ def main():
     load_dotenv()
     with open(args.dataset, encoding="utf-8") as handle:
         rows = [json.loads(line) for line in handle if line.strip()]
-    result = evaluate(rows, Analyzer(Settings.from_env()))
+    # References never change the score, so a labelled run must not spend web searches.
+    result = evaluate(rows, Analyzer(replace(Settings.from_env(), web_search_key="")))
     data = json.dumps(result, indent=2, ensure_ascii=False)
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)

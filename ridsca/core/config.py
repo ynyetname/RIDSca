@@ -29,6 +29,8 @@ class Settings:
     session_ttl: int = 1800
     # Google Safe Browsing API key; empty = off. repr=False keeps it out of logs and errors.
     safe_browsing_key: str = field(default="", repr=False)
+    # Tavily key for the search of official advisories; empty = off.
+    web_search_key: str = field(default="", repr=False)
 
     @classmethod
     def from_env(cls):
@@ -38,7 +40,8 @@ class Settings:
             values[name] = int(raw) if name in {"threads", "session_ttl", "llm_chunks"} else raw
         if values["mode"] not in {"baseline", "local"}:
             raise ValueError("RIDSCA_MODE must be baseline or local")
-        values["safe_browsing_key"] = values["safe_browsing_key"].strip()
+        for key in ("safe_browsing_key", "web_search_key"):
+            values[key] = values[key].strip()
         values["threads"] = max(1, min(values["threads"], 8))
         values["session_ttl"] = max(60, min(values["session_ttl"], 3600))
         values["llm_chunks"] = max(1, min(values["llm_chunks"], 10))
